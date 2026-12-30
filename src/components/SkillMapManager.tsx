@@ -2,15 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Plus,
-  Trash2,
-  Pencil,
-  ExternalLink,
-  Check,
-  X,
-  ShieldCheck,
-} from "lucide-react";
+import { ExternalLink, Pencil, Trash2, Check, X } from "lucide-react";
 import type {
   EvidenceType,
   Skill,
@@ -43,7 +35,6 @@ export function SkillMapManager({
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
   const [filterMode, setFilterMode] = useState<"all" | "role" | "demonstrated" | "self_reported">("all");
 
-  // Inline edit state for correction
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editLevel, setEditLevel] = useState<SkillLevel>("intermediate");
   const [editStatus, setEditStatus] = useState<"demonstrated" | "self_reported">("demonstrated");
@@ -88,7 +79,7 @@ export function SkillMapManager({
       setSourceUrl("");
       setMessage({
         type: "ok",
-        text: `Added ${skillMap.get(skillId)?.name ?? "skill"} (${status}, ${level}). Gap analysis updated live.`,
+        text: `Added ${skillMap.get(skillId)?.name ?? "skill"}.`,
       });
       router.refresh();
     } finally {
@@ -125,7 +116,7 @@ export function SkillMapManager({
         return;
       }
       setEditingId(null);
-      setMessage({ type: "ok", text: "Skill evidence updated and logged." });
+      setMessage({ type: "ok", text: "Saved evidence correction." });
       router.refresh();
     } finally {
       setBusy(false);
@@ -142,14 +133,13 @@ export function SkillMapManager({
         setMessage({ type: "err", text: data.error || "Could not remove evidence." });
         return;
       }
-      setMessage({ type: "ok", text: "Evidence entry removed." });
+      setMessage({ type: "ok", text: "Removed evidence entry." });
       router.refresh();
     } finally {
       setBusy(false);
     }
   }
 
-  // Group missing target-role skills so student sees them directly
   const evidenceSkillIds = new Set(evidence.map((e) => e.skillId));
   const missingRoleSkills = targetRoleSkillIds
     .filter((id) => !evidenceSkillIds.has(id))
@@ -157,60 +147,58 @@ export function SkillMapManager({
     .filter((s): s is Skill => Boolean(s));
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
-          Skill Map & Evidence
+    <div className="space-y-12">
+      <div className="space-y-2">
+        <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          Skills and evidence
         </h1>
-        <p className="text-base text-[#3e4c59] mt-1 leading-relaxed">
-          Separate <strong>demonstrated</strong> skills (linked project/course evidence, ×1.0) from <strong>self-reported</strong> skills (×0.5). You can add or correct any item manually without AI.
+        <p className="text-lg text-[#475069]">
+          Demonstrated skills count full. Self-reported skills count half.
         </p>
       </div>
 
       {message && (
         <div
           role={message.type === "err" ? "alert" : "status"}
-          className={`rounded-xl px-4 py-3 text-[15px] font-semibold border ${
+          className={`rounded-lg border px-4 py-3 text-[15px] ${
             message.type === "ok"
-              ? "bg-emerald-50 text-emerald-950 border-emerald-300"
-              : "bg-rose-50 text-rose-950 border-rose-300"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+              : "border-rose-200 bg-rose-50 text-rose-950"
           }`}
         >
           {message.text}
         </div>
       )}
 
-      {/* Manual Skill Entry Form */}
       <form
         onSubmit={handleAdd}
-        className="card p-6 space-y-4 border-t-4 border-t-[#4f2cc9]"
+        className="border-y border-[#e4e6ed] py-8 space-y-5"
       >
-        <div className="flex items-center gap-2 text-lg font-bold text-[#0f1333]">
-          <Plus className="h-5 w-5 text-[#4f2cc9]" />
-          Add Skill or Evidence Manually (No AI Required)
-        </div>
+        <h2 className="text-xl font-semibold text-[#0f1333]">
+          Add skill evidence
+        </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="ev-skill" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="ev-skill" className="block text-[15px] font-medium text-[#0f1333] mb-1">
               Skill
             </label>
             <select
               id="ev-skill"
               value={skillId}
               onChange={(e) => setSkillId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
             >
               {skills.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.name} ({s.category})
+                  {s.name}
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="ev-status" className="block text-xs font-medium text-slate-600 mb-1">
-              Evidence Status
+            <label htmlFor="ev-status" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Status
             </label>
             <select
               id="ev-status"
@@ -218,85 +206,103 @@ export function SkillMapManager({
               onChange={(e) =>
                 setStatus(e.target.value as "demonstrated" | "self_reported")
               }
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
             >
-              <option value="demonstrated">Demonstrated (counts ×1.0)</option>
-              <option value="self_reported">Self-reported (counts ×0.5)</option>
+              <option value="demonstrated">Demonstrated</option>
+              <option value="self_reported">Self-reported (×0.5)</option>
             </select>
           </div>
           <div>
-            <label htmlFor="ev-level" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="ev-level" className="block text-[15px] font-medium text-[#0f1333] mb-1">
               Level
             </label>
             <select
               id="ev-level"
               value={level}
               onChange={(e) => setLevel(e.target.value as SkillLevel)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm"
+              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
             >
-              <option value="beginner">Beginner (1)</option>
-              <option value="intermediate">Intermediate (2)</option>
-              <option value="advanced">Advanced (3)</option>
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
             </select>
           </div>
           <div>
-            <label htmlFor="ev-type" className="block text-xs font-medium text-slate-600 mb-1">
-              Source Type
+            <label htmlFor="ev-type" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Source
             </label>
             <select
               id="ev-type"
               value={status === "self_reported" ? "manual" : evidenceType}
               disabled={status === "self_reported"}
               onChange={(e) => setEvidenceType(e.target.value as EvidenceType)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm disabled:bg-slate-100"
+              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base disabled:bg-[#f6f6f9]"
             >
               <option value="project">Project</option>
-              <option value="course">Coursework / Lab</option>
-              <option value="progress">Completed Resource</option>
-              <option value="manual">Manual Declaration</option>
+              <option value="course">Course</option>
+              <option value="progress">Completed resource</option>
+              <option value="manual">Manual entry</option>
             </select>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input
-            required
-            placeholder="Evidence title (e.g. Hostel Notice Board App)"
-            value={evidenceTitle}
-            onChange={(e) => setEvidenceTitle(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
-          <input
-            type="url"
-            placeholder="Optional evidence URL (https://...)"
-            value={sourceUrl}
-            onChange={(e) => setSourceUrl(e.target.value)}
-            className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="ev-title" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Title
+            </label>
+            <input
+              id="ev-title"
+              required
+              placeholder="Notice Board Web App"
+              value={evidenceTitle}
+              onChange={(e) => setEvidenceTitle(e.target.value)}
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+            />
+          </div>
+          <div>
+            <label htmlFor="ev-url" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Link (optional)
+            </label>
+            <input
+              id="ev-url"
+              type="url"
+              placeholder="https://github.com/..."
+              value={sourceUrl}
+              onChange={(e) => setSourceUrl(e.target.value)}
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="ev-detail" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            Description
+          </label>
+          <textarea
+            id="ev-detail"
+            rows={2}
+            value={evidenceDetail}
+            onChange={(e) => setEvidenceDetail(e.target.value)}
+            className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
           />
         </div>
-        <textarea
-          rows={2}
-          placeholder="Brief description of what you built, learned, or demonstrated..."
-          value={evidenceDetail}
-          onChange={(e) => setEvidenceDetail(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-        />
+
         <div className="flex justify-end">
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f] disabled:opacity-60"
+            className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
           >
-            {busy ? "Saving..." : "Add to Skill Map"}
+            {busy ? "Saving..." : "Add to skill map"}
           </button>
         </div>
       </form>
 
-      {/* Missing skills for target role */}
       {missingRoleSkills.length > 0 && targetRoleTitle && (
-        <section className="rounded-xl bg-rose-50/70 p-4 ring-1 ring-rose-200 space-y-2.5">
-          <h2 className="text-sm font-semibold text-rose-900">
-            Missing Skills for {targetRoleTitle} ({missingRoleSkills.length})
+        <section className="space-y-3">
+          <h2 className="text-xl font-semibold text-[#0f1333]">
+            Missing for {targetRoleTitle}
           </h2>
           <div className="flex flex-wrap gap-2">
             {missingRoleSkills.map((s) => (
@@ -309,7 +315,7 @@ export function SkillMapManager({
                   setStatus("self_reported");
                   setLevel("beginner");
                 }}
-                className="rounded-full bg-white px-3 py-1 text-xs font-medium text-rose-800 ring-1 ring-rose-200 hover:bg-rose-100"
+                className="rounded-lg border border-[#d1d5df] bg-white px-3.5 py-1.5 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
               >
                 + {s.name}
               </button>
@@ -318,29 +324,28 @@ export function SkillMapManager({
         </section>
       )}
 
-      {/* Existing Evidence Table / Cards */}
-      <section className="space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-[#0f2942]">
-            Recorded Skills & Evidence ({visibleEvidence.length})
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4e6ed] pb-3">
+          <h2 className="text-xl font-semibold text-[#0f1333]">
+            Recorded evidence
           </h2>
-          <div className="flex flex-wrap gap-1.5 text-xs">
+          <div className="flex flex-wrap gap-5 text-[15px]">
             {(
               [
                 ["all", "All"],
-                ["role", "Target Role"],
+                ["role", "Target role"],
                 ["demonstrated", "Demonstrated"],
-                ["self_reported", "Self-Reported"],
+                ["self_reported", "Self-reported"],
               ] as const
             ).map(([key, label]) => (
               <button
                 key={key}
                 type="button"
                 onClick={() => setFilterMode(key)}
-                className={`rounded-full px-3 py-1 font-medium transition ${
+                className={`pb-1 border-b-2 transition-colors duration-150 ${
                   filterMode === key
-                    ? "bg-[#0f2942] text-white"
-                    : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                    ? "border-[#4f2cc9] text-[#0f1333] font-medium"
+                    : "border-transparent text-[#555e70] hover:text-[#0f1333]"
                 }`}
               >
                 {label}
@@ -349,77 +354,78 @@ export function SkillMapManager({
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <ul className="divide-y divide-[#e4e6ed]">
           {visibleEvidence.map((ev) => {
             const skill = skillMap.get(ev.skillId);
             const safeUrl = safeExternalUrl(ev.sourceUrl);
             const isEditing = editingId === ev.id;
             return (
-              <div
-                key={ev.id}
-                className="card p-5"
-              >
+              <li key={ev.id} className="py-5">
                 {isEditing ? (
-                  <div className="space-y-3">
-                    <div className="font-bold text-base text-[#0f1333]">
-                      Correct Evidence: {skill?.name ?? ev.skillId}
+                  <div className="space-y-4">
+                    <div className="text-lg font-semibold text-[#0f1333]">
+                      Edit {skill?.name ?? ev.skillId}
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       <select
+                        aria-label="Evidence status"
                         value={editStatus}
                         onChange={(e) =>
                           setEditStatus(
                             e.target.value as "demonstrated" | "self_reported"
                           )
                         }
-                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white"
+                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base bg-white"
                       >
-                        <option value="demonstrated">Demonstrated (×1.0)</option>
+                        <option value="demonstrated">Demonstrated</option>
                         <option value="self_reported">Self-reported (×0.5)</option>
                       </select>
                       <select
+                        aria-label="Skill level"
                         value={editLevel}
                         onChange={(e) => setEditLevel(e.target.value as SkillLevel)}
-                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm bg-white"
+                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base bg-white"
                       >
                         <option value="beginner">Beginner</option>
                         <option value="intermediate">Intermediate</option>
                         <option value="advanced">Advanced</option>
                       </select>
                       <input
+                        aria-label="Evidence title"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base"
                       />
                     </div>
                     <input
+                      aria-label="Evidence description"
                       value={editDetail}
                       onChange={(e) => setEditDetail(e.target.value)}
-                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm"
+                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-base"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1d5df] px-3.5 py-1.5 text-sm font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
                       >
-                        <X className="h-3.5 w-3.5" /> Cancel
+                        <X className="h-4 w-4" aria-hidden="true" /> Cancel
                       </button>
                       <button
                         type="button"
                         onClick={() => saveEdit(ev.id)}
                         disabled={busy}
-                        className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f1333] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#232852]"
                       >
-                        <Check className="h-3.5 w-3.5" /> Save Correction
+                        <Check className="h-4 w-4" aria-hidden="true" /> Save changes
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="space-y-2 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-bold text-lg text-[#0f1333]">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="text-xl font-semibold text-[#0f1333]">
                           {skill?.name ?? ev.skillId}
                         </span>
                         <SkillStatusBadge
@@ -427,45 +433,33 @@ export function SkillMapManager({
                           level={ev.level}
                           verified={ev.verifiedByFaculty}
                         />
-                        {roleSet.has(ev.skillId) && (
-                          <span className="rounded-md bg-[#eef2ff] px-2.5 py-0.5 text-sm font-bold text-[#4f2cc9] border border-[#c7d2fe]">
-                            In target role
-                          </span>
-                        )}
                         {ev.origin === "ai_approved" && (
-                          <span className="rounded-md bg-blue-50 px-2.5 py-0.5 text-sm font-semibold text-blue-900 border border-blue-300">
-                            AI-extracted · Human approved
+                          <span className="text-sm font-medium text-[#4f2cc9]">
+                            Approved extraction
                           </span>
                         )}
                       </div>
-                      <div className="text-base text-[#16202a] font-semibold">
+                      <div className="text-base font-medium text-[#0f1333]">
                         {ev.evidenceTitle}
                       </div>
                       {ev.evidenceDetail && (
-                        <p className="text-[15px] text-[#3e4c59] leading-relaxed">
+                        <p className="text-[15px] text-[#475069] max-w-3xl">
                           {ev.evidenceDetail}
                         </p>
                       )}
-                      <div className="flex flex-wrap items-center gap-4 text-sm text-[#4b5563]">
-                        <span>Type: {ev.evidenceType}</span>
-                        {ev.verifiedByFaculty && (
-                          <span className="inline-flex items-center gap-1 text-emerald-800 font-bold">
-                            <ShieldCheck className="h-4 w-4" /> Verified by faculty
-                          </span>
-                        )}
-                        {safeUrl && (
-                          <a
-                            href={safeUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#4f2cc9] font-semibold hover:underline"
-                          >
-                            Evidence link <ExternalLink className="h-4 w-4" />
-                          </a>
-                        )}
-                      </div>
+                      {safeUrl && (
+                        <a
+                          href={safeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[15px] font-medium text-[#4f2cc9] hover:underline"
+                        >
+                          Open evidence link
+                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      )}
                       {skill && skill.prerequisiteSkillIds.length > 0 && (
-                        <div className="text-sm text-[#52606d]">
+                        <div className="text-sm text-[#555e70]">
                           Prerequisites:{" "}
                           {skill.prerequisiteSkillIds
                             .map((pid) => skillMap.get(pid)?.name ?? pid)
@@ -474,13 +468,13 @@ export function SkillMapManager({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-3 shrink-0">
                       <LevelPill level={ev.level} />
                       <button
                         type="button"
                         onClick={() => startEdit(ev)}
                         aria-label={`Correct ${skill?.name ?? "skill"}`}
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-[#0f2942]"
+                        className="rounded-lg p-2 text-[#555e70] hover:bg-[#f6f6f9] hover:text-[#0f1333]"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -489,22 +483,22 @@ export function SkillMapManager({
                         onClick={() => removeEvidence(ev.id)}
                         disabled={busy}
                         aria-label={`Delete ${skill?.name ?? "skill"}`}
-                        className="rounded-lg p-1.5 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
+                        className="rounded-lg p-2 text-[#555e70] hover:bg-rose-50 hover:text-rose-700"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
                 )}
-              </div>
+              </li>
             );
           })}
           {visibleEvidence.length === 0 && (
-            <div className="rounded-xl bg-white p-6 text-center text-sm text-slate-500 ring-1 ring-slate-200">
-              No skill evidence matches this filter yet. Add one above or extract from a resume!
-            </div>
+            <li className="py-10 text-base text-[#555e70]">
+              No skill evidence matches this filter. Add an entry above to see it here.
+            </li>
           )}
-        </div>
+        </ul>
       </section>
     </div>
   );

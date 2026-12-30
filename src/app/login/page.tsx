@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ShieldCheck, ArrowRight, UserPlus, LogIn, Info } from "lucide-react";
 
 function LoginFormInner() {
   const router = useRouter();
@@ -43,7 +42,7 @@ function LoginFormInner() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setError(data.error || "Authentication failed.");
+        setError(data.error || "Sign in failed. Check your email and password.");
         return;
       }
       router.push(data.user?.role === "faculty" ? "/faculty" : "/dashboard");
@@ -68,36 +67,36 @@ function LoginFormInner() {
   }
 
   return (
-    <div className="min-h-screen paper-canvas flex flex-col justify-center px-5 py-12">
-      <div className="max-w-lg w-full mx-auto space-y-6">
-        <div className="flex flex-col items-center space-y-2">
-          <Link href="/" className="inline-flex justify-center">
+    <div className="min-h-screen bg-[#f6f6f9] flex flex-col justify-center px-5 py-12 text-[#0f1333]">
+      <div className="max-w-md w-full mx-auto space-y-8">
+        <div className="flex justify-center">
+          <Link href="/" aria-label="Skillify home">
             <Image
               src="/skillify-logo-transparent.png"
-              alt="Skillify — Bridge Your Skills. Build Your Future."
-              width={260}
-              height={168}
-              className="w-[230px] h-auto"
+              alt="Skillify"
+              width={240}
+              height={155}
+              className="w-[210px] h-auto"
               priority
             />
           </Link>
         </div>
 
-        <div className="card p-7 sm:p-8 space-y-6 border-t-4 border-t-[#4f2cc9]">
-          <div className="grid grid-cols-2 rounded-xl bg-[#eef0fb] p-1.5 text-[15px] font-bold">
+        <div className="rounded-xl bg-white border border-[#e4e6ed] p-8 space-y-6">
+          <div className="flex border-b border-[#e4e6ed] gap-6">
             <button
               type="button"
               onClick={() => {
                 setMode("login");
                 setError(null);
               }}
-              className={`rounded-lg py-2.5 flex items-center justify-center gap-2 transition ${
+              className={`pb-3 text-base font-medium border-b-2 transition-colors duration-150 ${
                 mode === "login"
-                  ? "bg-white text-[#0f1333] shadow-sm"
-                  : "text-[#475069] hover:text-[#0f1333]"
+                  ? "border-[#4f2cc9] text-[#0f1333]"
+                  : "border-transparent text-[#555e70] hover:text-[#0f1333]"
               }`}
             >
-              <LogIn className="h-4 w-4" /> Sign in
+              Sign in
             </button>
             <button
               type="button"
@@ -107,13 +106,13 @@ function LoginFormInner() {
                 setPassword("");
                 setError(null);
               }}
-              className={`rounded-lg py-2.5 flex items-center justify-center gap-2 transition ${
+              className={`pb-3 text-base font-medium border-b-2 transition-colors duration-150 ${
                 mode === "signup"
-                  ? "bg-white text-[#0f1333] shadow-sm"
-                  : "text-[#475069] hover:text-[#0f1333]"
+                  ? "border-[#4f2cc9] text-[#0f1333]"
+                  : "border-transparent text-[#555e70] hover:text-[#0f1333]"
               }`}
             >
-              <UserPlus className="h-4 w-4" /> Student Signup
+              Create student account
             </button>
           </div>
 
@@ -121,8 +120,8 @@ function LoginFormInner() {
             {mode === "signup" && (
               <>
                 <div>
-                  <label htmlFor="fullName" className="block text-sm font-bold text-[#16202a] mb-1.5">
-                    Full Name (use a demo name)
+                  <label htmlFor="fullName" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                    Full name
                   </label>
                   <input
                     id="fullName"
@@ -130,20 +129,20 @@ function LoginFormInner() {
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Alex Demo"
-                    className="w-full rounded-xl border border-[#c8cee2] bg-white px-4 py-2.5 text-base focus:border-[#4f2cc9] focus:outline-none"
+                    placeholder="Alex Demo"
+                    className="w-full rounded-lg border border-[#d1d5df] bg-white px-3.5 py-2.5 text-base"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="branch" className="block text-sm font-bold text-[#16202a] mb-1.5">
+                    <label htmlFor="branch" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
                       Branch
                     </label>
                     <select
                       id="branch"
                       value={branch}
                       onChange={(e) => setBranch(e.target.value)}
-                      className="w-full rounded-xl border border-[#c8cee2] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2.5 text-base bg-white"
                     >
                       <option value="IT">IT</option>
                       <option value="CSE">CSE</option>
@@ -153,14 +152,14 @@ function LoginFormInner() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="year" className="block text-sm font-bold text-[#16202a] mb-1.5">
-                      Year of Study
+                    <label htmlFor="year" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                      Year
                     </label>
                     <select
                       id="year"
                       value={yearOfStudy}
                       onChange={(e) => setYearOfStudy(Number(e.target.value))}
-                      className="w-full rounded-xl border border-[#c8cee2] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2.5 text-base bg-white"
                     >
                       <option value={1}>Year 1</option>
                       <option value={2}>Year 2</option>
@@ -170,24 +169,24 @@ function LoginFormInner() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="registerNo" className="block text-sm font-bold text-[#16202a] mb-1.5">
-                    Demo ID (optional)
+                  <label htmlFor="registerNo" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                    Demo ID
                   </label>
                   <input
                     id="registerNo"
                     type="text"
                     value={registerNo}
                     onChange={(e) => setRegisterNo(e.target.value)}
-                    placeholder="e.g. DEMO-2026-099"
-                    className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
+                    placeholder="DEMO-2026-099"
+                    className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label htmlFor="email" className="block text-sm font-bold text-[#16202a] mb-1.5">
-                Email Address
+              <label htmlFor="email" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                Email
               </label>
               <input
                 id="email"
@@ -196,12 +195,12 @@ function LoginFormInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.edu"
-                className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-bold text-[#16202a] mb-1.5">
+              <label htmlFor="password" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
                 Password
               </label>
               <input
@@ -211,15 +210,15 @@ function LoginFormInner() {
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
+                placeholder="At least 6 characters"
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="rounded-xl bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900 border border-rose-300"
+                className="rounded-lg bg-rose-50 px-4 py-3 text-[15px] font-medium text-rose-900 border border-rose-200"
               >
                 {error}
               </div>
@@ -228,54 +227,34 @@ function LoginFormInner() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl brand-gradient px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2 transition-opacity shadow-sm"
+              className="w-full rounded-lg bg-[#0f1333] px-5 py-3 text-base font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
             >
               {loading
                 ? "Please wait..."
                 : mode === "login"
                   ? "Sign in"
                   : "Create student account"}
-              <ArrowRight className="h-5 w-5" />
             </button>
           </form>
 
-          {mode === "signup" && (
-            <p className="text-sm text-[#4b5563] flex items-start gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#4f2cc9] shrink-0 mt-0.5" />
-              Self-signup always assigns the <strong>student</strong> role. Faculty
-              accounts can only be created by the admin on the server.
-            </p>
-          )}
-
-          <div className="border-t border-[#dfe3f0] pt-5 space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#3e4c59]">
-              <Info className="h-4 w-4 text-[#4f2cc9]" />
-              Quick Demo Accounts (click to fill)
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="border-t border-[#e4e6ed] pt-5 space-y-3">
+            <div className="text-sm font-medium text-[#555e70]">Demo accounts</div>
+            <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => fillDemo("student")}
-                className="rounded-xl border border-[#c8cee2] bg-[#f5f6fb] px-4 py-3 text-left hover:bg-[#eef2ff] hover:border-[#4f2cc9] transition"
+                className="rounded-lg border border-[#e4e6ed] px-3.5 py-2.5 text-left text-[15px] hover:bg-[#f6f6f9] transition-colors duration-150"
               >
-                <div className="text-base font-bold text-[#0f1333]">
-                  Student Demo
-                </div>
-                <div className="text-sm text-[#4b5563] truncate">
-                  Alex Rivera · student.demo@example.edu
-                </div>
+                <div className="font-medium text-[#0f1333]">Student Demo</div>
+                <div className="text-sm text-[#555e70]">Alex Rivera</div>
               </button>
               <button
                 type="button"
                 onClick={() => fillDemo("faculty")}
-                className="rounded-xl border border-[#c8cee2] bg-[#f5f6fb] px-4 py-3 text-left hover:bg-blue-50 hover:border-blue-700 transition"
+                className="rounded-lg border border-[#e4e6ed] px-3.5 py-2.5 text-left text-[15px] hover:bg-[#f6f6f9] transition-colors duration-150"
               >
-                <div className="text-base font-bold text-[#0f1333]">
-                  Faculty Demo
-                </div>
-                <div className="text-sm text-[#4b5563] truncate">
-                  Dr. Alice Mercer · faculty.demo@example.edu
-                </div>
+                <div className="font-medium text-[#0f1333]">Faculty Demo</div>
+                <div className="text-sm text-[#555e70]">Dr. Alice Mercer</div>
               </button>
             </div>
           </div>
@@ -287,7 +266,7 @@ function LoginFormInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen paper-canvas" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#f6f6f9]" />}>
       <LoginFormInner />
     </Suspense>
   );

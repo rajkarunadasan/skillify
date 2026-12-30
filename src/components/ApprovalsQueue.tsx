@@ -2,13 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Check,
-  X,
-  ShieldCheck,
-  AlertTriangle,
-  Quote,
-} from "lucide-react";
 import type {
   RoleProfile,
   Skill,
@@ -97,8 +90,8 @@ export function ApprovalsQueue({
       }
       setFeedback(
         decision === "rejected"
-          ? `Rejected "${sug.suggestedSkillName}" — excluded from scoring.`
-          : `Saved "${sug.suggestedSkillName}" as ${decision}. Gap analysis updated!`
+          ? `Rejected "${sug.suggestedSkillName}".`
+          : `Saved "${sug.suggestedSkillName}" as ${decision}.`
       );
       router.refresh();
     } finally {
@@ -107,24 +100,24 @@ export function ApprovalsQueue({
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
-            Extraction Review Queue ({pendingCount} pending)
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-4">
+        <div className="space-y-1.5">
+          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+            Extraction review queue
           </h1>
-          <p className="text-base text-[#3e4c59] mt-1">
-            Every extracted skill is a suggestion only. Approve, edit, or reject each item before it counts in your skill map or role requirements.
+          <p className="text-lg text-[#475069]">
+            Extracted skills stay out of gap scoring until approved.
           </p>
         </div>
-        <div className="flex gap-2 text-sm">
+        <div className="flex gap-6 text-[15px]">
           <button
             type="button"
             onClick={() => setFilter("pending")}
-            className={`rounded-full px-4 py-2 font-bold ${
+            className={`pb-1 border-b-2 transition-colors duration-150 ${
               filter === "pending"
-                ? "bg-[#0f1333] text-white"
-                : "bg-white text-[#3e4c59] border border-[#c8cee2]"
+                ? "border-[#4f2cc9] text-[#0f1333] font-medium"
+                : "border-transparent text-[#555e70] hover:text-[#0f1333]"
             }`}
           >
             Pending ({pendingCount})
@@ -132,36 +125,38 @@ export function ApprovalsQueue({
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`rounded-full px-4 py-2 font-bold ${
+            className={`pb-1 border-b-2 transition-colors duration-150 ${
               filter === "all"
-                ? "bg-[#0f1333] text-white"
-                : "bg-white text-[#3e4c59] border border-[#c8cee2]"
+                ? "border-[#4f2cc9] text-[#0f1333] font-medium"
+                : "border-transparent text-[#555e70] hover:text-[#0f1333]"
             }`}
           >
-            All History ({suggestions.length})
+            All ({suggestions.length})
           </button>
         </div>
       </div>
 
       {feedback && (
-        <div className="rounded-lg bg-teal-50 px-4 py-2.5 text-sm text-teal-900 ring-1 ring-teal-200">
+        <div
+          role="status"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+        >
           {feedback}
         </div>
       )}
 
       {visible.length === 0 ? (
-        <div className="rounded-xl bg-white p-10 text-center ring-1 ring-slate-200 space-y-2">
-          <ShieldCheck className="h-8 w-8 text-teal-600 mx-auto" />
-          <div className="font-semibold text-[#0f2942]">
-            No {filter === "pending" ? "pending " : ""}suggestions to review
+        <div className="py-12 text-center space-y-2">
+          <div className="text-xl font-semibold text-[#0f1333]">
+            No {filter === "pending" ? "pending " : ""}suggestions
           </div>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Upload a resume or extract skills from your projects on the Profile page
-            {userRole === "faculty" ? " (or from any job description on Target Roles)" : ""} to see items here.
+          <p className="text-base text-[#555e70]">
+            Upload a resume on Profile
+            {userRole === "faculty" ? " or extract a job description on Roles" : ""} to review suggestions here.
           </p>
         </div>
       ) : (
-        <div className="space-y-4">
+        <ul className="divide-y divide-[#e4e6ed]">
           {visible.map((sug) => {
             const d = drafts[sug.id] ?? {
               skillId: sug.skillId ?? skills[0]?.id ?? "",
@@ -179,35 +174,32 @@ export function ApprovalsQueue({
                   d.isMandatory !== Boolean(sug.isMandatory)));
 
             return (
-              <div
-                key={sug.id}
-                className="card p-6 space-y-4 border-l-4 border-l-blue-700"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xl font-extrabold text-[#0f1333]">
+              <li key={sug.id} className="py-7 space-y-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-2xl font-semibold text-[#0f1333]">
                       {sug.suggestedSkillName}
                     </span>
                     <AiOriginBadge
                       isAiGenerated={sug.isAiGenerated}
                       label={sug.aiLabel}
                     />
-                    <span className="rounded-md bg-[#eef0fb] px-2.5 py-1 text-sm font-semibold text-[#16202a]">
+                    <span className="text-sm text-[#555e70]">
                       {sug.ownerType === "resume"
-                        ? "Resume / Project"
-                        : `JD: ${roleMap.get(sug.roleId ?? "")?.title ?? "Job role"}`}
+                        ? "Resume"
+                        : roleMap.get(sug.roleId ?? "")?.title ?? "Job role"}
                     </span>
-                    <span className="font-mono text-sm text-[#4b5563] font-semibold">
-                      conf {Math.round(sug.confidence * 100)}%
+                    <span className="text-sm tabular-nums text-[#555e70]">
+                      {Math.round(sug.confidence * 100)}% confidence
                     </span>
                   </div>
 
                   {!isPending && (
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${
+                      className={`text-sm font-medium ${
                         sug.status === "rejected"
-                          ? "bg-rose-50 text-rose-800"
-                          : "bg-teal-50 text-teal-800"
+                          ? "text-rose-800"
+                          : "text-emerald-800"
                       }`}
                     >
                       {sug.status}
@@ -215,44 +207,38 @@ export function ApprovalsQueue({
                   )}
                 </div>
 
-                {/* Verbatim snippet + grounding verification */}
-                <div className="rounded-xl bg-[#f5f6fb] p-4 border border-[#dfe3f0] space-y-2 text-[15px]">
-                  <div className="flex items-start gap-2.5 text-[#1f2933]">
-                    <Quote className="h-4 w-4 text-[#52606d] shrink-0 mt-1" />
-                    <span>{sug.evidenceSnippet}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm">
-                    {sug.snippetVerified ? (
-                      <>
-                        <ShieldCheck className="h-4 w-4 text-emerald-700" />
-                        <span className="text-emerald-900 font-bold">
-                          Quote verified in PII-redacted source text
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <AlertTriangle className="h-4 w-4 text-amber-700" />
-                        <span className="text-amber-900 font-bold">
-                          Quote could not be matched verbatim — inspect manually
-                        </span>
-                      </>
-                    )}
+                <div className="space-y-1 max-w-3xl">
+                  <blockquote className="text-base text-[#374151] italic">
+                    &ldquo;{sug.evidenceSnippet}&rdquo;
+                  </blockquote>
+                  <div
+                    className={`text-sm font-medium ${
+                      sug.snippetVerified ? "text-emerald-800" : "text-amber-800"
+                    }`}
+                  >
+                    {sug.snippetVerified
+                      ? "Quote matched in redacted source text"
+                      : "Quote not matched verbatim, check before approving"}
                   </div>
                 </div>
 
                 {isPending && (
-                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pt-1">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
+                  <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-1">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
                       <div>
-                        <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
-                          Map to Taxonomy Skill
+                        <label
+                          htmlFor={`skill-${sug.id}`}
+                          className="block text-sm font-medium text-[#555e70] mb-1"
+                        >
+                          Taxonomy skill
                         </label>
                         <select
+                          id={`skill-${sug.id}`}
                           value={d.skillId}
                           onChange={(e) =>
                             patchDraft(sug.id, { skillId: e.target.value })
                           }
-                          className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
                         >
                           {skills.map((sk) => (
                             <option key={sk.id} value={sk.id}>
@@ -263,17 +249,21 @@ export function ApprovalsQueue({
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
+                        <label
+                          htmlFor={`level-${sug.id}`}
+                          className="block text-sm font-medium text-[#555e70] mb-1"
+                        >
                           Level
                         </label>
                         <select
+                          id={`level-${sug.id}`}
                           value={d.level}
                           onChange={(e) =>
                             patchDraft(sug.id, {
                               level: e.target.value as SkillLevel,
                             })
                           }
-                          className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                          className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
                         >
                           <option value="beginner">Beginner</option>
                           <option value="intermediate">Intermediate</option>
@@ -283,10 +273,14 @@ export function ApprovalsQueue({
 
                       {sug.ownerType === "resume" ? (
                         <div>
-                          <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
-                            Count As
+                          <label
+                            htmlFor={`count-${sug.id}`}
+                            className="block text-sm font-medium text-[#555e70] mb-1"
+                          >
+                            Count as
                           </label>
                           <select
+                            id={`count-${sug.id}`}
                             value={d.evidenceStatus}
                             onChange={(e) =>
                               patchDraft(sug.id, {
@@ -295,23 +289,23 @@ export function ApprovalsQueue({
                                   | "self_reported",
                               })
                             }
-                            className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                            className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
                           >
-                            <option value="self_reported">
-                              Self-reported (×0.5)
-                            </option>
-                            <option value="demonstrated">
-                              Demonstrated (linked snippet ×1.0)
-                            </option>
+                            <option value="self_reported">Self-reported (×0.5)</option>
+                            <option value="demonstrated">Demonstrated (×1.0)</option>
                           </select>
                         </div>
                       ) : (
-                        <div className="flex items-end gap-2">
+                        <div className="flex items-end gap-3">
                           <div className="flex-1">
-                            <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
-                              Weight (1–5)
+                            <label
+                              htmlFor={`wt-${sug.id}`}
+                              className="block text-sm font-medium text-[#555e70] mb-1"
+                            >
+                              Weight
                             </label>
                             <input
+                              id={`wt-${sug.id}`}
                               type="number"
                               min={1}
                               max={5}
@@ -321,10 +315,10 @@ export function ApprovalsQueue({
                                   weight: Math.min(5, Math.max(1, Number(e.target.value))),
                                 })
                               }
-                              className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px] tabular-nums"
                             />
                           </div>
-                          <label className="inline-flex items-center gap-1 text-xs pb-1.5">
+                          <label className="inline-flex items-center gap-2 text-[15px] pb-2">
                             <input
                               type="checkbox"
                               checked={d.isMandatory}
@@ -343,26 +337,25 @@ export function ApprovalsQueue({
                         type="button"
                         disabled={busyId === sug.id}
                         onClick={() => review(sug, "rejected")}
-                        className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+                        className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-rose-800 hover:bg-rose-50 transition-colors duration-150"
                       >
-                        <X className="h-3.5 w-3.5" /> Reject
+                        Reject
                       </button>
                       <button
                         type="button"
                         disabled={busyId === sug.id}
                         onClick={() => review(sug, changed ? "edited" : "approved")}
-                        className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+                        className="rounded-lg bg-[#0f1333] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#232852] transition-colors duration-150"
                       >
-                        <Check className="h-3.5 w-3.5" />
-                        {changed ? "Edit & Approve" : "Approve"}
+                        {changed ? "Edit & approve" : "Approve"}
                       </button>
                     </div>
                   </div>
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </div>
   );

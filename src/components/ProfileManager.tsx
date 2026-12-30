@@ -2,17 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Plus,
-  Trash2,
-  Save,
-  BookOpen,
-  FolderGit2,
-  Upload,
-  ShieldAlert,
-  Sparkles,
-  FileText,
-} from "lucide-react";
+import { Trash2, Upload } from "lucide-react";
 import type {
   AppUser,
   ResumeRecord,
@@ -41,7 +31,6 @@ export function ProfileManager({
   const [courses, setCourses] = useState<StudentCourse[]>(initialProfile?.courses ?? []);
   const [projects, setProjects] = useState<StudentProject[]>(initialProfile?.projects ?? []);
 
-  // New course/project forms
   const [cCode, setCCode] = useState("");
   const [cTitle, setCTitle] = useState("");
   const [cGrade, setCGrade] = useState("A");
@@ -52,7 +41,6 @@ export function ProfileManager({
   const [pStack, setPStack] = useState("");
   const [pUrl, setPUrl] = useState("");
 
-  // Resume upload & extraction
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [pastedText, setPastedText] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -86,7 +74,7 @@ export function ProfileManager({
         setNotice({ ok: false, text: data.error || "Could not save profile." });
         return;
       }
-      setNotice({ ok: true, text: "Profile saved successfully." });
+      setNotice({ ok: true, text: "Profile saved." });
       router.refresh();
     } finally {
       setSaving(false);
@@ -135,7 +123,7 @@ export function ProfileManager({
     if (!selectedFile && pastedText.trim().length < 20) {
       setNotice({
         ok: false,
-        text: "Choose a PDF/TXT file (max 5 MB) or paste at least 20 characters of resume text.",
+        text: "Choose a PDF or text file under 5 MB, or paste at least 20 characters.",
       });
       return;
     }
@@ -161,7 +149,7 @@ export function ProfileManager({
       setSelectedFile(null);
       setPastedText("");
       setExtractResult({
-        message: `Queued ${data.suggestions?.length ?? 0} suggestion(s) from "${data.resume.originalFilename}" (${data.aiLabel}). Open Review Queue to approve, edit, or reject before counting.`,
+        message: `Queued ${data.suggestions?.length ?? 0} suggestion(s) from "${data.resume.originalFilename}". Open Review to approve, edit, or reject each item.`,
         redaction: data.resume.redactionSummary,
         injectionSignals: data.injectionSignals,
       });
@@ -183,7 +171,7 @@ export function ProfileManager({
     if (projectText.trim().length < 20) {
       setNotice({
         ok: false,
-        text: "Add at least one course or project first before extracting.",
+        text: "Add at least one course or project before extracting skills.",
       });
       return;
     }
@@ -207,7 +195,7 @@ export function ProfileManager({
         return;
       }
       setExtractResult({
-        message: `Queued ${data.suggestions?.length ?? 0} suggestion(s) from your saved projects & courses (${data.aiLabel}). Review them in Review Queue.`,
+        message: `Queued ${data.suggestions?.length ?? 0} suggestion(s) from your courses and projects. Open Review to check them.`,
         redaction: data.redactionSummary,
         injectionSignals: data.injectionSignals,
       });
@@ -218,124 +206,217 @@ export function ProfileManager({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
-            Profile & Resume Upload
+        <div className="space-y-2">
+          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+            Profile and resume
           </h1>
-          <p className="text-base text-[#3e4c59] mt-1">
-            {user.fullName} · {user.department}
-            {user.registerNo ? ` · ${user.registerNo}` : ""}
+          <p className="text-lg text-[#475069]">
+            {user.fullName}
+            {user.registerNo ? `, ${user.registerNo}` : ""}
           </p>
         </div>
         <button
           type="button"
           onClick={saveProfile}
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] disabled:opacity-60"
+          className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
         >
-          <Save className="h-5 w-5" />
-          {saving ? "Saving..." : "Save Profile Changes"}
+          {saving ? "Saving..." : "Save changes"}
         </button>
       </div>
 
       {notice && (
         <div
           role={notice.ok ? "status" : "alert"}
-          className={`rounded-xl px-4 py-3 text-[15px] font-semibold border ${
+          className={`rounded-lg border px-4 py-3 text-[15px] ${
             notice.ok
-              ? "bg-emerald-50 text-emerald-950 border-emerald-300"
-              : "bg-rose-50 text-rose-950 border-rose-300"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
+              : "border-rose-200 bg-rose-50 text-rose-950"
           }`}
         >
           {notice.text}
         </div>
       )}
 
-      {/* Basic Profile */}
-      <section className="card p-6 space-y-4">
-        <h2 className="text-xl font-bold text-[#0f1333]">Academic Summary</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Resume Upload & Extraction placed prominently */}
+      <section className="border-y border-[#e4e6ed] py-8 space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-semibold text-[#0f1333]">
+            Extract skills from resume
+          </h2>
+          <span className="text-sm text-[#555e70]">
+            {aiConfigured ? "Gemini API connected" : "Keyword helper active"}
+          </span>
+        </div>
+
+        <form onSubmit={handleResumeUpload} className="space-y-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="block text-[15px] font-medium text-[#0f1333] mb-2">
+                Upload PDF or text file (max 5 MB)
+              </label>
+              <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#c8cdd9] bg-[#f6f6f9] p-6 text-center cursor-pointer hover:border-[#4f2cc9] transition-colors duration-150">
+                <Upload className="h-6 w-6 text-[#555e70] mb-2" aria-hidden="true" />
+                <span className="text-base font-medium text-[#0f1333]">
+                  {selectedFile ? selectedFile.name : "Choose file"}
+                </span>
+                <input
+                  type="file"
+                  accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+                  className="sr-only"
+                  onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
+                />
+              </label>
+            </div>
+
+            <div>
+              <label
+                htmlFor="paste-resume"
+                className="block text-[15px] font-medium text-[#0f1333] mb-2"
+              >
+                Or paste resume text
+              </label>
+              <textarea
+                id="paste-resume"
+                rows={4}
+                placeholder="Paste demo resume text with no real personal details"
+                value={pastedText}
+                onChange={(e) => setPastedText(e.target.value)}
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              />
+            </div>
+          </div>
+
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              disabled={uploading}
+              className="rounded-lg border border-[#0f1333] bg-white px-5 py-2.5 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9] disabled:opacity-60 transition-colors duration-150"
+            >
+              {uploading ? "Extracting..." : "Redact & extract suggestions"}
+            </button>
+          </div>
+        </form>
+
+        {extractResult && (
+          <div className="rounded-lg border border-[#c7d2fe] bg-[#f5f6ff] p-4 space-y-2 text-[15px] text-[#0f1333]">
+            <div className="font-medium">{extractResult.message}</div>
+            {extractResult.redaction && (
+              <div className="text-[#475069]">
+                PII removed before extraction: {extractResult.redaction.totalRemoved} item(s).
+              </div>
+            )}
+            {extractResult.injectionSignals &&
+              extractResult.injectionSignals.length > 0 && (
+                <div
+                  role="alert"
+                  className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-amber-950 font-medium"
+                >
+                  Prompt-injection patterns detected: {extractResult.injectionSignals.join(", ")}.
+                </div>
+              )}
+          </div>
+        )}
+
+        {resumes.length > 0 && (
+          <ul className="divide-y divide-[#e4e6ed] pt-2">
+            {resumes.map((r) => (
+              <li
+                key={r.id}
+                className="py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
+              >
+                <span className="font-medium text-[#0f1333]">
+                  {r.originalFilename}
+                </span>
+                <span className="text-sm text-[#555e70] tabular-nums">
+                  {r.redactionSummary.totalRemoved} PII redacted, {formatDateTime(r.uploadedAt)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      {/* Academic summary */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold text-[#0f1333]">
+          Academic details
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="prof-headline" className="block text-xs font-medium text-slate-600 mb-1">
+            <label htmlFor="prof-headline" className="block text-[15px] font-medium text-[#0f1333] mb-1">
               Headline
             </label>
             <input
               id="prof-headline"
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
-              placeholder="e.g. 3rd-year IT student aiming for Full-Stack roles"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
             />
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label htmlFor="prof-branch" className="block text-xs font-medium text-slate-600 mb-1">
-                Branch
-              </label>
-              <input
-                id="prof-branch"
-                value={branch}
-                onChange={(e) => setBranch(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label htmlFor="prof-year" className="block text-xs font-medium text-slate-600 mb-1">
-                Year
-              </label>
-              <input
-                id="prof-year"
-                type="number"
-                min={1}
-                max={5}
-                value={yearOfStudy}
-                onChange={(e) => setYearOfStudy(Number(e.target.value))}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              />
-            </div>
+          <div>
+            <label htmlFor="prof-branch" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Branch
+            </label>
+            <input
+              id="prof-branch"
+              value={branch}
+              onChange={(e) => setBranch(e.target.value)}
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+            />
+          </div>
+          <div>
+            <label htmlFor="prof-year" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              Year
+            </label>
+            <input
+              id="prof-year"
+              type="number"
+              min={1}
+              max={5}
+              value={yearOfStudy}
+              onChange={(e) => setYearOfStudy(Number(e.target.value))}
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base tabular-nums"
+            />
           </div>
         </div>
         <div>
-          <label htmlFor="prof-bio" className="block text-xs font-medium text-slate-600 mb-1">
-            Short Bio (synthetic data only — do not enter sensitive personal details)
+          <label htmlFor="prof-bio" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            Bio
           </label>
           <textarea
             id="prof-bio"
             rows={2}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
           />
         </div>
       </section>
 
-      {/* Courses & Projects */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4">
-          <h2 className="text-base font-semibold text-[#0f2942] flex items-center gap-2">
-            <BookOpen className="h-4 w-4 text-teal-600" />
-            Courses ({courses.length})
-          </h2>
-          <ul className="space-y-2">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-[#e4e6ed] pt-10">
+        <section className="space-y-4">
+          <h2 className="text-2xl font-semibold text-[#0f1333]">Courses</h2>
+          <ul className="divide-y divide-[#e4e6ed]">
             {courses.map((c) => (
               <li
                 key={c.id}
-                className="flex items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm ring-1 ring-slate-200"
+                className="py-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="font-medium text-[#0f2942] truncate">
-                    {c.code} · {c.title}
+                  <div className="text-base font-medium text-[#0f1333]">
+                    {c.code} {c.title}
                   </div>
-                  <div className="text-xs text-slate-500">
-                    {c.gradeOrStatus} · {c.completedTerm}
+                  <div className="text-sm text-[#555e70]">
+                    Grade {c.gradeOrStatus}, {c.completedTerm}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCourses((prev) => prev.filter((x) => x.id !== c.id))}
-                  className="text-slate-400 hover:text-rose-700 p-1"
+                  className="text-[#555e70] hover:text-rose-700 p-2"
                   aria-label={`Remove ${c.title}`}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -343,80 +424,78 @@ export function ProfileManager({
               </li>
             ))}
           </ul>
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+          <div className="grid grid-cols-2 gap-3 pt-2">
             <input
-              placeholder="Code (e.g. IT304)"
+              aria-label="Course code"
+              placeholder="Code (IT304)"
               value={cCode}
               onChange={(e) => setCCode(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
             <input
-              placeholder="Title (e.g. Web Security)"
+              aria-label="Course title"
+              placeholder="Course title"
               value={cTitle}
               onChange={(e) => setCTitle(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
             <input
-              placeholder="Grade / Status"
+              aria-label="Grade or status"
+              placeholder="Grade"
               value={cGrade}
               onChange={(e) => setCGrade(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
             <input
-              placeholder="Term (e.g. Sem 6)"
+              aria-label="Term"
+              placeholder="Term (Sem 6)"
               value={cTerm}
               onChange={(e) => setCTerm(e.target.value)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
           </div>
           <button
             type="button"
             onClick={addCourse}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-[#0f2942] hover:bg-slate-200"
+            className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
           >
-            <Plus className="h-3.5 w-3.5" /> Add Course (remember to Save)
+            Add course
           </button>
         </section>
 
-        <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-semibold text-[#0f2942] flex items-center gap-2">
-              <FolderGit2 className="h-4 w-4 text-teal-600" />
-              Projects ({projects.length})
-            </h2>
+        <section className="space-y-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-semibold text-[#0f1333]">Projects</h2>
             <button
               type="button"
               disabled={uploading || projects.length === 0}
               onClick={extractFromProjects}
-              className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 ring-1 ring-indigo-200 hover:bg-indigo-100 disabled:opacity-50"
+              className="text-[15px] font-medium text-[#4f2cc9] hover:underline disabled:opacity-50"
             >
-              <Sparkles className="h-3 w-3" /> Extract skills
+              Extract skills
             </button>
           </div>
-          <ul className="space-y-2">
+          <ul className="divide-y divide-[#e4e6ed]">
             {projects.map((p) => (
               <li
                 key={p.id}
-                className="flex items-start justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm ring-1 ring-slate-200"
+                className="py-3 flex items-start justify-between gap-3"
               >
-                <div className="min-w-0">
-                  <div className="font-medium text-[#0f2942]">{p.title}</div>
-                  <div className="text-xs text-slate-600">{p.description}</div>
-                  <div className="flex flex-wrap gap-1 mt-1">
-                    {p.techStack.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-[#16202a] border border-[#c8cee2]"
-                      >
-                        {t}
-                      </span>
-                    ))}
+                <div className="min-w-0 space-y-1">
+                  <div className="text-base font-medium text-[#0f1333]">
+                    {p.title}
+                  </div>
+                  <div className="text-[15px] text-[#475069]">
+                    {p.description}
+                  </div>
+                  <div className="text-sm text-[#555e70]">
+                    {p.techStack.join(", ")}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setProjects((prev) => prev.filter((x) => x.id !== p.id))}
-                  className="text-slate-400 hover:text-rose-700 p-1"
+                  className="text-[#555e70] hover:text-rose-700 p-2"
                   aria-label={`Remove ${p.title}`}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -424,167 +503,49 @@ export function ProfileManager({
               </li>
             ))}
           </ul>
-          <div className="space-y-2 pt-2 border-t border-slate-100">
+          <div className="space-y-3 pt-2">
             <input
+              aria-label="Project title"
               placeholder="Project title"
               value={pTitle}
               onChange={(e) => setPTitle(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
             <textarea
+              aria-label="Project description"
               rows={2}
-              placeholder="What you built and outcomes..."
+              placeholder="What you built"
               value={pDesc}
               onChange={(e) => setPDesc(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
             />
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-2 gap-3">
               <input
-                placeholder="Tech stack (comma-separated)"
+                aria-label="Tech stack"
+                placeholder="React, SQL, Git"
                 value={pStack}
                 onChange={(e) => setPStack(e.target.value)}
-                className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
               />
               <input
+                aria-label="Project link"
                 type="url"
-                placeholder="Demo/repo URL (optional)"
+                placeholder="https://github.com/..."
                 value={pUrl}
                 onChange={(e) => setPUrl(e.target.value)}
-                className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
               />
             </div>
           </div>
           <button
             type="button"
             onClick={addProject}
-            className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-[#0f2942] hover:bg-slate-200"
+            className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
           >
-            <Plus className="h-3.5 w-3.5" /> Add Project (remember to Save)
+            Add project
           </button>
         </section>
       </div>
-
-      {/* Secure Resume Upload & PII Redaction */}
-      <section className="card p-6 space-y-5 border-t-4 border-t-blue-700">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 className="text-xl font-bold text-[#0f1333] flex items-center gap-2">
-              <Upload className="h-5 w-5 text-blue-700" />
-              Resume Upload & Skill Extraction (PII-Redacted)
-            </h2>
-            <p className="text-[15px] text-[#3e4c59] mt-1">
-              Accepts PDF (.pdf) or plain text (.txt, .md), max 5 MB. Names, emails, phones, and IDs are stripped before extraction.
-            </p>
-          </div>
-          <span
-            className={`rounded-full px-3 py-1 text-sm font-bold border ${
-              aiConfigured
-                ? "bg-blue-50 text-blue-900 border-blue-300"
-                : "bg-stone-100 text-stone-800 border-stone-300"
-            }`}
-          >
-            {aiConfigured
-              ? "Gemini API Configured"
-              : "No Gemini Key — Keyword Helper + Manual"}
-          </span>
-        </div>
-
-        <form onSubmit={handleResumeUpload} className="space-y-3">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-5 text-center cursor-pointer hover:border-teal-500 transition">
-              <FileText className="h-6 w-6 text-slate-400 mb-1.5" />
-              <span className="text-xs font-semibold text-[#0f2942]">
-                {selectedFile ? selectedFile.name : "Choose PDF or TXT/MD file"}
-              </span>
-              <span className="text-sm text-[#4b5563] mt-1">
-                Max 5 MB · Validated by extension, MIME & magic bytes
-              </span>
-              <input
-                type="file"
-                accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
-                className="sr-only"
-                onChange={(e) => setSelectedFile(e.target.files?.[0] ?? null)}
-              />
-            </label>
-
-            <div>
-              <label htmlFor="paste-resume" className="block text-xs font-medium text-slate-600 mb-1">
-                Or paste synthetic resume text directly
-              </label>
-            <textarea
-              id="paste-resume"
-              rows={5}
-              placeholder="Paste demo resume text here (never include real student personal details)..."
-              value={pastedText}
-              onChange={(e) => setPastedText(e.target.value)}
-              className="w-full rounded-xl border border-[#c8cee2] px-3.5 py-2.5 text-[15px]"
-            />
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 flex-wrap">
-            <span className="text-sm text-[#4b5563]">
-              All extracted skills enter the Review Queue as pending suggestions — nothing counts until you approve it.
-            </span>
-            <button
-              type="submit"
-              disabled={uploading}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-60"
-            >
-              <Sparkles className="h-4 w-4" />
-              {uploading ? "Scanning & Redacting..." : "Redact & Extract Suggestions"}
-            </button>
-          </div>
-        </form>
-
-        {extractResult && (
-          <div className="rounded-lg bg-indigo-50 p-4 ring-1 ring-indigo-200 space-y-2 text-xs text-indigo-950">
-            <div className="font-semibold">{extractResult.message}</div>
-            {extractResult.redaction && (
-              <div className="text-indigo-900">
-                PII removed before extraction:{" "}
-                <strong>{extractResult.redaction.totalRemoved}</strong> item(s) (
-                {extractResult.redaction.namesRemoved} name,{" "}
-                {extractResult.redaction.emailsRemoved} email,{" "}
-                {extractResult.redaction.phonesRemoved} phone,{" "}
-                {extractResult.redaction.registerNosRemoved} reg no,{" "}
-                {extractResult.redaction.personalUrlsRemoved} profile URL,{" "}
-                {extractResult.redaction.addressesRemoved} address).
-              </div>
-            )}
-            {extractResult.injectionSignals && extractResult.injectionSignals.length > 0 && (
-              <div className="flex items-center gap-1.5 rounded bg-amber-100 px-2.5 py-1.5 text-amber-900 font-medium">
-                <ShieldAlert className="h-4 w-4 shrink-0" />
-                Prompt-injection patterns detected and isolated as untrusted data:{" "}
-                {extractResult.injectionSignals.join(", ")}
-              </div>
-            )}
-          </div>
-        )}
-
-        {resumes.length > 0 && (
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Uploaded Resumes ({resumes.length})
-            </h3>
-            <ul className="space-y-1.5">
-              {resumes.map((r) => (
-                <li
-                  key={r.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs ring-1 ring-slate-200"
-                >
-                  <span className="font-medium text-[#0f2942]">
-                    {r.originalFilename} ({(r.sizeBytes / 1024).toFixed(1)} KB)
-                  </span>
-                  <span className="text-slate-500">
-                    {r.redactionSummary.totalRemoved} PII redacted · {formatDateTime(r.uploadedAt)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
     </div>
   );
 }

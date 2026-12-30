@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ExternalLink,
-  GitBranch,
-  Clock,
-  BookOpen,
-  Wrench,
-  CheckCircle2,
-} from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import type { ProgressStatus, RecommendedPathItem } from "@/lib/types";
 import { LevelPill, ProgressBadge, SkillStatusBadge } from "@/components/Badges";
 
@@ -55,9 +48,7 @@ export function LearningPathView({
         setFeedback(data.error || "Could not update progress.");
         return;
       }
-      setFeedback(
-        `Updated "${item.resource.title}" to ${nextStatus.replace("_", " ")}. Visit Progress & History to attach completion evidence.`
-      );
+      setFeedback(`Updated "${item.resource.title}" to ${nextStatus.replace("_", " ")}.`);
       router.refresh();
     } finally {
       setUpdatingId(null);
@@ -65,122 +56,104 @@ export function LearningPathView({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
-            Prioritized Learning Path — {roleTitle}
+        <div className="space-y-2">
+          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+            Prioritized learning path
           </h1>
-          <p className="text-base text-[#3e4c59] mt-1">
-            Ordered by plain deterministic code (prerequisites first, then highest gap impact). Every link comes strictly from our curated catalogue.
-          </p>
+          <p className="text-lg text-[#475069]">{roleTitle}</p>
         </div>
-        <div className="card px-5 py-3 text-[15px] text-[#3e4c59] shrink-0">
-          <strong className="font-mono text-lg font-extrabold text-[#0f1333]">
-            {items.length}
-          </strong>{" "}
-          curated steps ·{" "}
-          <strong className="font-mono text-lg font-extrabold text-[#0f1333]">
-            ~{totalHours}h
-          </strong>{" "}
-          est.
+        <div className="text-base text-[#555e70] tabular-nums">
+          {items.length} curated steps, about {totalHours} hours
         </div>
       </div>
 
       {feedback && (
-        <div className="rounded-xl bg-emerald-50 px-4 py-3 text-[15px] font-semibold text-emerald-950 border border-emerald-300">
+        <div
+          role="status"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+        >
           {feedback}
         </div>
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-xl bg-emerald-50 p-8 text-center ring-1 ring-emerald-200 space-y-2">
-          <CheckCircle2 className="h-8 w-8 text-emerald-600 mx-auto" />
-          <div className="font-semibold text-emerald-950">
-            No remaining gaps for {roleTitle}!
+        <div className="rounded-xl border border-[#e4e6ed] p-10 text-center space-y-2">
+          <div className="text-xl font-semibold text-[#0f1333]">
+            No remaining gaps for {roleTitle}
           </div>
-          <p className="text-sm text-emerald-800">
+          <p className="text-base text-[#555e70]">
             Every required skill meets the target level with demonstrated evidence.
           </p>
         </div>
       ) : (
-        <ol className="space-y-4">
+        <ol className="divide-y divide-[#e4e6ed] border-t border-[#e4e6ed]">
           {items.map((item) => (
             <li
               key={`${item.resource.id}-${item.skillId}`}
-              className="card p-6 space-y-4 border-l-4 border-l-[#4f2cc9]"
+              className="py-8 space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f1333] font-mono text-base font-extrabold text-[#38bdf8]">
-                    {item.order}
+              <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="text-lg font-medium tabular-nums text-[#555e70] w-7">
+                    {item.order}.
                   </span>
-                  <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-lg font-extrabold text-[#0f1333]">
-                        {item.skillName}
-                      </span>
-                      <SkillStatusBadge
-                        status={item.currentStatus}
-                        level={item.currentLevel}
-                      />
-                      <ProgressBadge status={item.progressStatus} />
-                      {item.isPrerequisiteFor.length > 0 && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-900 border border-blue-300">
-                          <GitBranch className="h-4 w-4" />
-                          Prerequisite first
-                        </span>
-                      )}
-                    </div>
-                    <h2 className="text-lg font-bold text-[#0f1333] flex items-center gap-2 flex-wrap">
-                      {item.resource.isProject ? (
-                        <Wrench className="h-5 w-5 text-[#4f2cc9] shrink-0" />
-                      ) : (
-                        <BookOpen className="h-5 w-5 text-blue-700 shrink-0" />
-                      )}
-                      {item.resource.title}
-                    </h2>
-                    <p className="text-[15px] text-[#3e4c59] leading-relaxed">
-                      {item.resource.description}
-                    </p>
-                  </div>
+                  <h2 className="text-2xl font-semibold text-[#0f1333]">
+                    {item.skillName}
+                  </h2>
+                  <SkillStatusBadge
+                    status={item.currentStatus}
+                    level={item.currentLevel}
+                  />
+                  {item.progressStatus !== "not_started" && (
+                    <ProgressBadge status={item.progressStatus} />
+                  )}
+                  {item.isPrerequisiteFor.length > 0 && (
+                    <span className="text-sm font-medium text-[#4f2cc9]">
+                      Prerequisite first
+                    </span>
+                  )}
                 </div>
 
-                <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+                <div className="flex items-center gap-4 text-[15px] text-[#555e70] shrink-0 pl-10 md:pl-0">
                   <LevelPill level={item.resource.difficulty} />
-                  <span className="inline-flex items-center gap-1.5 text-sm text-[#4b5563] font-mono font-semibold">
-                    <Clock className="h-4 w-4" />
-                    {item.resource.estimatedHours}h · {item.resource.resourceType}
+                  <span className="tabular-nums">
+                    {item.resource.estimatedHours} h
                   </span>
+                  <span>{item.resource.resourceType}</span>
                 </div>
               </div>
 
-              {/* Transparent Reason Box */}
-              <div className="rounded-xl bg-[#f5f6fb] p-4 border border-[#dfe3f0] space-y-2 text-[15px]">
-                <div className="font-bold text-[#0f1333]">
-                  Why this step is ranked #{item.order}:
+              <div className="md:pl-10 space-y-3">
+                <div>
+                  <a
+                    href={item.resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg font-semibold text-[#4f2cc9] hover:underline inline-flex items-center gap-1.5"
+                  >
+                    {item.resource.title}
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                  <p className="text-base text-[#475069] mt-1 max-w-3xl">
+                    {item.resource.description}
+                  </p>
                 </div>
-                <p className="text-[#3e4c59] leading-relaxed">
-                  {item.priorityReason}
-                </p>
-                <code className="block font-mono text-sm text-[#0f1333] bg-white px-3 py-2 rounded-lg border border-[#dfe3f0]">
-                  {item.formulaExplanation}
-                </code>
-              </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <a
-                  href={item.resource.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-base font-bold text-[#4f2cc9] hover:underline"
-                >
-                  Open {item.resource.provider} (Curated)
-                  <ExternalLink className="h-4 w-4" />
-                </a>
+                <div className="text-[15px] text-[#475069] space-y-1.5 max-w-3xl">
+                  <p>
+                    <strong className="font-medium text-[#0f1333]">
+                      Why this step is ranked #{item.order}:
+                    </strong>{" "}
+                    {item.priorityReason}
+                  </p>
+                  <code className="block font-mono text-sm text-[#374151]">
+                    {item.formulaExplanation}
+                  </code>
+                </div>
 
-                <div className="flex items-center gap-2 text-sm">
-                  <span className="text-[#4b5563] font-semibold mr-1">Track:</span>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   {(["not_started", "in_progress", "completed"] as const).map(
                     (st) => (
                       <button
@@ -188,10 +161,10 @@ export function LearningPathView({
                         type="button"
                         disabled={updatingId === item.resource.id}
                         onClick={() => updateProgress(item, st)}
-                        className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
+                        className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                           item.progressStatus === st
                             ? "bg-[#0f1333] text-white"
-                            : "bg-[#eef0fb] text-[#16202a] hover:bg-[#dfe3f0]"
+                            : "border border-[#d1d5df] bg-white text-[#0f1333] hover:bg-[#f6f6f9]"
                         }`}
                       >
                         {st === "not_started"

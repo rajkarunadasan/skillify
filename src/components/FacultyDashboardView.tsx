@@ -2,14 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import {
-  Search,
-  ShieldCheck,
-  History,
-  BookPlus,
-  Users,
-  Check,
-} from "lucide-react";
+import { Search } from "lucide-react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -62,7 +55,6 @@ export function FacultyDashboardView({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  // Add curated resource form
   const [resTitle, setResTitle] = useState("");
   const [resProvider, setResProvider] = useState("");
   const [resUrl, setResUrl] = useState("");
@@ -116,7 +108,7 @@ export function FacultyDashboardView({
         setNotice(data.error || "Update failed.");
         return;
       }
-      setNotice(`Updated evidence "${ev.evidenceTitle}" and appended to audit log.`);
+      setNotice(`Updated "${ev.evidenceTitle}".`);
       router.refresh();
     } finally {
       setBusyId(null);
@@ -143,51 +135,47 @@ export function FacultyDashboardView({
     });
     const data = await res.json();
     if (!res.ok) {
-      setNotice(data.error || "Could not add curated resource.");
+      setNotice(data.error || "Could not add resource.");
       return;
     }
     setResTitle("");
     setResProvider("");
     setResUrl("");
     setResDesc("");
-    setNotice(`Added "${data.resource.title}" to the curated learning catalogue.`);
+    setNotice(`Added "${data.resource.title}".`);
     router.refresh();
   }
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-wider text-blue-800">
-            Server-Verified Faculty Access
-          </p>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
-            Faculty Mentoring Dashboard
+    <div className="space-y-10">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-4">
+        <div className="space-y-1.5">
+          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+            Faculty mentoring dashboard
           </h1>
-          <p className="text-base text-[#3e4c59] mt-1">
-            Cohort skill-gap insights across {cohort.length} demo students. Verify or correct evidence for mentoring — no employability ranking.
+          <p className="text-lg text-[#475069]">
+            {cohort.length} demo students
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2 text-sm">
+        <div className="flex gap-6 text-[15px]">
           {(
             [
-              ["cohort", "Cohort & Review", Users],
-              ["resources", "Curated Catalogue", BookPlus],
-              ["audit", "Audit Log", History],
+              ["cohort", "Cohort"],
+              ["resources", "Catalogue"],
+              ["audit", "Audit log"],
             ] as const
-          ).map(([key, label, Icon]) => (
+          ).map(([key, label]) => (
             <button
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-bold transition ${
+              className={`pb-1 border-b-2 transition-colors duration-150 ${
                 tab === key
-                  ? "bg-[#0f1333] text-white"
-                  : "bg-white text-[#16202a] border border-[#c8cee2] hover:bg-[#eef0fb]"
+                  ? "border-[#4f2cc9] text-[#0f1333] font-medium"
+                  : "border-transparent text-[#555e70] hover:text-[#0f1333]"
               }`}
             >
-              <Icon className="h-4 w-4" />
               {label}
             </button>
           ))}
@@ -195,69 +183,76 @@ export function FacultyDashboardView({
       </div>
 
       {notice && (
-        <div className="rounded-lg bg-teal-50 px-4 py-2.5 text-sm text-teal-900 ring-1 ring-teal-200">
+        <div
+          role="status"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+        >
           {notice}
         </div>
       )}
 
       {tab === "cohort" && (
         <>
-          {/* Cohort Top Skill Gaps Chart */}
-          <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#0f2942]">
-                Most Common Skill Gaps Across Cohort (Students with gap &gt; 0)
-              </h2>
-              <span className="text-sm text-[#4b5563]">
-                Planning training workshops — not ranking students
-              </span>
-            </div>
-            <div className="h-60 w-full">
+          <section className="space-y-4">
+            <h2 className="text-2xl font-semibold text-[#0f1333]">
+              Common skill gaps
+            </h2>
+            <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={topCohortGaps}
-                  margin={{ top: 5, right: 16, left: 0, bottom: 32 }}
+                  margin={{ top: 8, right: 16, left: 0, bottom: 40 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid vertical={false} stroke="#eceef3" />
                   <XAxis
                     dataKey="skillName"
-                    tick={{ fontSize: 10 }}
-                    angle={-22}
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12, fill: "#475069" }}
+                    angle={-20}
                     textAnchor="end"
                     interval={0}
                   />
-                  <YAxis tick={{ fontSize: 11 }} allowDecimals={false} />
+                  <YAxis
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 13, fill: "#555e70" }}
+                    allowDecimals={false}
+                  />
                   <Tooltip />
                   <Bar
                     dataKey="studentsWithGap"
-                    name="Students with gap"
-                    fill="#4f2cc9"
-                    radius={[5, 5, 0, 0]}
+                    name="Students"
+                    fill="#0f1333"
+                    radius={0}
                   />
                 </BarChart>
               </ResponsiveContainer>
             </div>
           </section>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            {/* Student list */}
-            <div className="lg:col-span-5 space-y-3">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 border-t border-[#e4e6ed] pt-8">
+            <div className="lg:col-span-5 space-y-4">
               <div className="flex gap-2">
                 <div className="relative flex-1">
-                  <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
+                  <Search
+                    className="h-4 w-4 text-[#555e70] absolute left-3 top-3"
+                    aria-hidden="true"
+                  />
                   <input
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search student or ID..."
-                    className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-xs"
+                    placeholder="Search students"
+                    aria-label="Search students"
+                    className="w-full rounded-lg border border-[#d1d5df] bg-white pl-9 pr-3 py-2 text-[15px]"
                   />
                 </div>
                 <select
                   aria-label="Filter by branch"
                   value={branchFilter}
                   onChange={(e) => setBranchFilter(e.target.value)}
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
+                  className="rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
                 >
                   {branches.map((b) => (
                     <option key={b} value={b}>
@@ -267,146 +262,116 @@ export function FacultyDashboardView({
                 </select>
               </div>
 
-              <div className="space-y-2 max-h-[540px] overflow-y-auto pr-1">
+              <div className="divide-y divide-[#e4e6ed] border-t border-[#e4e6ed] max-h-[560px] overflow-y-auto">
                 {filteredCohort.map((row) => (
                   <button
                     key={row.student.id}
                     type="button"
                     onClick={() => setSelectedStudentId(row.student.id)}
-                    className={`w-full text-left rounded-xl p-3 ring-1 transition ${
+                    className={`w-full text-left py-3.5 px-3 transition-colors duration-150 ${
                       selected?.student.id === row.student.id
-                        ? "bg-[#eef4fa] ring-[#1e3a5f]"
-                        : "bg-white ring-slate-200 hover:bg-slate-50"
+                        ? "bg-[#f6f6f9]"
+                        : "hover:bg-[#fafafa]"
                     }`}
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="text-base font-bold text-[#0f1333]">
-                          {row.student.fullName}
-                        </div>
-                        <div className="text-sm text-[#4b5563]">
-                          {row.student.registerNo} · {row.branch} Y{row.yearOfStudy} ·{" "}
-                          {row.targetRoleTitle}
-                        </div>
-                      </div>
-                      <span className="font-mono text-sm font-bold text-[#0f1333] shrink-0">
-                        gap {row.totalGapScore.toFixed(1)}
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-base font-medium text-[#0f1333]">
+                        {row.student.fullName}
+                      </span>
+                      <span className="text-[15px] tabular-nums font-medium text-[#0f1333] shrink-0">
+                        {row.totalGapScore.toFixed(1)}
                       </span>
                     </div>
-                    <div className="mt-2 flex gap-3.5 text-sm">
-                      <span className="text-emerald-800 font-semibold">
-                        {row.demonstratedCount} demo
-                      </span>
-                      <span className="text-amber-800 font-semibold">
-                        {row.selfReportedCount} self
-                      </span>
-                      <span className="text-rose-800 font-semibold">
-                        {row.missingCount} missing
-                      </span>
+                    <div className="text-sm text-[#555e70]">
+                      {row.branch} year {row.yearOfStudy}, {row.targetRoleTitle}
                     </div>
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Selected student inspection & faculty correction */}
             <div className="lg:col-span-7">
               {selected && (
-                <div className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4">
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      {selected.student.registerNo} · {selected.branch} · Year{" "}
-                      {selected.yearOfStudy} · Synthetic Profile
-                    </div>
-                    <h2 className="text-lg font-bold text-[#0f2942]">
+                <div className="space-y-6">
+                  <div className="border-b border-[#e4e6ed] pb-4 space-y-1">
+                    <h2 className="text-2xl font-semibold text-[#0f1333]">
                       {selected.student.fullName}
                     </h2>
-                    <p className="text-xs text-slate-600">
-                      Target role: <strong>{selected.targetRoleTitle}</strong> ·
-                      Weighted Gap Total:{" "}
-                      <span className="font-mono font-semibold">
+                    <p className="text-base text-[#475069]">
+                      {selected.targetRoleTitle}, weighted gap{" "}
+                      <span className="tabular-nums font-medium text-[#0f1333]">
                         {selected.totalGapScore.toFixed(1)}
                       </span>
                     </p>
+                    <p className="text-sm text-[#555e70]">
+                      {selected.student.registerNo}, {selected.branch} year {selected.yearOfStudy}
+                    </p>
                   </div>
 
-                  <div className="space-y-2.5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                      Verify or Correct Student Evidence ({selected.evidence.length})
-                    </h3>
+                  <ul className="divide-y divide-[#e4e6ed]">
                     {selected.evidence.map((ev) => (
-                      <div
+                      <li
                         key={ev.id}
-                        className="rounded-lg border border-slate-200 p-3 space-y-2"
+                        className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
                       >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div>
-                            <div className="text-sm font-semibold text-[#0f2942]">
+                        <div className="space-y-1 min-w-0">
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            <span className="text-lg font-medium text-[#0f1333]">
                               {skillMap.get(ev.skillId)?.name ?? ev.skillId}
-                            </div>
-                            <div className="mt-1">
-                              <SkillStatusBadge
-                                status={ev.status}
-                                level={ev.level}
-                                verified={ev.verifiedByFaculty}
-                              />
-                            </div>
-                            <div className="text-xs text-slate-700 mt-1 font-medium">
-                              {ev.evidenceTitle}
-                            </div>
-                            {ev.evidenceDetail && (
-                              <div className="text-sm text-[#4b5563]">
-                                {ev.evidenceDetail}
-                              </div>
-                            )}
+                            </span>
+                            <SkillStatusBadge
+                              status={ev.status}
+                              level={ev.level}
+                              verified={ev.verifiedByFaculty}
+                            />
                           </div>
-
-                          <div className="flex flex-col gap-1.5 shrink-0">
-                            <button
-                              type="button"
-                              disabled={busyId === ev.id}
-                              onClick={() =>
-                                facultyVerifyOrCorrect(ev, {
-                                  verifiedByFaculty: !ev.verifiedByFaculty,
-                                  status: "demonstrated",
-                                })
-                              }
-                              className={`inline-flex items-center justify-center gap-1 rounded-md px-2.5 py-1 text-xs font-semibold transition ${
-                                ev.verifiedByFaculty
-                                  ? "bg-teal-50 text-teal-800 ring-1 ring-teal-200"
-                                  : "bg-[#0f2942] text-white hover:bg-[#1e3a5f]"
-                              }`}
-                            >
-                              {ev.verifiedByFaculty ? (
-                                <>
-                                  <ShieldCheck className="h-3.5 w-3.5" /> Verified
-                                </>
-                              ) : (
-                                <>
-                                  <Check className="h-3.5 w-3.5" /> Verify
-                                </>
-                              )}
-                            </button>
-                            <select
-                              aria-label={`Adjust level for ${ev.evidenceTitle}`}
-                              value={ev.level}
-                              disabled={busyId === ev.id}
-                              onChange={(e) =>
-                                facultyVerifyOrCorrect(ev, {
-                                  level: e.target.value as SkillLevel,
-                                })
-                              }
-                              className="rounded-lg border border-[#c8cee2] bg-white px-2.5 py-1.5 text-sm font-medium"
-                            >
-                              <option value="beginner">Beginner</option>
-                              <option value="intermediate">Intermediate</option>
-                              <option value="advanced">Advanced</option>
-                            </select>
+                          <div className="text-[15px] text-[#0f1333]">
+                            {ev.evidenceTitle}
                           </div>
+                          {ev.evidenceDetail && (
+                            <div className="text-sm text-[#555e70]">
+                              {ev.evidenceDetail}
+                            </div>
+                          )}
                         </div>
-                      </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <select
+                            aria-label={`Adjust level for ${ev.evidenceTitle}`}
+                            value={ev.level}
+                            disabled={busyId === ev.id}
+                            onChange={(e) =>
+                              facultyVerifyOrCorrect(ev, {
+                                level: e.target.value as SkillLevel,
+                              })
+                            }
+                            className="rounded-lg border border-[#d1d5df] bg-white px-2.5 py-1.5 text-sm"
+                          >
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                          </select>
+                          <button
+                            type="button"
+                            disabled={busyId === ev.id}
+                            onClick={() =>
+                              facultyVerifyOrCorrect(ev, {
+                                verifiedByFaculty: !ev.verifiedByFaculty,
+                                status: "demonstrated",
+                              })
+                            }
+                            className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
+                              ev.verifiedByFaculty
+                                ? "border border-emerald-300 bg-emerald-50 text-emerald-900"
+                                : "bg-[#0f1333] text-white hover:bg-[#232852]"
+                            }`}
+                          >
+                            {ev.verifiedByFaculty ? "Verified" : "Verify"}
+                          </button>
+                        </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
             </div>
@@ -415,146 +380,170 @@ export function FacultyDashboardView({
       )}
 
       {tab === "resources" && (
-        <form
-          onSubmit={handleAddResource}
-          className="rounded-xl bg-white p-6 ring-1 ring-slate-200 shadow-xs space-y-4 max-w-2xl"
-        >
+        <form onSubmit={handleAddResource} className="space-y-4 max-w-2xl">
+          <h2 className="text-2xl font-semibold text-[#0f1333]">
+            Add curated resource
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label htmlFor="res-title" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Title
+              </label>
+              <input
+                id="res-title"
+                required
+                value={resTitle}
+                onChange={(e) => setResTitle(e.target.value)}
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              />
+            </div>
+            <div>
+              <label htmlFor="res-provider" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Provider
+              </label>
+              <input
+                id="res-provider"
+                required
+                value={resProvider}
+                onChange={(e) => setResProvider(e.target.value)}
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              />
+            </div>
+          </div>
           <div>
-            <h2 className="text-base font-semibold text-[#0f2942]">
-              Add Verified Resource to Curated Catalogue
-            </h2>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Only verified <code>https://</code> links may be added. The recommender exclusively uses this catalogue.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label htmlFor="res-url" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+              HTTPS link
+            </label>
             <input
+              id="res-url"
               required
-              placeholder="Resource title"
-              value={resTitle}
-              onChange={(e) => setResTitle(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-            />
-            <input
-              required
-              placeholder="Provider / Official Docs"
-              value={resProvider}
-              onChange={(e) => setResProvider(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              type="url"
+              placeholder="https://official-source.example/docs"
+              value={resUrl}
+              onChange={(e) => setResUrl(e.target.value)}
+              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
             />
           </div>
-          <input
-            required
-            type="url"
-            placeholder="https://official-source.example/docs"
-            value={resUrl}
-            onChange={(e) => setResUrl(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
-          />
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <select
-              value={resSkillId}
-              onChange={(e) => setResSkillId(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs col-span-2"
-            >
-              {skills.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-            <select
-              value={resType}
-              onChange={(e) =>
-                setResType(
-                  e.target.value as "docs" | "course" | "tutorial" | "project" | "practice"
-                )
-              }
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
-            >
-              <option value="docs">Docs</option>
-              <option value="course">Course</option>
-              <option value="tutorial">Tutorial</option>
-              <option value="project">Project</option>
-              <option value="practice">Practice</option>
-            </select>
-            <select
-              value={resDiff}
-              onChange={(e) => setResDiff(e.target.value as SkillLevel)}
-              className="rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs"
-            >
-              <option value="beginner">Beginner</option>
-              <option value="intermediate">Intermediate</option>
-              <option value="advanced">Advanced</option>
-            </select>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="col-span-2">
+              <label htmlFor="res-skill" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Skill
+              </label>
+              <select
+                id="res-skill"
+                value={resSkillId}
+                onChange={(e) => setResSkillId(e.target.value)}
+                className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              >
+                {skills.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="res-type" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Type
+              </label>
+              <select
+                id="res-type"
+                value={resType}
+                onChange={(e) =>
+                  setResType(
+                    e.target.value as "docs" | "course" | "tutorial" | "project" | "practice"
+                  )
+                }
+                className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              >
+                <option value="docs">Docs</option>
+                <option value="course">Course</option>
+                <option value="tutorial">Tutorial</option>
+                <option value="project">Project</option>
+                <option value="practice">Practice</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="res-diff" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Level
+              </label>
+              <select
+                id="res-diff"
+                value={resDiff}
+                onChange={(e) => setResDiff(e.target.value as SkillLevel)}
+                className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              >
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
           </div>
-          <div className="grid grid-cols-3 gap-3">
-            <input
-              type="number"
-              min={0.5}
-              step={0.5}
-              value={resHours}
-              onChange={(e) => setResHours(Number(e.target.value))}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
-              aria-label="Estimated hours"
-            />
-            <input
-              required
-              placeholder="Concise description..."
-              value={resDesc}
-              onChange={(e) => setResDesc(e.target.value)}
-              className="rounded-lg border border-slate-300 px-3 py-2 text-sm col-span-2"
-            />
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <label htmlFor="res-hours" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Hours
+              </label>
+              <input
+                id="res-hours"
+                type="number"
+                min={0.5}
+                step={0.5}
+                value={resHours}
+                onChange={(e) => setResHours(Number(e.target.value))}
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base tabular-nums"
+              />
+            </div>
+            <div className="col-span-2">
+              <label htmlFor="res-desc" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+                Description
+              </label>
+              <input
+                id="res-desc"
+                required
+                value={resDesc}
+                onChange={(e) => setResDesc(e.target.value)}
+                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              />
+            </div>
           </div>
           <button
             type="submit"
-            className="rounded-lg bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f]"
+            className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852]"
           >
-            Add Curated Resource
+            Add resource
           </button>
         </form>
       )}
 
       {tab === "audit" && (
-        <section className="rounded-xl bg-white ring-1 ring-slate-200 shadow-xs overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-200">
-            <h2 className="text-sm font-semibold text-[#0f2942]">
-              Immutable Audit Log (latest {auditLog.length} actions)
-            </h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-[15px]">
-              <thead className="bg-[#eef0fb] text-sm text-[#16202a]">
-                <tr>
-                  <th className="px-4 py-3 text-left font-bold">Timestamp</th>
-                  <th className="px-4 py-3 text-left font-bold">Actor</th>
-                  <th className="px-4 py-3 text-left font-bold">Action</th>
-                  <th className="px-4 py-3 text-left font-bold">Summary</th>
+        <section className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead className="border-b border-[#e4e6ed] text-sm font-medium text-[#555e70]">
+              <tr>
+                <th className="py-3 pr-4">Time</th>
+                <th className="py-3 px-4">Actor</th>
+                <th className="py-3 px-4">Action</th>
+                <th className="py-3 pl-4">Summary</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#e4e6ed] text-[15px]">
+              {auditLog.map((entry) => (
+                <tr key={entry.id}>
+                  <td className="py-3.5 pr-4 whitespace-nowrap text-[#555e70]">
+                    {formatDateTime(entry.createdAt)}
+                  </td>
+                  <td className="py-3.5 px-4 whitespace-nowrap text-[#0f1333] font-medium">
+                    {entry.actorName} ({entry.actorRole})
+                  </td>
+                  <td className="py-3.5 px-4 font-mono text-sm text-[#475069]">
+                    {entry.action}
+                  </td>
+                  <td className="py-3.5 pl-4 text-[#374151]">{entry.summary}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {auditLog.map((entry) => (
-                  <tr key={entry.id}>
-                    <td className="px-4 py-2.5 whitespace-nowrap text-slate-500">
-                      {formatDateTime(entry.createdAt)}
-                    </td>
-                    <td className="px-4 py-2.5 whitespace-nowrap">
-                      <span className="font-medium text-[#0f2942]">
-                        {entry.actorName}
-                      </span>{" "}
-                      <span className="rounded bg-[#eef0fb] px-2 py-0.5 text-xs font-bold uppercase text-[#0f1333]">
-                        {entry.actorRole}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 font-mono text-sm text-[#3e4c59]">
-                      {entry.action}
-                    </td>
-                    <td className="px-4 py-2.5 text-slate-700">{entry.summary}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </section>
       )}
     </div>

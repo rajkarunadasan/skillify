@@ -4,17 +4,12 @@
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --color-ink: #0f1333;
-  --color-ink-muted: #475069;
+  --color-muted: #555e70;
   --color-surface: #ffffff;
-  --color-canvas: #f5f6fb;
-  --color-line: #dfe3f0;
+  --color-subtle: #f6f6f9;
+  --color-line: #e4e6ed;
   --color-brand: #4f2cc9;
-  --color-brand-hover: #3e20a3;
-  --color-cyan-accent: #0ea5e9;
-  --color-demo: #0f766e;
-  --color-self: #b45309;
-  --color-miss: #b42336;
-  --color-ai: #4f2cc9;
+  --color-brand-dark: #3f21a6;
 }
 
 :root {
@@ -23,52 +18,26 @@
 
 html {
   font-size: 16px;
-  background-color: #f5f6fb;
+  background-color: #ffffff;
   color: #0f1333;
 }
 
 body {
-  background-color: #f5f6fb;
+  background-color: #ffffff;
   color: #0f1333;
   min-height: 100%;
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Crisp subtle dot backdrop matching Skillify midnight/violet palette */
-.paper-canvas {
-  background-color: #f5f6fb;
-  background-image: radial-gradient(#d5dbee 0.7px, transparent 0.7px);
-  background-size: 22px 22px;
-}
-
-/* Clean elevated card styling */
-.card {
-  background-color: #ffffff;
-  border: 1px solid #dfe3f0;
-  border-radius: 0.95rem;
-  box-shadow: 0 1px 2px rgba(15, 19, 51, 0.04), 0 6px 18px rgba(79, 44, 201, 0.04);
-}
-
-/* Brand gradient matching the Skillify logo arrow & cap */
-.brand-gradient {
-  background: linear-gradient(120deg, #4f2cc9 0%, #0ea5e9 100%);
-}
-
-/* High-contrast accessible focus outlines */
 :focus-visible {
-  outline: 2.5px solid #4f2cc9;
+  outline: 2px solid #4f2cc9;
   outline-offset: 2px;
 }
 
 @media print {
   .no-print {
     display: none !important;
-  }
-  body,
-  .paper-canvas {
-    background: #ffffff !important;
-    background-image: none !important;
   }
 }

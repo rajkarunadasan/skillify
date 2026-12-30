@@ -1,11 +1,3 @@
-import {
-  CheckCircle2,
-  CircleDashed,
-  CircleSlash,
-  Sparkles,
-  ShieldCheck,
-  BotOff,
-} from "lucide-react";
 import type { SkillLevel, SkillStatus } from "@/lib/types";
 import { cn, formatLevel } from "@/lib/utils";
 
@@ -20,29 +12,21 @@ export function SkillStatusBadge({
 }) {
   if (status === "demonstrated") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-900 border border-emerald-300">
-        <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
-        Demonstrated{level ? ` · ${formatLevel(level)}` : ""}
-        {verified && (
-          <ShieldCheck
-            className="h-4 w-4 text-emerald-800 ml-0.5 shrink-0"
-            aria-label="Faculty verified"
-          />
-        )}
+      <span className="inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-0.5 text-sm font-medium text-emerald-900">
+        Demonstrated{level ? `, ${formatLevel(level)}` : ""}
+        {verified ? ", verified" : ""}
       </span>
     );
   }
   if (status === "self_reported") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-900 border border-amber-300">
-        <CircleDashed className="h-4 w-4 text-amber-700 shrink-0" aria-hidden="true" />
-        Self-reported{level ? ` · ${formatLevel(level)}` : ""} (×0.5)
+      <span className="inline-flex items-center rounded-md bg-amber-50 px-2.5 py-0.5 text-sm font-medium text-amber-900">
+        Self-reported{level ? `, ${formatLevel(level)}` : ""} (×0.5)
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-sm font-semibold text-rose-900 border border-rose-300">
-      <CircleSlash className="h-4 w-4 text-rose-700 shrink-0" aria-hidden="true" />
+    <span className="inline-flex items-center rounded-md bg-rose-50 px-2.5 py-0.5 text-sm font-medium text-rose-900">
       Missing
     </span>
   );
@@ -57,15 +41,13 @@ export function AiOriginBadge({
 }) {
   if (isAiGenerated) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-900 border border-blue-300">
-        <Sparkles className="h-4 w-4 text-blue-700 shrink-0" aria-hidden="true" />
+      <span className="inline-flex items-center rounded-md bg-[#eef0fc] px-2.5 py-0.5 text-sm font-medium text-[#3b20a0]">
         {label}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-800 border border-stone-300">
-      <BotOff className="h-4 w-4 text-stone-600 shrink-0" aria-hidden="true" />
+    <span className="inline-flex items-center rounded-md bg-[#f3f4f6] px-2.5 py-0.5 text-sm font-medium text-[#374151]">
       {label}
     </span>
   );
@@ -73,17 +55,12 @@ export function AiOriginBadge({
 
 export function LevelPill({ level }: { level: SkillLevel }) {
   const styles: Record<SkillLevel, string> = {
-    beginner: "bg-stone-100 text-stone-800 border-stone-300",
-    intermediate: "bg-sky-50 text-sky-900 border-sky-300",
-    advanced: "bg-[#eef2ff] text-[#4f2cc9] border-[#c7d2fe]",
+    beginner: "text-[#555e70]",
+    intermediate: "text-[#0f1333]",
+    advanced: "text-[#4f2cc9]",
   };
   return (
-    <span
-      className={cn(
-        "inline-flex items-center rounded-md px-2.5 py-1 text-sm font-semibold border",
-        styles[level]
-      )}
-    >
+    <span className={cn("text-[15px] font-medium", styles[level])}>
       {formatLevel(level)}
     </span>
   );
@@ -96,20 +73,20 @@ export function ProgressBadge({
 }) {
   if (status === "completed") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-900 border border-emerald-300">
+      <span className="inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-0.5 text-sm font-medium text-emerald-900">
         Completed
       </span>
     );
   }
   if (status === "in_progress") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-sm font-semibold text-sky-900 border border-sky-300">
+      <span className="inline-flex items-center rounded-md bg-sky-50 px-2.5 py-0.5 text-sm font-medium text-sky-900">
         In progress
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-700 border border-stone-300">
+    <span className="inline-flex items-center rounded-md bg-[#f3f4f6] px-2.5 py-0.5 text-sm font-medium text-[#555e70]">
       Not started
     </span>
   );
