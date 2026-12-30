@@ -1,5 +1,5 @@
 -- =============================================================================
--- SkillPath — Student Skill Gap Analyser and Learning Path Recommender
+-- Skillify — Student Skill Gap Analyser and Learning Path Recommender
 -- Migration 0001: Core Relational Schema (PostgreSQL / Supabase)
 -- Project 19 — Winter School: AI-Assisted Software Development
 -- =============================================================================

@@ -1,4 +1,4 @@
-# SkillPath — 2-Page User Guide
+# Skillify — 2-Page User Guide
 
 ---
 
@@ -34,7 +34,7 @@
 
 ### Step 5: Read Your Gap Analysis & Learning Path (`/gap-analysis`, `/learning-path`)
 - Formula shown on every row: `gap_score = role_weight × max(0, required_level − effective_credit)`.
-- Lower total weighted gap means fewer remaining gaps. **SkillPath never gives an employability score.**
+- Lower total weighted gap means fewer remaining gaps. **Skillify never gives an employability score.**
 - Open **Learning Path** to follow curated official resources ordered **prerequisites first**, with the exact reason for each step.
 
 ---

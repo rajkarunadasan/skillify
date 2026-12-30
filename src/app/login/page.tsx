@@ -72,9 +72,9 @@ function LoginFormInner() {
         <div className="text-center space-y-2.5">
           <Link href="/" className="inline-flex items-center gap-3 font-extrabold text-3xl text-[#132a25]">
             <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#132a25] text-base font-extrabold text-[#e5a93c] shadow-sm">
-              SP
+              SF
             </span>
-            SkillPath
+            Skillify
           </Link>
           <p className="text-base text-[#3e4c59]">
             Student Skill Gap Analyser & Learning Path Recommender

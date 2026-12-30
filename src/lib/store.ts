@@ -43,7 +43,7 @@ const DEMO_SEED_VERSION = 2;
 function getDataDir(): string {
   // Vercel serverless filesystem is read-only outside /tmp.
   if (process.env.VERCEL === "1" || process.env.VERCEL === "true") {
-    return path.join(os.tmpdir(), "skillpath-demo-data");
+    return path.join(os.tmpdir(), "skillify-demo-data");
   }
   return path.join(process.cwd(), ".data");
 }

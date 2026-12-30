@@ -7,7 +7,7 @@ import { isGeminiConfigured, isSupabaseConfigured } from "@/lib/utils";
 import type { AppUser, SessionInfo, UserRole } from "@/lib/types";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
-export const DEMO_SESSION_COOKIE = "skillpath_demo_session";
+export const DEMO_SESSION_COOKIE = "skillify_demo_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 function getSecretPath() {

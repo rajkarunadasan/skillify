@@ -23,11 +23,11 @@ export default async function HomePage() {
         <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#132a25] text-base font-extrabold text-[#e5a93c] shadow-sm">
-              SP
+              SF
             </span>
             <div>
               <span className="text-2xl font-extrabold tracking-tight text-[#132a25]">
-                SkillPath
+                Skillify
               </span>
               <span className="hidden sm:inline text-sm font-medium text-[#52606d] ml-3">
                 Winter School · Project 19
@@ -53,7 +53,7 @@ export default async function HomePage() {
               Know exactly what to learn next for your target role.
             </h1>
             <p className="text-lg sm:text-xl text-[#3e4c59] leading-relaxed">
-              SkillPath compares your coursework and project evidence against 20
+              Skillify compares your coursework and project evidence against 20
               job descriptions. AI only suggests skills after removing personal
               details — <strong>you approve every item</strong>, and plain code
               ranks curated learning steps.
@@ -78,7 +78,7 @@ export default async function HomePage() {
           <div className="lg:col-span-5">
             <div className="card p-6 space-y-5 border-t-4 border-t-[#e5a93c]">
               <div className="text-xs font-extrabold uppercase tracking-wider text-[#14534b]">
-                How SkillPath Scores Every Skill
+                How Skillify Scores Every Skill
               </div>
               <div className="rounded-xl bg-[#132a25] p-4 font-mono text-[15px] text-[#f4efe6] leading-relaxed">
                 <span className="text-[#e5a93c] font-bold">gap_score</span> =
@@ -188,7 +188,7 @@ export default async function HomePage() {
       </main>
 
       <footer className="border-t border-[#e2d9cb] bg-[#fffdf9] px-6 py-5 text-center text-sm font-medium text-[#52606d]">
-        SkillPath Prototype · Placement & Training Cell (Winter School Project 19) · Demo Data Only
+        Skillify Prototype · Placement & Training Cell (Winter School Project 19) · Demo Data Only
       </footer>
     </div>
   );

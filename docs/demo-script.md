@@ -1,4 +1,4 @@
-# 5-Minute Demo Script — SkillPath (Project 19)
+# 5-Minute Demo Script — Skillify (Project 19)
 
 **Before the demo (30 seconds prep):**
 - Start app (`npm run dev` or deployed Vercel URL).

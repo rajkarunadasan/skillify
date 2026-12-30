@@ -77,9 +77,9 @@ export function AppShell({
       <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#132a25] text-[#f7f3ec] px-4 py-3.5 shadow-md no-print">
         <Link href="/dashboard" className="text-lg font-bold tracking-tight flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#e5a93c] text-sm font-extrabold text-[#132a25]">
-            SP
+            SF
           </span>
-          SkillPath
+          Skillify
         </Link>
         <button
           type="button"
@@ -100,11 +100,11 @@ export function AppShell({
       >
         <div className="hidden lg:flex items-center gap-3 px-6 py-6 border-b border-white/10">
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e5a93c] text-base font-extrabold text-[#132a25] shadow-sm">
-            SP
+            SF
           </span>
           <div>
             <div className="text-xl font-bold leading-tight tracking-tight text-white">
-              SkillPath
+              Skillify
             </div>
             <div className="text-xs font-medium text-[#b9cec7]">
               Winter School · Project 19

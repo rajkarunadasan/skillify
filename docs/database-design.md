@@ -1,4 +1,4 @@
-# Database Design & Security Model — SkillPath
+# Database Design & Security Model — Skillify
 
 SQL source of truth:
 - Schema: `supabase/migrations/0001_initial_schema.sql`

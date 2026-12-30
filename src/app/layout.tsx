@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SkillPath — Student Skill Gap Analyser & Learning Path Recommender",
+  title: "Skillify — Student Skill Gap Analyser & Learning Path Recommender",
   description:
     "Winter School Project 19: Evidence-backed skill mapping, transparent gap scoring, prerequisite-first learning paths, and faculty mentoring tools.",
 };

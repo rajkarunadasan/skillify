@@ -1,4 +1,4 @@
-# Architecture & Workflow — SkillPath (Project 19)
+# Architecture & Workflow — Skillify (Project 19)
 
 ## 1. High-Level System Architecture
 

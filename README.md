@@ -1,4 +1,4 @@
-# SkillPath — Student Skill Gap Analyser & Learning Path Recommender
+# Skillify — Student Skill Gap Analyser & Learning Path Recommender
 
 **Winter School Project 19** (`AI-Assisted Software Development — Zero to Prototype`)  
 Owner: Placement / Training Cell · Users: Students, Placement Trainers, Faculty Mentors  

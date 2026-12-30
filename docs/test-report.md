@@ -1,4 +1,4 @@
-# Test Report — SkillPath (Winter School Project 19)
+# Test Report — Skillify (Winter School Project 19)
 
 **Date of automated run:** 2026-12-31 (local Windows build environment, Node v24.19.0, Next.js 15.5.31)  
 **Mode tested:** Local Demo Mode (no live Supabase Cloud or Gemini API key configured in this environment).

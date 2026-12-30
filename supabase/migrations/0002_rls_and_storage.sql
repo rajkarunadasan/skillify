@@ -1,5 +1,5 @@
 -- =============================================================================
--- SkillPath — Migration 0002: Row-Level Security (RLS) & Private Storage
+-- Skillify — Migration 0002: Row-Level Security (RLS) & Private Storage
 -- Enforces:
 --   1. Students see and modify ONLY their own records.
 --   2. Students CANNOT escalate their own role to faculty.

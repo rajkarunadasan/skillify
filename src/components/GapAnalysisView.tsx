@@ -175,7 +175,7 @@ export function GapAnalysisView({
 
         <p className="text-sm text-[#4b5563] flex items-center gap-2 border-t border-[#e2d9cb] pt-3">
           <Info className="h-4 w-4 shrink-0 text-[#14534b]" />
-          Out of scope: SkillPath never computes an employability score, candidate ranking, or hiring recommendation.
+          Out of scope: Skillify never computes an employability score, candidate ranking, or hiring recommendation.
         </p>
       </div>
 
