@@ -1,0 +1,25 @@
+{
+  "_instructions": "Copy this file to eval/manual_labels.json and fill ONLY with labels written by hand by your team. Do NOT generate labels with AI. The evaluation script skips any item whose verifiedByHuman is false or whose expectedSkillSlugs is empty.",
+  "annotators": [
+    "[TEAM MEMBER A NAME]",
+    "[TEAM MEMBER B NAME]"
+  ],
+  "samples": [
+    {
+      "id": "sample-01",
+      "ownerType": "resume",
+      "text": "[PASTE SYNTHETIC RESUME OR JD TEXT HERE — NO REAL STUDENT PII]",
+      "expectedSkillSlugs": [],
+      "verifiedByHuman": false,
+      "notes": "Example slot — set verifiedByHuman to true only after hand-labelling."
+    },
+    {
+      "id": "sample-02",
+      "ownerType": "job_description",
+      "text": "[PASTE SYNTHETIC JOB DESCRIPTION TEXT HERE]",
+      "expectedSkillSlugs": [],
+      "verifiedByHuman": false,
+      "notes": "Valid slugs are listed in src/lib/seed/skills.ts (e.g. 'react', 'sql', 'docker')."
+    }
+  ]
+}

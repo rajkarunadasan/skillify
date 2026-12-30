@@ -507,10 +507,17 @@ export function buildLearningPath(params: {
     const candidates = resources
       .filter((r) => r.skillIds.includes(skillId))
       .sort((a, b) => {
+        // Prefer primary single-skill docs/courses before multi-skill capstone projects
+        const aExact = a.skillIds.length === 1 ? 0 : 1;
+        const bExact = b.skillIds.length === 1 ? 0 : 1;
+        if (aExact !== bExact) return aExact - bExact;
         const diffA = Math.abs(LEVEL_VALUE[a.difficulty] - desiredDifficulty(node));
         const diffB = Math.abs(LEVEL_VALUE[b.difficulty] - desiredDifficulty(node));
         if (diffA !== diffB) return diffA - diffB;
         if (a.isProject !== b.isProject) return Number(a.isProject) - Number(b.isProject);
+        if (a.skillIds.length !== b.skillIds.length) {
+          return a.skillIds.length - b.skillIds.length;
+        }
         if (a.estimatedHours !== b.estimatedHours) return a.estimatedHours - b.estimatedHours;
         return a.title.localeCompare(b.title);
       });
@@ -526,8 +533,16 @@ export function buildLearningPath(params: {
     }
 
     if (node.shortfall >= 1.5 || node.currentStatus === "self_reported") {
+      // Only pull an extra project if it won't starve a later single-target skill with no other resource
       const project = candidates.find(
-        (c) => c.isProject && !usedResourceIds.has(c.id)
+        (c) =>
+          c.isProject &&
+          !usedResourceIds.has(c.id) &&
+          c.skillIds.every(
+            (otherId) =>
+              otherId === skillId ||
+              resources.some((r) => r.id !== c.id && r.skillIds.includes(otherId))
+          )
       );
       if (project) {
         selected.push(project);
@@ -535,8 +550,11 @@ export function buildLearningPath(params: {
       }
     }
 
-    // If all resources for this skill were already surfaced for an earlier prerequisite skill, skip duplicate
-    if (selected.length === 0) continue;
+    // Fallback: if every matching resource was already claimed by an earlier prerequisite,
+    // still surface the best dedicated resource so the student never sees a gapped skill silently skipped.
+    if (selected.length === 0) {
+      selected.push(candidates[0]);
+    }
 
     const waitingOn = node.skill.prerequisiteSkillIds
       .filter((pid) => targets.has(pid))

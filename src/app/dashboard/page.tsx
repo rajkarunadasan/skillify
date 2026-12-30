@@ -193,7 +193,7 @@ export default async function DashboardPage() {
               <ul className="space-y-3">
                 {topSteps.map((item) => (
                   <li
-                    key={item.resource.id}
+                    key={`${item.resource.id}-${item.skillId}`}
                     className="rounded-lg border border-slate-200 p-3.5 space-y-1.5"
                   >
                     <div className="flex items-start justify-between gap-2">

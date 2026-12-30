@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { setDemoSessionCookie } from "@/lib/auth";
+import { isHttpsRequest, setDemoSessionCookie } from "@/lib/auth";
 import { getStore } from "@/lib/store";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/utils";
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
       );
     }
     const res = NextResponse.json({ user, mode: "demo" });
-    setDemoSessionCookie(res, user);
+    setDemoSessionCookie(res, user, isHttpsRequest(req));
     return res;
   } catch {
     return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });

@@ -100,25 +100,42 @@ export function verifyDemoToken(token: string | undefined): DemoTokenPayload | n
   }
 }
 
-export function setDemoSessionCookie(response: NextResponse, user: AppUser) {
+export function setDemoSessionCookie(
+  response: NextResponse,
+  user: AppUser,
+  isSecure = process.env.NODE_ENV === "production"
+) {
   const token = signDemoToken(user.id, user.role);
   response.cookies.set(DEMO_SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecure,
     path: "/",
     maxAge: SESSION_MAX_AGE_SECONDS,
   });
 }
 
-export function clearDemoSessionCookie(response: NextResponse) {
+export function clearDemoSessionCookie(
+  response: NextResponse,
+  isSecure = process.env.NODE_ENV === "production"
+) {
   response.cookies.set(DEMO_SESSION_COOKIE, "", {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: isSecure,
     path: "/",
     maxAge: 0,
   });
+}
+
+export function isHttpsRequest(req: Request): boolean {
+  const proto = req.headers.get("x-forwarded-proto");
+  if (proto) return proto.split(",")[0].trim() === "https";
+  try {
+    return new URL(req.url).protocol === "https:";
+  } catch {
+    return process.env.NODE_ENV === "production";
+  }
 }
 
 /**
