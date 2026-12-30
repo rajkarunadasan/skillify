@@ -147,12 +147,12 @@ export function SkillMapManager({
     .filter((s): s is Skill => Boolean(s));
 
   return (
-    <div className="space-y-12">
-      <div className="space-y-2">
-        <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
+    <div className="space-y-8">
+      <div className="space-y-1.5">
+        <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111338]">
           Skills and evidence
         </h1>
-        <p className="text-lg text-[#475069]">
+        <p className="text-lg font-medium text-[#4b5270]">
           Demonstrated skills count full. Self-reported skills count half.
         </p>
       </div>
@@ -160,10 +160,10 @@ export function SkillMapManager({
       {message && (
         <div
           role={message.type === "err" ? "alert" : "status"}
-          className={`rounded-lg border px-4 py-3 text-[15px] ${
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold ${
             message.type === "ok"
-              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-              : "border-rose-200 bg-rose-50 text-rose-950"
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
           }`}
         >
           {message.text}
@@ -172,22 +172,22 @@ export function SkillMapManager({
 
       <form
         onSubmit={handleAdd}
-        className="rounded-2xl bg-white border border-[#e4e6ee] p-7 space-y-5"
+        className="bento-card p-7 sm:p-8 space-y-5"
       >
-        <h2 className="font-display text-2xl font-normal text-[#0f1333]">
+        <h2 className="font-display text-2xl font-bold text-[#111338]">
           Add skill evidence
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label htmlFor="ev-skill" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-skill" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Skill
             </label>
             <select
               id="ev-skill"
               value={skillId}
               onChange={(e) => setSkillId(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2.5 text-base"
             >
               {skills.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -197,7 +197,7 @@ export function SkillMapManager({
             </select>
           </div>
           <div>
-            <label htmlFor="ev-status" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-status" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Status
             </label>
             <select
@@ -206,21 +206,21 @@ export function SkillMapManager({
               onChange={(e) =>
                 setStatus(e.target.value as "demonstrated" | "self_reported")
               }
-              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2.5 text-base"
             >
               <option value="demonstrated">Demonstrated</option>
               <option value="self_reported">Self-reported (×0.5)</option>
             </select>
           </div>
           <div>
-            <label htmlFor="ev-level" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-level" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Level
             </label>
             <select
               id="ev-level"
               value={level}
               onChange={(e) => setLevel(e.target.value as SkillLevel)}
-              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2.5 text-base"
             >
               <option value="beginner">Beginner</option>
               <option value="intermediate">Intermediate</option>
@@ -228,7 +228,7 @@ export function SkillMapManager({
             </select>
           </div>
           <div>
-            <label htmlFor="ev-type" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-type" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Source
             </label>
             <select
@@ -236,7 +236,7 @@ export function SkillMapManager({
               value={status === "self_reported" ? "manual" : evidenceType}
               disabled={status === "self_reported"}
               onChange={(e) => setEvidenceType(e.target.value as EvidenceType)}
-              className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2.5 text-base disabled:bg-[#f6f6f9]"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2.5 text-base disabled:opacity-60"
             >
               <option value="project">Project</option>
               <option value="course">Course</option>
@@ -248,7 +248,7 @@ export function SkillMapManager({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="ev-title" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-title" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Title
             </label>
             <input
@@ -257,11 +257,11 @@ export function SkillMapManager({
               placeholder="Notice Board Web App"
               value={evidenceTitle}
               onChange={(e) => setEvidenceTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
             />
           </div>
           <div>
-            <label htmlFor="ev-url" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="ev-url" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Link (optional)
             </label>
             <input
@@ -270,13 +270,13 @@ export function SkillMapManager({
               placeholder="https://github.com/..."
               value={sourceUrl}
               onChange={(e) => setSourceUrl(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
             />
           </div>
         </div>
 
         <div>
-          <label htmlFor="ev-detail" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+          <label htmlFor="ev-detail" className="block text-[15px] font-semibold text-[#111338] mb-1">
             Description
           </label>
           <textarea
@@ -284,7 +284,7 @@ export function SkillMapManager({
             rows={2}
             value={evidenceDetail}
             onChange={(e) => setEvidenceDetail(e.target.value)}
-            className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+            className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
           />
         </div>
 
@@ -292,7 +292,7 @@ export function SkillMapManager({
           <button
             type="submit"
             disabled={busy}
-            className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
+            className="rounded-full bg-[#4f2cc9] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#3c1ea8] active:translate-y-px disabled:opacity-60 transition-colors duration-150"
           >
             {busy ? "Saving..." : "Add to skill map"}
           </button>
@@ -300,8 +300,8 @@ export function SkillMapManager({
       </form>
 
       {missingRoleSkills.length > 0 && targetRoleTitle && (
-        <section className="space-y-3">
-          <h2 className="text-xl font-semibold text-[#0f1333]">
+        <section className="rounded-3xl bg-[#ffe4e6] p-6 space-y-3">
+          <h2 className="font-display text-xl font-bold text-[#881337]">
             Missing for {targetRoleTitle}
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -315,7 +315,7 @@ export function SkillMapManager({
                   setStatus("self_reported");
                   setLevel("beginner");
                 }}
-                className="rounded-lg border border-[#d1d5df] bg-white px-3.5 py-1.5 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
+                className="rounded-full bg-white px-4 py-1.5 text-[15px] font-bold text-[#9f1239] hover:bg-[#fff1f2] shadow-sm transition-colors duration-150"
               >
                 + {s.name}
               </button>
@@ -324,12 +324,12 @@ export function SkillMapManager({
         </section>
       )}
 
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e4e6ed] pb-3">
-          <h2 className="text-xl font-semibold text-[#0f1333]">
+      <section className="bento-card p-7 sm:p-8 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-display text-2xl font-bold text-[#111338]">
             Recorded evidence
           </h2>
-          <div className="flex flex-wrap gap-5 text-[15px]">
+          <div className="inline-flex flex-wrap gap-1 rounded-full bg-[#f1effa] p-1 text-sm">
             {(
               [
                 ["all", "All"],
@@ -342,10 +342,10 @@ export function SkillMapManager({
                 key={key}
                 type="button"
                 onClick={() => setFilterMode(key)}
-                className={`pb-1 border-b-2 transition-colors duration-150 ${
+                className={`rounded-full px-3.5 py-1.5 font-semibold transition-colors duration-150 ${
                   filterMode === key
-                    ? "border-[#4f2cc9] text-[#0f1333] font-medium"
-                    : "border-transparent text-[#555e70] hover:text-[#0f1333]"
+                    ? "bg-[#4f2cc9] text-white"
+                    : "text-[#4b5270] hover:text-[#111338]"
                 }`}
               >
                 {label}
@@ -354,16 +354,19 @@ export function SkillMapManager({
           </div>
         </div>
 
-        <ul className="divide-y divide-[#e4e6ed]">
+        <ul className="space-y-3">
           {visibleEvidence.map((ev) => {
             const skill = skillMap.get(ev.skillId);
             const safeUrl = safeExternalUrl(ev.sourceUrl);
             const isEditing = editingId === ev.id;
             return (
-              <li key={ev.id} className="py-5">
+              <li
+                key={ev.id}
+                className="rounded-2xl bg-[#f7f5fe] p-5"
+              >
                 {isEditing ? (
                   <div className="space-y-4">
-                    <div className="text-lg font-semibold text-[#0f1333]">
+                    <div className="font-display text-lg font-bold text-[#111338]">
                       Edit {skill?.name ?? ev.skillId}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -375,7 +378,7 @@ export function SkillMapManager({
                             e.target.value as "demonstrated" | "self_reported"
                           )
                         }
-                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base bg-white"
+                        className="rounded-xl border border-[#cfc8ee] px-3 py-2 text-base bg-white"
                       >
                         <option value="demonstrated">Demonstrated</option>
                         <option value="self_reported">Self-reported (×0.5)</option>
@@ -384,7 +387,7 @@ export function SkillMapManager({
                         aria-label="Skill level"
                         value={editLevel}
                         onChange={(e) => setEditLevel(e.target.value as SkillLevel)}
-                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base bg-white"
+                        className="rounded-xl border border-[#cfc8ee] px-3 py-2 text-base bg-white"
                       >
                         <option value="beginner">Beginner</option>
                         <option value="intermediate">Intermediate</option>
@@ -394,20 +397,20 @@ export function SkillMapManager({
                         aria-label="Evidence title"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="rounded-lg border border-[#d1d5df] px-3 py-2 text-base"
+                        className="rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
                       />
                     </div>
                     <input
                       aria-label="Evidence description"
                       value={editDetail}
                       onChange={(e) => setEditDetail(e.target.value)}
-                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-base"
+                      className="w-full rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
                     />
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#d1d5df] px-3.5 py-1.5 text-sm font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm font-bold text-[#111338] hover:bg-[#ece8fa]"
                       >
                         <X className="h-4 w-4" aria-hidden="true" /> Cancel
                       </button>
@@ -415,7 +418,7 @@ export function SkillMapManager({
                         type="button"
                         onClick={() => saveEdit(ev.id)}
                         disabled={busy}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f1333] px-4 py-1.5 text-sm font-medium text-white hover:bg-[#232852]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#4f2cc9] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#3c1ea8]"
                       >
                         <Check className="h-4 w-4" aria-hidden="true" /> Save changes
                       </button>
@@ -424,8 +427,8 @@ export function SkillMapManager({
                 ) : (
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="text-xl font-semibold text-[#0f1333]">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-display text-xl font-bold text-[#111338]">
                           {skill?.name ?? ev.skillId}
                         </span>
                         <SkillStatusBadge
@@ -434,16 +437,16 @@ export function SkillMapManager({
                           verified={ev.verifiedByFaculty}
                         />
                         {ev.origin === "ai_approved" && (
-                          <span className="text-sm font-medium text-[#4f2cc9]">
+                          <span className="rounded-full bg-[#e6e0ff] px-2.5 py-0.5 text-xs font-bold text-[#3b20a0]">
                             Approved extraction
                           </span>
                         )}
                       </div>
-                      <div className="text-base font-medium text-[#0f1333]">
+                      <div className="text-base font-semibold text-[#111338]">
                         {ev.evidenceTitle}
                       </div>
                       {ev.evidenceDetail && (
-                        <p className="text-[15px] text-[#475069] max-w-3xl">
+                        <p className="text-[15px] text-[#4b5270] max-w-3xl">
                           {ev.evidenceDetail}
                         </p>
                       )}
@@ -452,14 +455,14 @@ export function SkillMapManager({
                           href={safeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[15px] font-medium text-[#4f2cc9] hover:underline"
+                          className="inline-flex items-center gap-1 text-[15px] font-bold text-[#4f2cc9] hover:underline"
                         >
                           Open evidence link
                           <ExternalLink className="h-4 w-4" aria-hidden="true" />
                         </a>
                       )}
                       {skill && skill.prerequisiteSkillIds.length > 0 && (
-                        <div className="text-sm text-[#555e70]">
+                        <div className="text-sm font-medium text-[#4b5270]">
                           Prerequisites:{" "}
                           {skill.prerequisiteSkillIds
                             .map((pid) => skillMap.get(pid)?.name ?? pid)
@@ -468,13 +471,13 @@ export function SkillMapManager({
                       )}
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <LevelPill level={ev.level} />
                       <button
                         type="button"
                         onClick={() => startEdit(ev)}
                         aria-label={`Correct ${skill?.name ?? "skill"}`}
-                        className="rounded-lg p-2 text-[#555e70] hover:bg-[#f6f6f9] hover:text-[#0f1333]"
+                        className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#e6e0ff] hover:text-[#4f2cc9] transition-colors duration-150"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -483,7 +486,7 @@ export function SkillMapManager({
                         onClick={() => removeEvidence(ev.id)}
                         disabled={busy}
                         aria-label={`Delete ${skill?.name ?? "skill"}`}
-                        className="rounded-lg p-2 text-[#555e70] hover:bg-rose-50 hover:text-rose-700"
+                        className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#ffe4e6] hover:text-[#e11d48] transition-colors duration-150"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -494,7 +497,7 @@ export function SkillMapManager({
             );
           })}
           {visibleEvidence.length === 0 && (
-            <li className="py-10 text-base text-[#555e70]">
+            <li className="py-10 text-center text-base font-medium text-[#4b5270]">
               No skill evidence matches this filter. Add an entry above to see it here.
             </li>
           )}

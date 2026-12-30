@@ -28,10 +28,10 @@ function SquareDot(props: { cx?: number; cy?: number }) {
   if (typeof cx !== "number" || typeof cy !== "number") return null;
   return (
     <rect
-      x={cx - 4}
-      y={cy - 4}
-      width={8}
-      height={8}
+      x={cx - 4.5}
+      y={cy - 4.5}
+      width={9}
+      height={9}
       fill="#4f2cc9"
     />
   );
@@ -192,13 +192,13 @@ export function ProgressTrackerView({
       : null;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111338]">
             Progress and history
           </h1>
-          <p className="text-lg text-[#475069]">
+          <p className="text-lg font-medium text-[#4b5270]">
             {activeRoleTitle ?? "No target role selected"}
           </p>
         </div>
@@ -206,35 +206,37 @@ export function ProgressTrackerView({
           type="button"
           disabled={reassessing || !activeRoleId}
           onClick={triggerReassessment}
-          className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
+          className="rounded-full bg-[#4f2cc9] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#3c1ea8] active:translate-y-px disabled:opacity-60 transition-colors duration-150"
         >
-          {reassessing ? "Reassessing..." : "Reassess skill profile"}
+          {reassessing ? "Reassessing..." : "Reassess Skill Profile"}
         </button>
       </div>
 
       {message && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
         >
           {message}
         </div>
       )}
 
-      <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-4 space-y-2">
-          <div className="text-[15px] text-[#555e70]">Live weighted gap</div>
-          <div className="font-display text-6xl font-normal tabular-nums text-[#0f1333]">
-            {liveGapTotal.toFixed(1)}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <section className="lg:col-span-4 midnight-card p-8 flex flex-col justify-between gap-4">
+          <div className="space-y-1">
+            <div className="text-sm font-semibold text-[#c5c9ef]">Live weighted gap</div>
+            <div className="font-display text-6xl font-bold tabular-nums text-[#38bdf8]">
+              {liveGapTotal.toFixed(1)}
+            </div>
           </div>
           {deltaGap !== null && (
             <div
-              className={`text-[15px] font-medium ${
+              className={`rounded-full px-4 py-1.5 text-sm font-bold inline-block w-fit ${
                 deltaGap < 0
-                  ? "text-emerald-800"
+                  ? "bg-[#34d399]/20 text-[#6ee7b7]"
                   : deltaGap > 0
-                    ? "text-amber-800"
-                    : "text-[#555e70]"
+                    ? "bg-[#fbbf24]/20 text-[#fde68a]"
+                    : "bg-white/10 text-[#d5d8f3]"
               }`}
             >
               {deltaGap === 0
@@ -242,79 +244,79 @@ export function ProgressTrackerView({
                 : `${deltaGap > 0 ? "+" : ""}${deltaGap} vs previous snapshot`}
             </div>
           )}
-          <div className="text-sm text-[#555e70] pt-1">
+          <div className="text-sm font-medium text-[#d5d8f3]">
             {progressRecords.filter((p) => p.status === "completed").length} completed, {reports.length} snapshots
           </div>
-        </div>
+        </section>
 
-        <div className="lg:col-span-8 space-y-3">
-          <h2 className="text-lg font-semibold text-[#0f1333]">
+        <section className="lg:col-span-8 bento-card p-7 sm:p-8 space-y-4">
+          <h2 className="font-display text-2xl font-bold text-[#111338]">
             Weighted gap over time
           </h2>
           {chartData.length < 2 ? (
-            <div className="h-44 flex items-center justify-center text-base text-[#555e70] bg-[#f6f6f9] rounded-lg">
+            <div className="h-44 flex items-center justify-center text-base font-medium text-[#4b5270] bg-[#f7f5fe] rounded-2xl">
               Save two reassessment snapshots to show the trend.
             </div>
           ) : (
             <div className="h-52 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
-                  <CartesianGrid vertical={false} stroke="#eceef3" />
-                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: "#555e70" }} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: "#555e70" }} />
+                  <CartesianGrid vertical={false} stroke="#ece8fa" />
+                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: "#4b5270" }} />
+                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 13, fill: "#4b5270" }} />
                   <Tooltip />
                   <Line
                     type="linear"
                     dataKey="gapTotal"
                     name="Weighted gap"
-                    stroke="#0f1333"
-                    strokeWidth={2}
+                    stroke="#0ea5e9"
+                    strokeWidth={3}
                     dot={<SquareDot />}
-                    activeDot={{ r: 5, fill: "#4f2cc9" }}
+                    activeDot={{ r: 6, fill: "#4f2cc9" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
             </div>
           )}
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-[#0f1333]">
+      <section className="bento-card p-7 sm:p-8 space-y-5">
+        <h2 className="font-display text-2xl font-bold text-[#111338]">
           Learning resources
         </h2>
-        <ul className="divide-y divide-[#e4e6ed] border-t border-[#e4e6ed]">
+        <ul className="space-y-4">
           {mergedItems.map((item) => (
             <li
               key={`${item.resourceId}-${item.skillId}`}
-              className="py-6 space-y-3"
+              className="rounded-2xl bg-[#f7f5fe] p-5 space-y-3"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {item.url !== "#" ? (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-lg font-semibold text-[#0f1333] hover:text-[#4f2cc9] inline-flex items-center gap-1.5"
+                        className="font-display text-lg font-bold text-[#111338] hover:text-[#4f2cc9] inline-flex items-center gap-1.5"
                       >
                         {item.title}
                         <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                       </a>
                     ) : (
-                      <span className="text-lg font-semibold text-[#0f1333]">
+                      <span className="font-display text-lg font-bold text-[#111338]">
                         {item.title}
                       </span>
                     )}
                     <ProgressBadge status={item.status} />
                   </div>
-                  <div className="text-sm text-[#555e70]">
+                  <div className="text-sm font-medium text-[#4b5270]">
                     {item.skillName}, {item.difficulty}
                   </div>
                 </div>
                 {item.updatedAt && (
-                  <span className="text-sm text-[#555e70]">
+                  <span className="text-sm font-medium text-[#4b5270]">
                     {formatDateTime(item.updatedAt)}
                   </span>
                 )}
@@ -331,7 +333,7 @@ export function ProgressTrackerView({
                       [item.resourceId]: e.target.value,
                     }))
                   }
-                  className="rounded-lg border border-[#d1d5df] px-3.5 py-2 text-[15px]"
+                  className="rounded-xl border border-[#cfc8ee] bg-white px-3.5 py-2 text-[15px]"
                 />
                 <input
                   aria-label={`Portfolio link for ${item.title}`}
@@ -344,12 +346,12 @@ export function ProgressTrackerView({
                       [item.resourceId]: e.target.value,
                     }))
                   }
-                  className="rounded-lg border border-[#d1d5df] px-3.5 py-2 text-[15px]"
+                  className="rounded-xl border border-[#cfc8ee] bg-white px-3.5 py-2 text-[15px]"
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-[15px] text-[#475069]">
+                <label className="inline-flex items-center gap-2 text-[15px] font-medium text-[#4b5270]">
                   <input
                     type="checkbox"
                     checked={Boolean(promoteFlags[item.resourceId])}
@@ -365,25 +367,34 @@ export function ProgressTrackerView({
 
                 <div className="flex items-center gap-2">
                   {(["not_started", "in_progress", "completed"] as const).map(
-                    (st) => (
-                      <button
-                        key={st}
-                        type="button"
-                        disabled={busyId === item.resourceId}
-                        onClick={() => saveProgress(item, st)}
-                        className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
-                          item.status === st
-                            ? "bg-[#0f1333] text-white"
-                            : "border border-[#d1d5df] bg-white text-[#0f1333] hover:bg-[#f6f6f9]"
-                        }`}
-                      >
-                        {st === "not_started"
-                          ? "Not started"
+                    (st) => {
+                      const active = item.status === st;
+                      const activeClass =
+                        st === "completed"
+                          ? "bg-[#059669] text-white"
                           : st === "in_progress"
-                            ? "In progress"
-                            : "Completed"}
-                      </button>
-                    )
+                            ? "bg-[#0284c7] text-white"
+                            : "bg-[#111338] text-white";
+                      return (
+                        <button
+                          key={st}
+                          type="button"
+                          disabled={busyId === item.resourceId}
+                          onClick={() => saveProgress(item, st)}
+                          className={`rounded-full px-4 py-1.5 text-sm font-bold transition-colors duration-150 ${
+                            active
+                              ? activeClass
+                              : "bg-white text-[#111338] hover:bg-[#e5e0f9]"
+                          }`}
+                        >
+                          {st === "not_started"
+                            ? "Not started"
+                            : st === "in_progress"
+                              ? "In progress"
+                              : "Completed"}
+                        </button>
+                      );
+                    }
                   )}
                 </div>
               </div>
@@ -392,18 +403,18 @@ export function ProgressTrackerView({
         </ul>
       </section>
 
-      <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-[#0f1333]">
+      <section className="bento-card p-7 sm:p-8 space-y-4">
+        <h2 className="font-display text-2xl font-bold text-[#111338]">
           Saved snapshots
         </h2>
         {reports.length === 0 ? (
-          <p className="text-base text-[#555e70]">
+          <p className="text-base font-medium text-[#4b5270]">
             No snapshots saved yet. Reassess your skill profile above to record a baseline.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
-              <thead className="border-b border-[#e4e6ed] text-sm font-medium text-[#555e70]">
+              <thead className="border-b border-[#ece8fa] text-sm font-bold text-[#4b5270]">
                 <tr>
                   <th className="py-3 pr-4">Date</th>
                   <th className="py-3 px-4">Role</th>
@@ -414,28 +425,28 @@ export function ProgressTrackerView({
                   <th className="py-3 pl-4 text-right">Gap total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e4e6ed] text-[15px]">
+              <tbody className="divide-y divide-[#ece8fa] text-[15px]">
                 {reports.map((r) => (
                   <tr key={r.id}>
-                    <td className="py-3.5 pr-4 whitespace-nowrap text-[#555e70]">
+                    <td className="py-3.5 pr-4 whitespace-nowrap text-[#4b5270]">
                       {formatDateTime(r.createdAt)}
                     </td>
-                    <td className="py-3.5 px-4 font-medium text-[#0f1333]">
+                    <td className="py-3.5 px-4 font-bold text-[#111338]">
                       {r.roleTitle}
                     </td>
-                    <td className="py-3.5 px-4 text-[#475069]">
+                    <td className="py-3.5 px-4 text-[#4b5270]">
                       {r.triggerReason}
                     </td>
-                    <td className="py-3.5 px-4 text-right tabular-nums text-emerald-800 font-medium">
+                    <td className="py-3.5 px-4 text-right tabular-nums text-[#059669] font-bold">
                       {r.demonstratedCount}
                     </td>
-                    <td className="py-3.5 px-4 text-right tabular-nums text-amber-800 font-medium">
+                    <td className="py-3.5 px-4 text-right tabular-nums text-[#d97706] font-bold">
                       {r.selfReportedCount}
                     </td>
-                    <td className="py-3.5 px-4 text-right tabular-nums text-rose-800 font-medium">
+                    <td className="py-3.5 px-4 text-right tabular-nums text-[#e11d48] font-bold">
                       {r.missingCount}
                     </td>
-                    <td className="py-3.5 pl-4 text-right tabular-nums font-semibold text-[#0f1333]">
+                    <td className="py-3.5 pl-4 text-right tabular-nums font-display font-bold text-lg text-[#111338]">
                       {r.totalGapScore.toFixed(1)}
                     </td>
                   </tr>

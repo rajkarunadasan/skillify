@@ -206,13 +206,13 @@ export function ProfileManager({
   }
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111338]">
             Profile and resume
           </h1>
-          <p className="text-lg text-[#475069]">
+          <p className="text-lg font-medium text-[#4b5270]">
             {user.fullName}
             {user.registerNo ? `, ${user.registerNo}` : ""}
           </p>
@@ -221,7 +221,7 @@ export function ProfileManager({
           type="button"
           onClick={saveProfile}
           disabled={saving}
-          className="rounded-lg bg-[#0f1333] px-5 py-2.5 text-[15px] font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
+          className="rounded-full bg-[#4f2cc9] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#3c1ea8] active:translate-y-px disabled:opacity-60 transition-colors duration-150"
         >
           {saving ? "Saving..." : "Save changes"}
         </button>
@@ -230,23 +230,29 @@ export function ProfileManager({
       {notice && (
         <div
           role={notice.ok ? "status" : "alert"}
-          className={`rounded-lg border px-4 py-3 text-[15px] ${
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold ${
             notice.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-950"
-              : "border-rose-200 bg-rose-50 text-rose-950"
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
           }`}
         >
           {notice.text}
         </div>
       )}
 
-      {/* Resume Upload & Extraction placed prominently */}
-      <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-8 space-y-5">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-2xl font-normal text-[#0f1333]">
+      {/* Resume Upload & Extraction */}
+      <section className="bento-card p-7 sm:p-8 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-2xl font-bold text-[#111338]">
             Extract skills from resume
           </h2>
-          <span className="text-sm text-[#555e70]">
+          <span
+            className={`rounded-full px-3 py-1 text-xs font-bold ${
+              aiConfigured
+                ? "bg-[#e0f2fe] text-[#075985]"
+                : "bg-[#f1effa] text-[#4b5270]"
+            }`}
+          >
             {aiConfigured ? "Gemini API connected" : "Keyword helper active"}
           </span>
         </div>
@@ -254,12 +260,14 @@ export function ProfileManager({
         <form onSubmit={handleResumeUpload} className="space-y-5">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-[15px] font-medium text-[#0f1333] mb-2">
+              <label className="block text-[15px] font-semibold text-[#111338] mb-2">
                 Upload PDF or text file (max 5 MB)
               </label>
-              <label className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#c8cdd9] bg-[#f6f6f9] p-6 text-center cursor-pointer hover:border-[#4f2cc9] transition-colors duration-150">
-                <Upload className="h-6 w-6 text-[#555e70] mb-2" aria-hidden="true" />
-                <span className="text-base font-medium text-[#0f1333]">
+              <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#c7bded] bg-[#f7f5fe] p-7 text-center cursor-pointer hover:border-[#4f2cc9] hover:bg-[#f0ecfe] transition-colors duration-150">
+                <span className="h-12 w-12 rounded-2xl bg-[#e6e0ff] flex items-center justify-center mb-3">
+                  <Upload className="h-6 w-6 text-[#4f2cc9]" aria-hidden="true" />
+                </span>
+                <span className="font-display text-base font-bold text-[#111338]">
                   {selectedFile ? selectedFile.name : "Choose file"}
                 </span>
                 <input
@@ -274,9 +282,9 @@ export function ProfileManager({
             <div>
               <label
                 htmlFor="paste-resume"
-                className="block text-[15px] font-medium text-[#0f1333] mb-2"
+                className="block text-[15px] font-semibold text-[#111338] mb-2"
               >
-                Or paste resume text
+                Or paste synthetic resume text directly
               </label>
               <textarea
                 id="paste-resume"
@@ -284,7 +292,7 @@ export function ProfileManager({
                 placeholder="Paste demo resume text with no real personal details"
                 value={pastedText}
                 onChange={(e) => setPastedText(e.target.value)}
-                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+                className="w-full rounded-2xl border border-[#cfc8ee] bg-[#faf9ff] px-4 py-3 text-base focus:bg-white"
               />
             </div>
           </div>
@@ -293,18 +301,18 @@ export function ProfileManager({
             <button
               type="submit"
               disabled={uploading}
-              className="rounded-lg border border-[#0f1333] bg-white px-5 py-2.5 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9] disabled:opacity-60 transition-colors duration-150"
+              className="rounded-full bg-[#111338] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#23265e] disabled:opacity-60 transition-colors duration-150"
             >
-              {uploading ? "Extracting..." : "Redact & extract suggestions"}
+              {uploading ? "Extracting..." : "Redact & Extract Suggestions"}
             </button>
           </div>
         </form>
 
         {extractResult && (
-          <div className="rounded-lg border border-[#c7d2fe] bg-[#f5f6ff] p-4 space-y-2 text-[15px] text-[#0f1333]">
-            <div className="font-medium">{extractResult.message}</div>
+          <div className="rounded-2xl bg-[#e6e0ff] p-5 space-y-2 text-[15px] text-[#111338]">
+            <div className="font-bold text-[#3b20a0]">{extractResult.message}</div>
             {extractResult.redaction && (
-              <div className="text-[#475069]">
+              <div className="text-[#3b2e6a] font-medium">
                 PII removed before extraction: {extractResult.redaction.totalRemoved} item(s).
               </div>
             )}
@@ -312,7 +320,7 @@ export function ProfileManager({
               extractResult.injectionSignals.length > 0 && (
                 <div
                   role="alert"
-                  className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-amber-950 font-medium"
+                  className="rounded-xl bg-[#fef3c7] px-4 py-2.5 text-[#78350f] font-semibold"
                 >
                   Prompt-injection patterns detected: {extractResult.injectionSignals.join(", ")}.
                 </div>
@@ -321,16 +329,16 @@ export function ProfileManager({
         )}
 
         {resumes.length > 0 && (
-          <ul className="divide-y divide-[#e4e6ed] pt-2">
+          <ul className="space-y-2 pt-2">
             {resumes.map((r) => (
               <li
                 key={r.id}
-                className="py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
+                className="rounded-2xl bg-[#f7f5fe] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-[15px]"
               >
-                <span className="font-medium text-[#0f1333]">
+                <span className="font-bold text-[#111338]">
                   {r.originalFilename}
                 </span>
-                <span className="text-sm text-[#555e70] tabular-nums">
+                <span className="text-sm font-medium text-[#4b5270] tabular-nums">
                   {r.redactionSummary.totalRemoved} PII redacted, {formatDateTime(r.uploadedAt)}
                 </span>
               </li>
@@ -340,35 +348,35 @@ export function ProfileManager({
       </section>
 
       {/* Academic summary */}
-      <section className="space-y-4">
-        <h2 className="text-2xl font-semibold text-[#0f1333]">
+      <section className="bento-card p-7 sm:p-8 space-y-5">
+        <h2 className="font-display text-2xl font-bold text-[#111338]">
           Academic details
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="sm:col-span-2">
-            <label htmlFor="prof-headline" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="prof-headline" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Headline
             </label>
             <input
               id="prof-headline"
               value={headline}
               onChange={(e) => setHeadline(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
             />
           </div>
           <div>
-            <label htmlFor="prof-branch" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="prof-branch" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Branch
             </label>
             <input
               id="prof-branch"
               value={branch}
               onChange={(e) => setBranch(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
             />
           </div>
           <div>
-            <label htmlFor="prof-year" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+            <label htmlFor="prof-year" className="block text-[15px] font-semibold text-[#111338] mb-1">
               Year
             </label>
             <input
@@ -378,12 +386,12 @@ export function ProfileManager({
               max={5}
               value={yearOfStudy}
               onChange={(e) => setYearOfStudy(Number(e.target.value))}
-              className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base tabular-nums"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base tabular-nums focus:bg-white"
             />
           </div>
         </div>
         <div>
-          <label htmlFor="prof-bio" className="block text-[15px] font-medium text-[#0f1333] mb-1">
+          <label htmlFor="prof-bio" className="block text-[15px] font-semibold text-[#111338] mb-1">
             Bio
           </label>
           <textarea
@@ -391,32 +399,32 @@ export function ProfileManager({
             rows={2}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+            className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
           />
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 border-t border-[#e4e6ed] pt-10">
-        <section className="space-y-4">
-          <h2 className="text-2xl font-semibold text-[#0f1333]">Courses</h2>
-          <ul className="divide-y divide-[#e4e6ed]">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <section className="bento-card p-7 space-y-4">
+          <h2 className="font-display text-2xl font-bold text-[#111338]">Courses</h2>
+          <ul className="space-y-2.5">
             {courses.map((c) => (
               <li
                 key={c.id}
-                className="py-3 flex items-center justify-between gap-3"
+                className="rounded-2xl bg-[#f7f5fe] px-4 py-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="text-base font-medium text-[#0f1333]">
+                  <div className="text-base font-bold text-[#111338]">
                     {c.code} {c.title}
                   </div>
-                  <div className="text-sm text-[#555e70]">
+                  <div className="text-sm font-medium text-[#4b5270]">
                     Grade {c.gradeOrStatus}, {c.completedTerm}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setCourses((prev) => prev.filter((x) => x.id !== c.id))}
-                  className="text-[#555e70] hover:text-rose-700 p-2"
+                  className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#ffe4e6] hover:text-[#e11d48]"
                   aria-label={`Remove ${c.title}`}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -430,72 +438,72 @@ export function ProfileManager({
               placeholder="Code (IT304)"
               value={cCode}
               onChange={(e) => setCCode(e.target.value)}
-              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
             <input
               aria-label="Course title"
               placeholder="Course title"
               value={cTitle}
               onChange={(e) => setCTitle(e.target.value)}
-              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
             <input
               aria-label="Grade or status"
               placeholder="Grade"
               value={cGrade}
               onChange={(e) => setCGrade(e.target.value)}
-              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
             <input
               aria-label="Term"
               placeholder="Term (Sem 6)"
               value={cTerm}
               onChange={(e) => setCTerm(e.target.value)}
-              className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
           </div>
           <button
             type="button"
             onClick={addCourse}
-            className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
+            className="rounded-full bg-[#efeafd] px-5 py-2 text-[15px] font-bold text-[#3b20a0] hover:bg-[#e1d8fb] transition-colors duration-150"
           >
             Add course
           </button>
         </section>
 
-        <section className="space-y-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-2xl font-semibold text-[#0f1333]">Projects</h2>
+        <section className="bento-card p-7 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-display text-2xl font-bold text-[#111338]">Projects</h2>
             <button
               type="button"
               disabled={uploading || projects.length === 0}
               onClick={extractFromProjects}
-              className="text-[15px] font-medium text-[#4f2cc9] hover:underline disabled:opacity-50"
+              className="rounded-full bg-[#e0f2fe] px-4 py-1.5 text-sm font-bold text-[#075985] hover:bg-[#cae8fd] disabled:opacity-50"
             >
               Extract skills
             </button>
           </div>
-          <ul className="divide-y divide-[#e4e6ed]">
+          <ul className="space-y-2.5">
             {projects.map((p) => (
               <li
                 key={p.id}
-                className="py-3 flex items-start justify-between gap-3"
+                className="rounded-2xl bg-[#f7f5fe] px-4 py-3 flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 space-y-1">
-                  <div className="text-base font-medium text-[#0f1333]">
+                  <div className="text-base font-bold text-[#111338]">
                     {p.title}
                   </div>
-                  <div className="text-[15px] text-[#475069]">
+                  <div className="text-[15px] text-[#4b5270]">
                     {p.description}
                   </div>
-                  <div className="text-sm text-[#555e70]">
+                  <div className="text-sm font-semibold text-[#4f2cc9]">
                     {p.techStack.join(", ")}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setProjects((prev) => prev.filter((x) => x.id !== p.id))}
-                  className="text-[#555e70] hover:text-rose-700 p-2"
+                  className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#ffe4e6] hover:text-[#e11d48]"
                   aria-label={`Remove ${p.title}`}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -509,7 +517,7 @@ export function ProfileManager({
               placeholder="Project title"
               value={pTitle}
               onChange={(e) => setPTitle(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
             <textarea
               aria-label="Project description"
@@ -517,7 +525,7 @@ export function ProfileManager({
               placeholder="What you built"
               value={pDesc}
               onChange={(e) => setPDesc(e.target.value)}
-              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
             />
             <div className="grid grid-cols-2 gap-3">
               <input
@@ -525,7 +533,7 @@ export function ProfileManager({
                 placeholder="React, SQL, Git"
                 value={pStack}
                 onChange={(e) => setPStack(e.target.value)}
-                className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+                className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
               />
               <input
                 aria-label="Project link"
@@ -533,14 +541,14 @@ export function ProfileManager({
                 placeholder="https://github.com/..."
                 value={pUrl}
                 onChange={(e) => setPUrl(e.target.value)}
-                className="rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px]"
+                className="rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] focus:bg-white"
               />
             </div>
           </div>
           <button
             type="button"
             onClick={addProject}
-            className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9]"
+            className="rounded-full bg-[#efeafd] px-5 py-2 text-[15px] font-bold text-[#3b20a0] hover:bg-[#e1d8fb] transition-colors duration-150"
           >
             Add project
           </button>

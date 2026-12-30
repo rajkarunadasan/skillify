@@ -57,154 +57,169 @@ export function LearningPathView({
   }
 
   return (
-    <div className="space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-6">
-        <div className="space-y-2">
-          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
+    <div className="space-y-8">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111338]">
             Prioritized learning path
           </h1>
-          <p className="text-lg text-[#525b6e]">{roleTitle}</p>
+          <p className="text-lg font-medium text-[#4b5270]">{roleTitle}</p>
         </div>
-        <div className="text-base text-[#525b6e] tabular-nums space-y-1 sm:text-right">
-          <div>
+        <div className="flex flex-wrap gap-2.5 text-sm font-bold tabular-nums">
+          <span className="rounded-full bg-[#dcfce7] px-4 py-2 text-[#065f46]">
             {doneCount} of {items.length} completed
-          </div>
-          <div>About {totalHours} hours total</div>
+          </span>
+          <span className="rounded-full bg-[#111338] px-4 py-2 text-white">
+            About {totalHours} hours total
+          </span>
         </div>
       </div>
 
       {feedback && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
         >
           {feedback}
         </div>
       )}
 
       {items.length === 0 ? (
-        <div className="rounded-2xl bg-white border border-[#e4e6ed] p-12 text-center space-y-2">
-          <div className="font-display text-2xl text-[#0f1333]">
+        <div className="bento-card p-12 text-center space-y-2">
+          <div className="font-display text-3xl font-bold text-[#111338]">
             No remaining gaps for {roleTitle}
           </div>
-          <p className="text-base text-[#525b6e]">
+          <p className="text-base font-medium text-[#4b5270]">
             Every required skill meets the target level with demonstrated evidence.
           </p>
         </div>
       ) : (
         <ol className="relative max-w-4xl">
-          {items.map((item, idx) => (
-            <li
-              key={`${item.resource.id}-${item.skillId}`}
-              className="relative flex gap-6 sm:gap-8 pb-10 last:pb-0"
-            >
-              {/* Continuous vertical timeline rail */}
-              {idx < items.length - 1 && (
-                <span
-                  className="absolute left-[17px] top-9 bottom-0 w-px bg-[#dfe2ec]"
-                  aria-hidden="true"
-                />
-              )}
+          {items.map((item, idx) => {
+            const markerStyle =
+              item.progressStatus === "completed"
+                ? "bg-[#059669] text-white"
+                : item.progressStatus === "in_progress"
+                  ? "bg-[#0284c7] text-white"
+                  : idx === 0
+                    ? "bg-[#4f2cc9] text-white"
+                    : "bg-[#111338] text-white";
 
-              <span
-                className={`relative z-10 mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border text-sm font-medium tabular-nums ${
-                  item.progressStatus === "completed"
-                    ? "border-emerald-700 bg-emerald-700 text-white"
-                    : item.progressStatus === "in_progress"
-                      ? "border-[#4f2cc9] bg-[#f5f6ff] text-[#4f2cc9]"
-                      : "border-[#c9cedb] bg-white text-[#525b6e]"
-                }`}
-                aria-label={`Step ${item.order}`}
+            return (
+              <li
+                key={`${item.resource.id}-${item.skillId}`}
+                className="relative flex gap-5 sm:gap-7 pb-8 last:pb-0"
               >
-                {item.progressStatus === "completed" ? (
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                ) : (
-                  item.order
+                {idx < items.length - 1 && (
+                  <span
+                    className="absolute left-[19px] top-11 bottom-0 w-[3px] rounded-full bg-[#d3cbf3]"
+                    aria-hidden="true"
+                  />
                 )}
-              </span>
 
-              <div className="flex-1 min-w-0 rounded-2xl bg-white border border-[#e4e6ee] p-6 sm:p-7 space-y-4">
-                <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="font-display text-2xl font-normal text-[#0f1333]">
-                      {item.skillName}
-                    </h2>
-                    <SkillStatusBadge
-                      status={item.currentStatus}
-                      level={item.currentLevel}
-                    />
-                    {item.progressStatus !== "not_started" && (
-                      <ProgressBadge status={item.progressStatus} />
-                    )}
-                    {item.isPrerequisiteFor.length > 0 && (
-                      <span className="text-sm font-medium text-[#4f2cc9]">
-                        Prerequisite first
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-center gap-3 text-sm text-[#525b6e] shrink-0">
-                    <LevelPill level={item.resource.difficulty} />
-                    <span className="tabular-nums">
-                      {item.resource.estimatedHours} h
-                    </span>
-                    <span>{item.resource.resourceType}</span>
-                  </div>
-                </div>
-
-                <div>
-                  <a
-                    href={item.resource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-lg font-semibold text-[#4f2cc9] hover:underline inline-flex items-center gap-1.5"
-                  >
-                    {item.resource.title}
-                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
-                  <p className="text-base text-[#475069] mt-1">
-                    {item.resource.description}
-                  </p>
-                </div>
-
-                <div className="border-t border-[#e4e6ee] pt-4 text-[15px] text-[#525b6e] space-y-1.5">
-                  <p>
-                    <strong className="font-medium text-[#0f1333]">
-                      Why this step is ranked #{item.order}:
-                    </strong>{" "}
-                    {item.priorityReason}
-                  </p>
-                  <code className="block font-mono text-sm text-[#374151]">
-                    {item.formulaExplanation}
-                  </code>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  {(["not_started", "in_progress", "completed"] as const).map(
-                    (st) => (
-                      <button
-                        key={st}
-                        type="button"
-                        disabled={updatingId === item.resource.id}
-                        onClick={() => updateProgress(item, st)}
-                        className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
-                          item.progressStatus === st
-                            ? "bg-[#0f1333] text-white"
-                            : "border border-[#d1d5df] bg-white text-[#0f1333] hover:bg-[#f3f4f7]"
-                        }`}
-                      >
-                        {st === "not_started"
-                          ? "Not started"
-                          : st === "in_progress"
-                            ? "In progress"
-                            : "Done"}
-                      </button>
-                    )
+                <span
+                  className={`relative z-10 mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-display text-base font-bold tabular-nums shadow-sm ${markerStyle}`}
+                  aria-label={`Step ${item.order}`}
+                >
+                  {item.progressStatus === "completed" ? (
+                    <Check className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    item.order
                   )}
+                </span>
+
+                <div className="bento-card flex-1 min-w-0 p-6 sm:p-7 space-y-4">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2 className="font-display text-2xl font-bold text-[#111338]">
+                        {item.skillName}
+                      </h2>
+                      <SkillStatusBadge
+                        status={item.currentStatus}
+                        level={item.currentLevel}
+                      />
+                      {item.progressStatus !== "not_started" && (
+                        <ProgressBadge status={item.progressStatus} />
+                      )}
+                      {item.isPrerequisiteFor.length > 0 && (
+                        <span className="rounded-full bg-[#e6e0ff] px-3 py-0.5 text-xs font-bold text-[#3b20a0]">
+                          Prerequisite first
+                        </span>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2.5 text-sm font-semibold text-[#4b5270] shrink-0">
+                      <LevelPill level={item.resource.difficulty} />
+                      <span className="rounded-full bg-[#f4f2fd] px-2.5 py-0.5 tabular-nums">
+                        {item.resource.estimatedHours} h
+                      </span>
+                      <span className="capitalize">{item.resource.resourceType}</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <a
+                      href={item.resource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-lg font-bold text-[#4f2cc9] hover:underline inline-flex items-center gap-1.5"
+                    >
+                      {item.resource.title}
+                      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </a>
+                    <p className="text-base text-[#4b5270] mt-1">
+                      {item.resource.description}
+                    </p>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#f7f5fe] p-4 text-[15px] text-[#4b5270] space-y-1.5">
+                    <p>
+                      <strong className="font-bold text-[#111338]">
+                        Why this step is ranked #{item.order}:
+                      </strong>{" "}
+                      {item.priorityReason}
+                    </p>
+                    <code className="block font-mono text-sm font-medium text-[#3b20a0]">
+                      {item.formulaExplanation}
+                    </code>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(["not_started", "in_progress", "completed"] as const).map(
+                      (st) => {
+                        const active = item.progressStatus === st;
+                        const activeClass =
+                          st === "completed"
+                            ? "bg-[#059669] text-white"
+                            : st === "in_progress"
+                              ? "bg-[#0284c7] text-white"
+                              : "bg-[#111338] text-white";
+                        return (
+                          <button
+                            key={st}
+                            type="button"
+                            disabled={updatingId === item.resource.id}
+                            onClick={() => updateProgress(item, st)}
+                            className={`rounded-full px-4 py-1.5 text-sm font-bold transition-colors duration-150 ${
+                              active
+                                ? activeClass
+                                : "bg-[#f4f2fd] text-[#111338] hover:bg-[#e4dff9]"
+                            }`}
+                          >
+                            {st === "not_started"
+                              ? "Not started"
+                              : st === "in_progress"
+                                ? "In progress"
+                                : "Done"}
+                          </button>
+                        );
+                      }
+                    )}
+                  </div>
                 </div>
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ol>
       )}
     </div>

@@ -101,23 +101,23 @@ export function ApprovalsQueue({
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#111338]">
             Extraction review queue
           </h1>
-          <p className="text-lg text-[#475069]">
+          <p className="text-lg font-medium text-[#4b5270]">
             Extracted skills stay out of gap scoring until approved.
           </p>
         </div>
-        <div className="flex gap-6 text-[15px]">
+        <div className="inline-flex rounded-full bg-white border border-[#dcd6f4] p-1 text-sm shadow-sm">
           <button
             type="button"
             onClick={() => setFilter("pending")}
-            className={`pb-1 border-b-2 transition-colors duration-150 ${
+            className={`rounded-full px-4 py-1.5 font-bold transition-colors duration-150 ${
               filter === "pending"
-                ? "border-[#4f2cc9] text-[#0f1333] font-medium"
-                : "border-transparent text-[#555e70] hover:text-[#0f1333]"
+                ? "bg-[#4f2cc9] text-white"
+                : "text-[#4b5270] hover:text-[#111338]"
             }`}
           >
             Pending ({pendingCount})
@@ -125,10 +125,10 @@ export function ApprovalsQueue({
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`pb-1 border-b-2 transition-colors duration-150 ${
+            className={`rounded-full px-4 py-1.5 font-bold transition-colors duration-150 ${
               filter === "all"
-                ? "border-[#4f2cc9] text-[#0f1333] font-medium"
-                : "border-transparent text-[#555e70] hover:text-[#0f1333]"
+                ? "bg-[#4f2cc9] text-white"
+                : "text-[#4b5270] hover:text-[#111338]"
             }`}
           >
             All ({suggestions.length})
@@ -139,24 +139,24 @@ export function ApprovalsQueue({
       {feedback && (
         <div
           role="status"
-          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-[15px] text-emerald-950"
+          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
         >
           {feedback}
         </div>
       )}
 
       {visible.length === 0 ? (
-        <div className="py-12 text-center space-y-2">
-          <div className="text-xl font-semibold text-[#0f1333]">
+        <div className="bento-card p-12 text-center space-y-2">
+          <div className="font-display text-2xl font-bold text-[#111338]">
             No {filter === "pending" ? "pending " : ""}suggestions
           </div>
-          <p className="text-base text-[#555e70]">
+          <p className="text-base font-medium text-[#4b5270]">
             Upload a resume on Profile
             {userRole === "faculty" ? " or extract a job description on Roles" : ""} to review suggestions here.
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-[#e4e6ed]">
+        <ul className="space-y-5">
           {visible.map((sug) => {
             const d = drafts[sug.id] ?? {
               skillId: sug.skillId ?? skills[0]?.id ?? "",
@@ -174,32 +174,32 @@ export function ApprovalsQueue({
                   d.isMandatory !== Boolean(sug.isMandatory)));
 
             return (
-              <li key={sug.id} className="py-7 space-y-4">
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-2xl font-semibold text-[#0f1333]">
+              <li key={sug.id} className="bento-card p-6 sm:p-7 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="font-display text-2xl font-bold text-[#111338]">
                       {sug.suggestedSkillName}
                     </span>
                     <AiOriginBadge
                       isAiGenerated={sug.isAiGenerated}
                       label={sug.aiLabel}
                     />
-                    <span className="text-sm text-[#555e70]">
+                    <span className="rounded-full bg-[#f4f2fd] px-3 py-0.5 text-sm font-semibold text-[#4b5270]">
                       {sug.ownerType === "resume"
                         ? "Resume"
                         : roleMap.get(sug.roleId ?? "")?.title ?? "Job role"}
                     </span>
-                    <span className="text-sm tabular-nums text-[#555e70]">
+                    <span className="text-sm font-bold tabular-nums text-[#4b5270]">
                       {Math.round(sug.confidence * 100)}% confidence
                     </span>
                   </div>
 
                   {!isPending && (
                     <span
-                      className={`text-sm font-medium ${
+                      className={`rounded-full px-3 py-1 text-sm font-bold capitalize ${
                         sug.status === "rejected"
-                          ? "text-rose-800"
-                          : "text-emerald-800"
+                          ? "bg-[#ffe4e6] text-[#9f1239]"
+                          : "bg-[#dcfce7] text-[#065f46]"
                       }`}
                     >
                       {sug.status}
@@ -207,13 +207,13 @@ export function ApprovalsQueue({
                   )}
                 </div>
 
-                <div className="space-y-1 max-w-3xl">
-                  <blockquote className="text-base text-[#374151] italic">
+                <div className="rounded-2xl bg-[#f7f5fe] p-4 space-y-1.5 max-w-3xl">
+                  <blockquote className="text-base text-[#2d3552] italic">
                     &ldquo;{sug.evidenceSnippet}&rdquo;
                   </blockquote>
                   <div
-                    className={`text-sm font-medium ${
-                      sug.snippetVerified ? "text-emerald-800" : "text-amber-800"
+                    className={`text-sm font-bold ${
+                      sug.snippetVerified ? "text-[#059669]" : "text-[#d97706]"
                     }`}
                   >
                     {sug.snippetVerified
@@ -228,7 +228,7 @@ export function ApprovalsQueue({
                       <div>
                         <label
                           htmlFor={`skill-${sug.id}`}
-                          className="block text-sm font-medium text-[#555e70] mb-1"
+                          className="block text-sm font-semibold text-[#4b5270] mb-1"
                         >
                           Taxonomy skill
                         </label>
@@ -238,7 +238,7 @@ export function ApprovalsQueue({
                           onChange={(e) =>
                             patchDraft(sug.id, { skillId: e.target.value })
                           }
-                          className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
+                          className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px]"
                         >
                           {skills.map((sk) => (
                             <option key={sk.id} value={sk.id}>
@@ -251,7 +251,7 @@ export function ApprovalsQueue({
                       <div>
                         <label
                           htmlFor={`level-${sug.id}`}
-                          className="block text-sm font-medium text-[#555e70] mb-1"
+                          className="block text-sm font-semibold text-[#4b5270] mb-1"
                         >
                           Level
                         </label>
@@ -263,7 +263,7 @@ export function ApprovalsQueue({
                               level: e.target.value as SkillLevel,
                             })
                           }
-                          className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
+                          className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px]"
                         >
                           <option value="beginner">Beginner</option>
                           <option value="intermediate">Intermediate</option>
@@ -275,7 +275,7 @@ export function ApprovalsQueue({
                         <div>
                           <label
                             htmlFor={`count-${sug.id}`}
-                            className="block text-sm font-medium text-[#555e70] mb-1"
+                            className="block text-sm font-semibold text-[#4b5270] mb-1"
                           >
                             Count as
                           </label>
@@ -289,7 +289,7 @@ export function ApprovalsQueue({
                                   | "self_reported",
                               })
                             }
-                            className="w-full rounded-lg border border-[#d1d5df] bg-white px-3 py-2 text-[15px]"
+                            className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px]"
                           >
                             <option value="self_reported">Self-reported (×0.5)</option>
                             <option value="demonstrated">Demonstrated (×1.0)</option>
@@ -300,7 +300,7 @@ export function ApprovalsQueue({
                           <div className="flex-1">
                             <label
                               htmlFor={`wt-${sug.id}`}
-                              className="block text-sm font-medium text-[#555e70] mb-1"
+                              className="block text-sm font-semibold text-[#4b5270] mb-1"
                             >
                               Weight
                             </label>
@@ -315,10 +315,10 @@ export function ApprovalsQueue({
                                   weight: Math.min(5, Math.max(1, Number(e.target.value))),
                                 })
                               }
-                              className="w-full rounded-lg border border-[#d1d5df] px-3 py-2 text-[15px] tabular-nums"
+                              className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px] tabular-nums"
                             />
                           </div>
-                          <label className="inline-flex items-center gap-2 text-[15px] pb-2">
+                          <label className="inline-flex items-center gap-2 text-[15px] font-semibold pb-2">
                             <input
                               type="checkbox"
                               checked={d.isMandatory}
@@ -337,7 +337,7 @@ export function ApprovalsQueue({
                         type="button"
                         disabled={busyId === sug.id}
                         onClick={() => review(sug, "rejected")}
-                        className="rounded-lg border border-[#d1d5df] bg-white px-4 py-2 text-[15px] font-medium text-rose-800 hover:bg-rose-50 transition-colors duration-150"
+                        className="rounded-full bg-[#ffe4e6] px-5 py-2 text-[15px] font-bold text-[#9f1239] hover:bg-[#fecdd3] transition-colors duration-150"
                       >
                         Reject
                       </button>
@@ -345,7 +345,7 @@ export function ApprovalsQueue({
                         type="button"
                         disabled={busyId === sug.id}
                         onClick={() => review(sug, changed ? "edited" : "approved")}
-                        className="rounded-lg bg-[#0f1333] px-4 py-2 text-[15px] font-medium text-white hover:bg-[#232852] transition-colors duration-150"
+                        className="rounded-full bg-[#4f2cc9] px-5 py-2 text-[15px] font-bold text-white hover:bg-[#3c1ea8] transition-colors duration-150"
                       >
                         {changed ? "Edit & approve" : "Approve"}
                       </button>

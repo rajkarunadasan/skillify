@@ -67,33 +67,57 @@ function LoginFormInner() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfbfc] flex flex-col justify-center px-5 py-12 text-[#0f1333]">
-      <div className="max-w-md w-full mx-auto space-y-8">
-        <div className="flex justify-center">
-          <Link href="/" aria-label="Skillify home">
-            <Image
-              src="/skillify-logo-transparent.png"
-              alt="Skillify"
-              width={240}
-              height={155}
-              className="w-[210px] h-auto"
-              priority
-            />
+    <div className="min-h-screen bg-canvas-dots flex items-center justify-center px-5 py-12 text-[#111338]">
+      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-[2rem] overflow-hidden shadow-[0_18px_48px_rgba(17,19,56,0.14)] border border-[#dcd6f4] bg-white">
+        {/* Left playful brand panel */}
+        <div className="md:col-span-5 bg-[#111338] text-white p-8 sm:p-10 flex flex-col justify-between gap-8">
+          <Link href="/" aria-label="Skillify home" className="block">
+            <div className="rounded-3xl bg-white p-5 flex justify-center">
+              <Image
+                src="/skillify-logo-transparent.png"
+                alt="Skillify"
+                width={220}
+                height={142}
+                className="w-[185px] h-auto"
+                priority
+              />
+            </div>
           </Link>
+
+          <div className="space-y-4">
+            <h1 className="font-display text-3xl font-bold leading-tight">
+              Bridge your skills with clear proof.
+            </h1>
+            <ul className="space-y-2.5 text-[15px] text-[#d5d8f3] font-medium">
+              <li className="flex items-center gap-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#34d399]" aria-hidden="true" />
+                Demonstrated skills count full
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#fbbf24]" aria-hidden="true" />
+                Self-reported skills count half
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#38bdf8]" aria-hidden="true" />
+                Every suggestion needs approval
+              </li>
+            </ul>
+          </div>
         </div>
 
-        <div className="rounded-xl bg-white border border-[#e4e6ed] p-8 space-y-6">
-          <div className="flex border-b border-[#e4e6ed] gap-6">
+        {/* Right form panel */}
+        <div className="md:col-span-7 p-8 sm:p-10 space-y-6">
+          <div className="inline-flex rounded-full bg-[#f1effa] p-1">
             <button
               type="button"
               onClick={() => {
                 setMode("login");
                 setError(null);
               }}
-              className={`pb-3 text-base font-medium border-b-2 transition-colors duration-150 ${
+              className={`rounded-full px-5 py-2 text-[15px] font-semibold transition-colors duration-150 ${
                 mode === "login"
-                  ? "border-[#4f2cc9] text-[#0f1333]"
-                  : "border-transparent text-[#555e70] hover:text-[#0f1333]"
+                  ? "bg-[#4f2cc9] text-white"
+                  : "text-[#4b5270] hover:text-[#111338]"
               }`}
             >
               Sign in
@@ -106,13 +130,13 @@ function LoginFormInner() {
                 setPassword("");
                 setError(null);
               }}
-              className={`pb-3 text-base font-medium border-b-2 transition-colors duration-150 ${
+              className={`rounded-full px-5 py-2 text-[15px] font-semibold transition-colors duration-150 ${
                 mode === "signup"
-                  ? "border-[#4f2cc9] text-[#0f1333]"
-                  : "border-transparent text-[#555e70] hover:text-[#0f1333]"
+                  ? "bg-[#4f2cc9] text-white"
+                  : "text-[#4b5270] hover:text-[#111338]"
               }`}
             >
-              Create student account
+              Create account
             </button>
           </div>
 
@@ -120,7 +144,7 @@ function LoginFormInner() {
             {mode === "signup" && (
               <>
                 <div>
-                  <label htmlFor="fullName" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                  <label htmlFor="fullName" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                     Full name
                   </label>
                   <input
@@ -130,19 +154,19 @@ function LoginFormInner() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Alex Demo"
-                    className="w-full rounded-lg border border-[#d1d5df] bg-white px-3.5 py-2.5 text-base"
+                    className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label htmlFor="branch" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                    <label htmlFor="branch" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                       Branch
                     </label>
                     <select
                       id="branch"
                       value={branch}
                       onChange={(e) => setBranch(e.target.value)}
-                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-xl border border-[#cfc8ee] px-3 py-2.5 text-base bg-[#faf9ff]"
                     >
                       <option value="IT">IT</option>
                       <option value="CSE">CSE</option>
@@ -152,14 +176,14 @@ function LoginFormInner() {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="year" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                    <label htmlFor="year" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                       Year
                     </label>
                     <select
                       id="year"
                       value={yearOfStudy}
                       onChange={(e) => setYearOfStudy(Number(e.target.value))}
-                      className="w-full rounded-lg border border-[#d1d5df] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-xl border border-[#cfc8ee] px-3 py-2.5 text-base bg-[#faf9ff]"
                     >
                       <option value={1}>Year 1</option>
                       <option value={2}>Year 2</option>
@@ -169,7 +193,7 @@ function LoginFormInner() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="registerNo" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+                  <label htmlFor="registerNo" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                     Demo ID
                   </label>
                   <input
@@ -178,14 +202,14 @@ function LoginFormInner() {
                     value={registerNo}
                     onChange={(e) => setRegisterNo(e.target.value)}
                     placeholder="DEMO-2026-099"
-                    className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+                    className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label htmlFor="email" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+              <label htmlFor="email" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                 Email
               </label>
               <input
@@ -195,12 +219,12 @@ function LoginFormInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.edu"
-                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+                className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-[15px] font-medium text-[#0f1333] mb-1.5">
+              <label htmlFor="password" className="block text-[15px] font-semibold text-[#111338] mb-1.5">
                 Password
               </label>
               <input
@@ -211,14 +235,14 @@ function LoginFormInner() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
-                className="w-full rounded-lg border border-[#d1d5df] px-3.5 py-2.5 text-base"
+                className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="rounded-lg bg-rose-50 px-4 py-3 text-[15px] font-medium text-rose-900 border border-rose-200"
+                className="rounded-xl bg-[#ffe4e6] px-4 py-3 text-[15px] font-semibold text-[#9f1239]"
               >
                 {error}
               </div>
@@ -227,7 +251,7 @@ function LoginFormInner() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-[#0f1333] px-5 py-3 text-base font-medium text-white hover:bg-[#232852] disabled:opacity-60 transition-colors duration-150"
+              className="w-full rounded-full bg-[#4f2cc9] px-6 py-3 text-base font-bold text-white shadow-[0_6px_18px_rgba(79,44,201,0.28)] hover:bg-[#3c1ea8] active:translate-y-px disabled:opacity-60 transition-colors duration-150"
             >
               {loading
                 ? "Please wait..."
@@ -237,24 +261,24 @@ function LoginFormInner() {
             </button>
           </form>
 
-          <div className="border-t border-[#e4e6ed] pt-5 space-y-3">
-            <div className="text-sm font-medium text-[#555e70]">Demo accounts</div>
-            <div className="grid grid-cols-2 gap-3">
+          <div className="border-t border-[#ece8fa] pt-5 space-y-3">
+            <div className="text-sm font-semibold text-[#4b5270]">Quick demo accounts</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => fillDemo("student")}
-                className="rounded-lg border border-[#e4e6ed] px-3.5 py-2.5 text-left text-[15px] hover:bg-[#f6f6f9] transition-colors duration-150"
+                className="rounded-2xl bg-[#efeafd] px-4 py-3 text-left hover:bg-[#e3dbfb] transition-colors duration-150"
               >
-                <div className="font-medium text-[#0f1333]">Student Demo</div>
-                <div className="text-sm text-[#555e70]">Alex Rivera</div>
+                <div className="font-display font-bold text-[#3b20a0]">Student Demo</div>
+                <div className="text-sm font-medium text-[#52408c]">Alex Rivera</div>
               </button>
               <button
                 type="button"
                 onClick={() => fillDemo("faculty")}
-                className="rounded-lg border border-[#e4e6ed] px-3.5 py-2.5 text-left text-[15px] hover:bg-[#f6f6f9] transition-colors duration-150"
+                className="rounded-2xl bg-[#e0f2fe] px-4 py-3 text-left hover:bg-[#cce8fc] transition-colors duration-150"
               >
-                <div className="font-medium text-[#0f1333]">Faculty Demo</div>
-                <div className="text-sm text-[#555e70]">Dr. Alice Mercer</div>
+                <div className="font-display font-bold text-[#075985]">Faculty Demo</div>
+                <div className="text-sm font-medium text-[#0c4a6e]">Dr. Alice Mercer</div>
               </button>
             </div>
           </div>
@@ -266,7 +290,7 @@ function LoginFormInner() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f6f6f9]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-canvas-dots" />}>
       <LoginFormInner />
     </Suspense>
   );

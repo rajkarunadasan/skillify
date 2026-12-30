@@ -91,28 +91,30 @@ export function CommandPalette({ role }: { role: UserRole }) {
           setQuery("");
           setActiveIdx(0);
         }}
-        className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-[#e4e6ee] bg-[#fbfbfc] px-3 py-1.5 text-sm text-[#525b6e] hover:border-[#c9cedb] hover:text-[#0f1333] transition-colors duration-150"
+        className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#dcd6f4] bg-[#f4f2fd] px-3.5 py-1.5 text-sm font-medium text-[#3b20a0] hover:bg-[#e8e3fc] transition-colors duration-150"
         aria-label="Open quick jump menu"
       >
         <Search className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Jump</span>
-        <kbd className="font-mono text-xs text-[#6b7280] pl-1">Ctrl K</kbd>
+        <kbd className="font-mono text-xs bg-white/80 rounded px-1.5 py-0.5 text-[#4b5270]">
+          Ctrl K
+        </kbd>
       </button>
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-[#0f1333]/30 px-4 pt-24"
+          className="fixed inset-0 z-50 flex items-start justify-center bg-[#111338]/40 px-4 pt-24 backdrop-blur-[2px]"
           onClick={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
           aria-label="Quick navigation"
         >
           <div
-            className="w-full max-w-lg rounded-xl border border-[#e4e6ee] bg-white shadow-xl overflow-hidden"
+            className="w-full max-w-lg rounded-3xl border border-[#dcd6f4] bg-white shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center gap-3 border-b border-[#e4e6ee] px-4 py-3">
-              <Search className="h-4 w-4 text-[#525b6e] shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-3 border-b border-[#ece8fa] px-5 py-4">
+              <Search className="h-4 w-4 text-[#4f2cc9] shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -124,20 +126,20 @@ export function CommandPalette({ role }: { role: UserRole }) {
                 onKeyDown={onInputKeyDown}
                 placeholder="Go to a screen..."
                 aria-label="Search screens"
-                className="w-full text-base text-[#0f1333] bg-transparent focus:outline-none"
+                className="w-full text-base text-[#111338] bg-transparent focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="text-xs text-[#525b6e] border border-[#e4e6ee] rounded px-1.5 py-0.5 hover:bg-[#f3f4f7]"
+                className="text-xs font-semibold text-[#4b5270] bg-[#f1effa] rounded-full px-2.5 py-1 hover:bg-[#e4dff9]"
               >
                 Esc
               </button>
             </div>
 
-            <ul className="max-h-80 overflow-y-auto py-1">
+            <ul className="max-h-80 overflow-y-auto p-2 space-y-0.5">
               {visible.length === 0 ? (
-                <li className="px-4 py-6 text-center text-[15px] text-[#525b6e]">
+                <li className="px-4 py-6 text-center text-[15px] text-[#4b5270]">
                   No matching screens.
                 </li>
               ) : (
@@ -147,14 +149,14 @@ export function CommandPalette({ role }: { role: UserRole }) {
                       type="button"
                       onMouseEnter={() => setActiveIdx(idx)}
                       onClick={() => go(item.href)}
-                      className={`w-full flex items-baseline justify-between gap-4 px-4 py-3 text-left transition-colors duration-100 ${
-                        idx === activeIdx ? "bg-[#f3f4f7]" : ""
+                      className={`w-full flex items-baseline justify-between gap-4 rounded-2xl px-4 py-3 text-left transition-colors duration-100 ${
+                        idx === activeIdx ? "bg-[#eeeaff] text-[#3b20a0]" : "text-[#111338]"
                       }`}
                     >
-                      <span className="text-base font-medium text-[#0f1333]">
+                      <span className="text-base font-semibold">
                         {item.label}
                       </span>
-                      <span className="text-sm text-[#525b6e]">{item.hint}</span>
+                      <span className="text-sm text-[#4b5270]">{item.hint}</span>
                     </button>
                   </li>
                 ))

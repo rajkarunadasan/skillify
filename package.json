@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@ai-sdk/google": "^1.2.19",
+    "@fontsource/bricolage-grotesque": "^6.0.3",
+    "@fontsource/plus-jakarta-sans": "^6.0.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.8",
     "ai": "^4.3.16",
