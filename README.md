@@ -46,7 +46,7 @@ Synthetic demo credentials (shown on `/login`):
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (server-only — only needed for `scripts/seed-supabase-users.ts`)
    - `GOOGLE_GENERATIVE_AI_API_KEY` (server-only — never prefix with `NEXT_PUBLIC_`)
-   - `GEMINI_MODEL` (optional, default `gemini-2.0-flash`)
+   - `GEMINI_MODEL` (optional, default `gemini-3.5-flash-lite`)
 2. In your Supabase SQL Editor, run in order:
    1. `supabase/migrations/0001_initial_schema.sql`
    2. `supabase/migrations/0002_rls_and_storage.sql`

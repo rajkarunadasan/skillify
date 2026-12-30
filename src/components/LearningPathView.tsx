@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ExternalLink } from "lucide-react";
@@ -17,7 +18,7 @@ export function LearningPathView({
 }) {
   const router = useRouter();
   const [updatingId, setUpdatingId] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   const totalHours = items.reduce((sum, i) => sum + i.resource.estimatedHours, 0);
   const doneCount = items.filter((i) => i.progressStatus === "completed").length;
@@ -46,11 +47,16 @@ export function LearningPathView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback(data.error || "Could not update progress.");
+        setFeedback({ ok: false, text: data.error || "Could not update progress." });
         return;
       }
-      setFeedback(`Updated "${item.resource.title}" to ${nextStatus.replace("_", " ")}.`);
+      setFeedback({
+        ok: true,
+        text: `Updated "${item.resource.title}" to ${nextStatus.replace("_", " ")}.`,
+      });
       router.refresh();
+    } catch {
+      setFeedback({ ok: false, text: "Network error. Could not update progress." });
     } finally {
       setUpdatingId(null);
     }
@@ -77,10 +83,19 @@ export function LearningPathView({
 
       {feedback && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
+          role={feedback.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold flex flex-wrap items-center justify-between gap-3 ${
+            feedback.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          {feedback}
+          <span>{feedback.text}</span>
+          {feedback.ok && (
+            <Link href="/progress" className="font-bold underline shrink-0">
+              Add proof on Progress
+            </Link>
+          )}
         </div>
       )}
 

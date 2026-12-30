@@ -8,7 +8,7 @@ import {
   loadStudentWorkspace,
   requirePageSession,
 } from "@/lib/page-data";
-import { formatDate } from "@/lib/utils";
+import { formatDate, getFirstName } from "@/lib/utils";
 
 export default async function DashboardPage() {
   const session = await requirePageSession();
@@ -31,7 +31,7 @@ export default async function DashboardPage() {
           <div className="lg:col-span-6 space-y-5">
             <div className="space-y-2.5">
               <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.06] text-white">
-                Welcome, {session.user.fullName.split(" ")[0]}
+                {`Welcome, ${getFirstName(session.user.fullName)}`}
               </h1>
               <p className="text-lg text-[#d5d8f3] font-medium">
                 {activeRole ? (
@@ -47,6 +47,14 @@ export default async function DashboardPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
+              {session.user.role === "faculty" && (
+                <Link
+                  href="/faculty"
+                  className="rounded-full bg-[#38bdf8] px-6 py-2.5 text-[15px] font-bold text-[#111338] hover:bg-[#7dd3fc] active:translate-y-px transition-colors duration-150"
+                >
+                  Open faculty dashboard
+                </Link>
+              )}
               <Link
                 href="/learning-path"
                 className="rounded-full bg-[#4f2cc9] px-6 py-2.5 text-[15px] font-bold text-white hover:bg-[#613ee0] active:translate-y-px transition-colors duration-150"

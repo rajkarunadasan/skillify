@@ -16,7 +16,7 @@ export function GapAnalysisView({
 }) {
   const router = useRouter();
   const [saving, setSaving] = useState(false);
-  const [savedMsg, setSavedMsg] = useState<string | null>(null);
+  const [savedMsg, setSavedMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   async function saveSnapshot() {
     setSaving(true);
@@ -32,13 +32,16 @@ export function GapAnalysisView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setSavedMsg(data.error || "Could not save snapshot.");
+        setSavedMsg({ ok: false, text: data.error || "Could not save snapshot." });
         return;
       }
-      setSavedMsg(
-        `Saved reassessment snapshot with weighted gap ${data.report.totalGapScore.toFixed(1)}.`
-      );
+      setSavedMsg({
+        ok: true,
+        text: `Saved reassessment snapshot with weighted gap ${data.report.totalGapScore.toFixed(1)}.`,
+      });
       router.refresh();
+    } catch {
+      setSavedMsg({ ok: false, text: "Network error. Could not save snapshot." });
     } finally {
       setSaving(false);
     }
@@ -79,13 +82,19 @@ export function GapAnalysisView({
 
       {savedMsg && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46] flex items-center justify-between gap-4"
+          role={savedMsg.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold flex items-center justify-between gap-4 ${
+            savedMsg.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          <span>{savedMsg}</span>
-          <Link href="/progress" className="font-bold text-[#064e3b] underline shrink-0">
-            View history
-          </Link>
+          <span>{savedMsg.text}</span>
+          {savedMsg.ok && (
+            <Link href="/progress" className="font-bold text-[#064e3b] underline shrink-0">
+              View history
+            </Link>
+          )}
         </div>
       )}
 

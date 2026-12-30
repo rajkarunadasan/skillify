@@ -53,7 +53,7 @@ export function FacultyDashboardView({
   );
   const [tab, setTab] = useState<"cohort" | "resources" | "audit">("cohort");
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   const [resTitle, setResTitle] = useState("");
   const [resProvider, setResProvider] = useState("");
@@ -105,11 +105,13 @@ export function FacultyDashboardView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setNotice(data.error || "Update failed.");
+        setNotice({ ok: false, text: data.error || "Update failed." });
         return;
       }
-      setNotice(`Updated "${ev.evidenceTitle}".`);
+      setNotice({ ok: true, text: `Updated "${ev.evidenceTitle}".` });
       router.refresh();
+    } catch {
+      setNotice({ ok: false, text: "Network error. Update failed." });
     } finally {
       setBusyId(null);
     }
@@ -118,32 +120,36 @@ export function FacultyDashboardView({
   async function handleAddResource(e: React.FormEvent) {
     e.preventDefault();
     setNotice(null);
-    const res = await fetch("/api/faculty/resources", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        title: resTitle,
-        provider: resProvider,
-        url: resUrl,
-        resourceType: resType,
-        difficulty: resDiff,
-        estimatedHours: Number(resHours),
-        description: resDesc,
-        skillIds: [resSkillId],
-        isProject: resType === "project",
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setNotice(data.error || "Could not add resource.");
-      return;
+    try {
+      const res = await fetch("/api/faculty/resources", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: resTitle,
+          provider: resProvider,
+          url: resUrl,
+          resourceType: resType,
+          difficulty: resDiff,
+          estimatedHours: Number(resHours),
+          description: resDesc,
+          skillIds: [resSkillId],
+          isProject: resType === "project",
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setNotice({ ok: false, text: data.error || "Could not add resource." });
+        return;
+      }
+      setResTitle("");
+      setResProvider("");
+      setResUrl("");
+      setResDesc("");
+      setNotice({ ok: true, text: `Added "${data.resource.title}".` });
+      router.refresh();
+    } catch {
+      setNotice({ ok: false, text: "Network error. Could not add resource." });
     }
-    setResTitle("");
-    setResProvider("");
-    setResUrl("");
-    setResDesc("");
-    setNotice(`Added "${data.resource.title}".`);
-    router.refresh();
   }
 
   return (
@@ -154,7 +160,7 @@ export function FacultyDashboardView({
             Faculty mentoring dashboard
           </h1>
           <p className="text-lg font-medium text-[#4b5270]">
-            {cohort.length} demo students
+            {`${cohort.length} demo students`}
           </p>
         </div>
 
@@ -184,10 +190,14 @@ export function FacultyDashboardView({
 
       {notice && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
+          role={notice.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold ${
+            notice.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          {notice}
+          {notice.text}
         </div>
       )}
 
@@ -197,38 +207,44 @@ export function FacultyDashboardView({
             <h2 className="font-display text-2xl font-bold text-[#111338]">
               Common skill gaps
             </h2>
-            <div className="h-64 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={topCohortGaps}
-                  margin={{ top: 8, right: 16, left: 0, bottom: 40 }}
-                >
-                  <CartesianGrid vertical={false} stroke="#ece8fa" />
-                  <XAxis
-                    dataKey="skillName"
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 12, fill: "#4b5270" }}
-                    angle={-20}
-                    textAnchor="end"
-                    interval={0}
-                  />
-                  <YAxis
-                    axisLine={false}
-                    tickLine={false}
-                    tick={{ fontSize: 13, fill: "#4b5270" }}
-                    allowDecimals={false}
-                  />
-                  <Tooltip />
-                  <Bar
-                    dataKey="studentsWithGap"
-                    name="Students"
-                    fill="#4f2cc9"
-                    radius={0}
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
+            {topCohortGaps.length === 0 ? (
+              <div className="h-44 flex items-center justify-center rounded-2xl bg-[#f7f5fe] text-base font-medium text-[#4b5270]">
+                No cohort skill gaps found yet.
+              </div>
+            ) : (
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={topCohortGaps}
+                    margin={{ top: 8, right: 16, left: 0, bottom: 40 }}
+                  >
+                    <CartesianGrid vertical={false} stroke="#ece8fa" />
+                    <XAxis
+                      dataKey="skillName"
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 12, fill: "#4b5270" }}
+                      angle={-20}
+                      textAnchor="end"
+                      interval={0}
+                    />
+                    <YAxis
+                      axisLine={false}
+                      tickLine={false}
+                      tick={{ fontSize: 13, fill: "#4b5270" }}
+                      allowDecimals={false}
+                    />
+                    <Tooltip />
+                    <Bar
+                      dataKey="studentsWithGap"
+                      name="Students"
+                      fill="#4f2cc9"
+                      radius={0}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            )}
           </section>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
@@ -298,6 +314,11 @@ export function FacultyDashboardView({
                     </button>
                   );
                 })}
+                {filteredCohort.length === 0 && (
+                  <p className="p-6 text-center text-base font-medium text-[#4b5270]">
+                    No students match this filter.
+                  </p>
+                )}
               </div>
             </div>
 
@@ -325,6 +346,11 @@ export function FacultyDashboardView({
                   </div>
 
                   <ul className="space-y-3">
+                    {selected.evidence.length === 0 && (
+                      <li className="rounded-2xl bg-[#f7f5fe] p-6 text-center text-base font-medium text-[#4b5270]">
+                        No recorded evidence for this student yet.
+                      </li>
+                    )}
                     {selected.evidence.map((ev) => (
                       <li
                         key={ev.id}
@@ -544,6 +570,16 @@ export function FacultyDashboardView({
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ece8fa] text-[15px]">
+              {auditLog.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={4}
+                    className="py-10 text-center text-base font-medium text-[#4b5270]"
+                  >
+                    No audit entries recorded yet.
+                  </td>
+                </tr>
+              )}
               {auditLog.map((entry) => (
                 <tr key={entry.id}>
                   <td className="py-3.5 pl-6 pr-4 whitespace-nowrap text-[#4b5270]">

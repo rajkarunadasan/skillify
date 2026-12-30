@@ -69,7 +69,7 @@ export function AppShell({
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-[72px] flex items-center justify-between gap-4">
           <div className="flex items-center gap-6 min-w-0">
             <Link
-              href="/dashboard"
+              href={session.user.role === "faculty" ? "/faculty" : "/dashboard"}
               className="flex items-center gap-2.5 shrink-0 font-display text-[22px] font-bold tracking-[-0.025em]"
             >
               <Image

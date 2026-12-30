@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
@@ -26,7 +27,11 @@ export function RoleSelector({
   const [domain, setDomain] = useState("All");
   const [selectedId, setSelectedId] = useState(activeRoleId || roles[0]?.id || "");
   const [saving, setSaving] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{
+    ok: boolean;
+    text: string;
+    reviewLink?: boolean;
+  } | null>(null);
   const [extracting, setExtracting] = useState(false);
   const [jdText, setJdText] = useState("");
   const [newRoleTitle, setNewRoleTitle] = useState("");
@@ -65,11 +70,13 @@ export function RoleSelector({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback(data.error || "Could not update target role.");
+        setFeedback({ ok: false, text: data.error || "Could not update target role." });
         return;
       }
-      setFeedback("Target role saved.");
+      setFeedback({ ok: true, text: "Target role saved." });
       router.refresh();
+    } catch {
+      setFeedback({ ok: false, text: "Network error. Could not save target role." });
     } finally {
       setSaving(false);
     }
@@ -91,13 +98,17 @@ export function RoleSelector({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback(data.error || "Extraction failed.");
+        setFeedback({ ok: false, text: data.error || "Extraction failed." });
         return;
       }
-      setFeedback(
-        `Queued ${data.suggestions?.length ?? 0} skill suggestion(s) from ${data.aiLabel}. Review them in Review queue.`
-      );
+      setFeedback({
+        ok: true,
+        text: `Queued ${data.suggestions?.length ?? 0} skill suggestion(s) from ${data.aiLabel}.`,
+        reviewLink: true,
+      });
       router.refresh();
+    } catch {
+      setFeedback({ ok: false, text: "Network error. Extraction failed." });
     } finally {
       setExtracting(false);
     }
@@ -121,7 +132,7 @@ export function RoleSelector({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback(data.error || "Could not create role.");
+        setFeedback({ ok: false, text: data.error || "Could not create role." });
         return;
       }
       setNewRoleTitle("");
@@ -129,8 +140,10 @@ export function RoleSelector({
       setJdText("");
       setShowCreate(false);
       setSelectedId(data.role.id);
-      setFeedback(`Added "${data.role.title}".`);
+      setFeedback({ ok: true, text: `Added "${data.role.title}".` });
       router.refresh();
+    } catch {
+      setFeedback({ ok: false, text: "Network error. Could not create role." });
     } finally {
       setSaving(false);
     }
@@ -160,10 +173,19 @@ export function RoleSelector({
 
       {feedback && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
+          role={feedback.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold flex flex-wrap items-center justify-between gap-3 ${
+            feedback.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          {feedback}
+          <span>{feedback.text}</span>
+          {feedback.reviewLink && (
+            <Link href="/approvals" className="font-bold underline shrink-0">
+              Open Review queue
+            </Link>
+          )}
         </div>
       )}
 

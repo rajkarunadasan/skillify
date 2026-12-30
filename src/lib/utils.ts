@@ -15,6 +15,15 @@ export function formatLevel(level: SkillLevel | null): string {
   return level.charAt(0).toUpperCase() + level.slice(1);
 }
 
+export function getFirstName(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "there";
+  if (/^(dr|prof|mr|ms|mrs)\.?$/i.test(parts[0]) && parts.length > 1) {
+    return parts[1];
+  }
+  return parts[0];
+}
+
 export function formatDate(iso: string): string {
   try {
     return new Intl.DateTimeFormat("en-IN", {

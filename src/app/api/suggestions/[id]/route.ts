@@ -27,6 +27,13 @@ export async function PATCH(
     }
   }
 
+  if (suggestion.status !== "pending") {
+    return NextResponse.json(
+      { error: "This suggestion has already been reviewed." },
+      { status: 409 }
+    );
+  }
+
   try {
     const body = await req.json();
     const parsed = suggestionReviewSchema.safeParse(body);

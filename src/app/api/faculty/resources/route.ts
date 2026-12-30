@@ -18,6 +18,14 @@ export async function POST(req: NextRequest) {
     }
 
     const store = getStore();
+    const validSkillIds = new Set((await store.listSkills()).map((s) => s.id));
+    const unknownSkill = parsed.data.skillIds.find((sid) => !validSkillIds.has(sid));
+    if (unknownSkill) {
+      return NextResponse.json(
+        { error: `Unknown skill ID: "${unknownSkill}".` },
+        { status: 400 }
+      );
+    }
     const created = await store.createResource({
       ...parsed.data,
       curatedBy: auth.session.user.fullName,

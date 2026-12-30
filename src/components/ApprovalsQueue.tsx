@@ -35,7 +35,7 @@ export function ApprovalsQueue({
     const map: Record<string, RowDraft> = {};
     for (const s of suggestions) {
       map[s.id] = {
-        skillId: s.skillId ?? skills[0]?.id ?? "",
+        skillId: s.skillId ?? "",
         level: s.suggestedLevel,
         evidenceStatus: "self_reported",
         weight: s.suggestedWeight ?? 3,
@@ -45,7 +45,7 @@ export function ApprovalsQueue({
     return map;
   });
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [filter, setFilter] = useState<"pending" | "all">("pending");
 
   const roleMap = new Map(roles.map((r) => [r.id, r]));
@@ -85,14 +85,16 @@ export function ApprovalsQueue({
       });
       const data = await res.json();
       if (!res.ok) {
-        setFeedback(data.error || "Review action failed.");
+        setFeedback({ ok: false, text: data.error || "Review action failed." });
         return;
       }
-      setFeedback(
-        decision === "rejected"
-          ? `Rejected "${sug.suggestedSkillName}".`
-          : `Saved "${sug.suggestedSkillName}" as ${decision}.`
-      );
+      setFeedback({
+        ok: true,
+        text:
+          decision === "rejected"
+            ? `Rejected "${sug.suggestedSkillName}".`
+            : `Saved "${sug.suggestedSkillName}" as ${decision}.`,
+      });
       router.refresh();
     } finally {
       setBusyId(null);
@@ -138,10 +140,14 @@ export function ApprovalsQueue({
 
       {feedback && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
+          role={feedback.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold ${
+            feedback.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          {feedback}
+          {feedback.text}
         </div>
       )}
 
@@ -159,13 +165,14 @@ export function ApprovalsQueue({
         <ul className="space-y-5">
           {visible.map((sug) => {
             const d = drafts[sug.id] ?? {
-              skillId: sug.skillId ?? skills[0]?.id ?? "",
+              skillId: sug.skillId ?? "",
               level: sug.suggestedLevel,
               evidenceStatus: "self_reported" as const,
               weight: sug.suggestedWeight ?? 3,
               isMandatory: Boolean(sug.isMandatory),
             };
             const isPending = sug.status === "pending";
+            const missingSkillMapping = !d.skillId;
             const changed =
               d.skillId !== (sug.skillId ?? "") ||
               d.level !== sug.suggestedLevel ||
@@ -240,6 +247,7 @@ export function ApprovalsQueue({
                           }
                           className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2 text-[15px]"
                         >
+                          <option value="">Choose taxonomy skill...</option>
                           {skills.map((sk) => (
                             <option key={sk.id} value={sk.id}>
                               {sk.name}
@@ -343,9 +351,14 @@ export function ApprovalsQueue({
                       </button>
                       <button
                         type="button"
-                        disabled={busyId === sug.id}
+                        disabled={busyId === sug.id || missingSkillMapping}
+                        title={
+                          missingSkillMapping
+                            ? "Select a taxonomy skill before approving"
+                            : undefined
+                        }
                         onClick={() => review(sug, changed ? "edited" : "approved")}
-                        className="rounded-full bg-[#4f2cc9] px-5 py-2 text-[15px] font-bold text-white hover:bg-[#3c1ea8] transition-colors duration-150"
+                        className="rounded-full bg-[#4f2cc9] px-5 py-2 text-[15px] font-bold text-white hover:bg-[#3c1ea8] disabled:opacity-50 transition-colors duration-150"
                       >
                         {changed ? "Edit & approve" : "Approve"}
                       </button>

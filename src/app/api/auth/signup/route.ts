@@ -34,8 +34,18 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      if (!data.session) {
+        return NextResponse.json(
+          {
+            error:
+              "Account created. Please confirm your email address, then sign in.",
+          },
+          { status: 202 }
+        );
+      }
+
       // Role is hardcoded to 'student' server-side; client can NEVER pass 'faculty'.
-      await supabase.from("users").insert({
+      const { error: userErr } = await supabase.from("users").insert({
         id: data.user.id,
         email: email.toLowerCase(),
         full_name: fullName,
@@ -44,8 +54,14 @@ export async function POST(req: NextRequest) {
         register_no: registerNo || null,
         is_synthetic: true,
       });
+      if (userErr) {
+        return NextResponse.json(
+          { error: `Could not initialize user profile: ${userErr.message}` },
+          { status: 500 }
+        );
+      }
 
-      await supabase.from("student_profiles").insert({
+      const { error: profileErr } = await supabase.from("student_profiles").insert({
         user_id: data.user.id,
         branch,
         year_of_study: yearOfStudy,
@@ -54,8 +70,20 @@ export async function POST(req: NextRequest) {
         courses: [],
         projects: [],
       });
+      if (profileErr) {
+        return NextResponse.json(
+          { error: `Could not initialize student profile: ${profileErr.message}` },
+          { status: 500 }
+        );
+      }
 
       const user = await getStore().getUserById(data.user.id);
+      if (!user) {
+        return NextResponse.json(
+          { error: "Account created, please sign in to continue." },
+          { status: 201 }
+        );
+      }
       return NextResponse.json({ user, mode: "supabase" }, { status: 201 });
     }
 

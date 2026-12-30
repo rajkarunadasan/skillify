@@ -231,10 +231,12 @@ function LoginFormInner() {
                 id="password"
                 type="password"
                 required
-                minLength={6}
+                minLength={mode === "signup" ? 8 : 6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="At least 6 characters"
+                placeholder={
+                  mode === "signup" ? "At least 8 characters" : "At least 6 characters"
+                }
                 className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3.5 py-2.5 text-base focus:bg-white"
               />
             </div>

@@ -974,9 +974,13 @@ class SupabaseDataStore implements DataStore {
     });
     if (error) throw new Error(error.message);
     if (res.skillIds.length > 0) {
-      await sb.from("learning_resource_skills").insert(
+      const { error: linkErr } = await sb.from("learning_resource_skills").insert(
         res.skillIds.map((skillId) => ({ resource_id: id, skill_id: skillId }))
       );
+      if (linkErr) {
+        await sb.from("learning_resources").delete().eq("id", id);
+        throw new Error(linkErr.message);
+      }
     }
     return { ...res, id };
   }

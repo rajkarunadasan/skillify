@@ -112,7 +112,7 @@ export default async function HomePage() {
               <div className="space-y-4 text-[15px]">
                 <div className="space-y-1.5">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-white">SQL</span>
+                    <span className="text-white">SQL &amp; Relational Queries</span>
                     <span className="text-[#34d399]">Demonstrated</span>
                   </div>
                   <div className="relative h-3 rounded-full bg-white/15">
@@ -127,7 +127,7 @@ export default async function HomePage() {
                     <span className="text-[#fbbf24]">Self-reported</span>
                   </div>
                   <div className="relative h-3 rounded-full bg-white/15">
-                    <div className="absolute inset-y-0 left-0 w-[18%] rounded-full bg-[#fbbf24]" />
+                    <div className="absolute inset-y-0 left-0 w-[17%] rounded-full bg-[#fbbf24]" />
                     <div className="absolute -top-0.5 -bottom-0.5 left-2/3 w-[3px] rounded-full bg-white" />
                   </div>
                 </div>

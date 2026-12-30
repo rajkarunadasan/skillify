@@ -31,11 +31,21 @@ export async function POST(req: NextRequest) {
     }
 
     const store = getStore();
-    const resources = await store.listResources();
+    const [resources, skills] = await Promise.all([
+      store.listResources(),
+      store.listSkills(),
+    ]);
     const resource = resources.find((r) => r.id === parsed.data.resourceId);
     if (!resource) {
       return NextResponse.json(
         { error: "Resource must come from the curated catalogue." },
+        { status: 400 }
+      );
+    }
+    const skill = skills.find((s) => s.id === parsed.data.skillId);
+    if (!skill) {
+      return NextResponse.json(
+        { error: "Selected skill was not found in the taxonomy." },
         { status: 400 }
       );
     }
@@ -45,7 +55,7 @@ export async function POST(req: NextRequest) {
     const record = await store.upsertProgress({
       studentId,
       resourceId: resource.id,
-      skillId: parsed.data.skillId,
+      skillId: skill.id,
       roleId: parsed.data.roleId ?? null,
       status: parsed.data.status,
       evidenceNote: parsed.data.evidenceNote,
@@ -54,27 +64,45 @@ export async function POST(req: NextRequest) {
       completedAt: parsed.data.status === "completed" ? now : null,
     });
 
-    // Optional: when student finishes a resource with an evidence note, create demonstrated evidence
+    // Optional: when student finishes a resource with an evidence note, create or update demonstrated evidence (deduplicated)
     let createdEvidence = null;
     if (
       parsed.data.status === "completed" &&
       parsed.data.promoteToDemonstrated &&
       parsed.data.evidenceNote.trim().length >= 5
     ) {
-      createdEvidence = await store.createEvidence({
-        studentId,
-        skillId: parsed.data.skillId,
-        status: "demonstrated",
-        level: resource.difficulty,
-        evidenceType: "progress",
-        evidenceTitle: `Completed: ${resource.title}`,
-        evidenceDetail: parsed.data.evidenceNote.trim(),
-        sourceUrl: parsed.data.evidenceUrl || resource.url,
-        sourceRef: resource.id,
-        verifiedByFaculty: false,
-        verifiedBy: null,
-        origin: "manual",
-      });
+      const existingList = await store.listEvidence(studentId);
+      const duplicate = existingList.find(
+        (ev) =>
+          ev.skillId === skill.id &&
+          ev.evidenceType === "progress" &&
+          ev.sourceRef === resource.id
+      );
+
+      if (duplicate) {
+        createdEvidence = await store.updateEvidence(duplicate.id, {
+          status: "demonstrated",
+          level: resource.difficulty,
+          evidenceTitle: `Completed: ${resource.title}`,
+          evidenceDetail: parsed.data.evidenceNote.trim(),
+          sourceUrl: parsed.data.evidenceUrl || resource.url,
+        });
+      } else {
+        createdEvidence = await store.createEvidence({
+          studentId,
+          skillId: skill.id,
+          status: "demonstrated",
+          level: resource.difficulty,
+          evidenceType: "progress",
+          evidenceTitle: `Completed: ${resource.title}`,
+          evidenceDetail: parsed.data.evidenceNote.trim(),
+          sourceUrl: parsed.data.evidenceUrl || resource.url,
+          sourceRef: resource.id,
+          verifiedByFaculty: false,
+          verifiedBy: null,
+          origin: "manual",
+        });
+      }
     }
 
     await store.appendAuditLog({

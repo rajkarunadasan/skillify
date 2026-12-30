@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2, Upload } from "lucide-react";
@@ -53,7 +54,11 @@ export function ProfileManager({
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
-  async function saveProfile() {
+  async function persistCoursesAndProjects(
+    nextCourses: StudentCourse[],
+    nextProjects: StudentProject[],
+    okText: string
+  ) {
     setSaving(true);
     setNotice(null);
     try {
@@ -65,26 +70,34 @@ export function ProfileManager({
           branch,
           yearOfStudy,
           bio,
-          courses,
-          projects,
+          courses: nextCourses,
+          projects: nextProjects,
         }),
       });
       const data = await res.json();
       if (!res.ok) {
         setNotice({ ok: false, text: data.error || "Could not save profile." });
-        return;
+        return false;
       }
-      setNotice({ ok: true, text: "Profile saved." });
+      setNotice({ ok: true, text: okText });
       router.refresh();
+      return true;
+    } catch {
+      setNotice({ ok: false, text: "Network error. Could not save profile." });
+      return false;
     } finally {
       setSaving(false);
     }
   }
 
-  function addCourse() {
+  async function saveProfile() {
+    await persistCoursesAndProjects(courses, projects, "Profile saved.");
+  }
+
+  async function addCourse() {
     if (!cCode.trim() || !cTitle.trim()) return;
-    setCourses((prev) => [
-      ...prev,
+    const nextCourses = [
+      ...courses,
       {
         id: `crs-tmp-${Date.now()}`,
         code: cCode.trim(),
@@ -92,15 +105,23 @@ export function ProfileManager({
         gradeOrStatus: cGrade.trim() || "Completed",
         completedTerm: cTerm.trim() || "Current",
       },
-    ]);
+    ];
+    setCourses(nextCourses);
     setCCode("");
     setCTitle("");
+    await persistCoursesAndProjects(nextCourses, projects, "Course added and saved.");
   }
 
-  function addProject() {
+  async function removeCourse(id: string) {
+    const nextCourses = courses.filter((x) => x.id !== id);
+    setCourses(nextCourses);
+    await persistCoursesAndProjects(nextCourses, projects, "Course removed.");
+  }
+
+  async function addProject() {
     if (!pTitle.trim() || !pDesc.trim()) return;
-    setProjects((prev) => [
-      ...prev,
+    const nextProjects = [
+      ...projects,
       {
         id: `prj-tmp-${Date.now()}`,
         title: pTitle.trim(),
@@ -111,11 +132,19 @@ export function ProfileManager({
           .filter(Boolean),
         repoOrDemoUrl: pUrl.trim() || undefined,
       },
-    ]);
+    ];
+    setProjects(nextProjects);
     setPTitle("");
     setPDesc("");
     setPStack("");
     setPUrl("");
+    await persistCoursesAndProjects(courses, nextProjects, "Project added and saved.");
+  }
+
+  async function removeProject(id: string) {
+    const nextProjects = projects.filter((x) => x.id !== id);
+    setProjects(nextProjects);
+    await persistCoursesAndProjects(courses, nextProjects, "Project removed.");
   }
 
   async function handleResumeUpload(e: React.FormEvent) {
@@ -309,8 +338,16 @@ export function ProfileManager({
         </form>
 
         {extractResult && (
-          <div className="rounded-2xl bg-[#e6e0ff] p-5 space-y-2 text-[15px] text-[#111338]">
-            <div className="font-bold text-[#3b20a0]">{extractResult.message}</div>
+          <div className="rounded-2xl bg-[#e6e0ff] p-5 space-y-2.5 text-[15px] text-[#111338]">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="font-bold text-[#3b20a0]">{extractResult.message}</div>
+              <Link
+                href="/approvals"
+                className="rounded-full bg-[#4f2cc9] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#3c1ea8] shrink-0"
+              >
+                Open Review queue
+              </Link>
+            </div>
             {extractResult.redaction && (
               <div className="text-[#3b2e6a] font-medium">
                 PII removed before extraction: {extractResult.redaction.totalRemoved} item(s).
@@ -423,7 +460,7 @@ export function ProfileManager({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setCourses((prev) => prev.filter((x) => x.id !== c.id))}
+                  onClick={() => removeCourse(c.id)}
                   className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#ffe4e6] hover:text-[#e11d48]"
                   aria-label={`Remove ${c.title}`}
                 >
@@ -502,7 +539,7 @@ export function ProfileManager({
                 </div>
                 <button
                   type="button"
-                  onClick={() => setProjects((prev) => prev.filter((x) => x.id !== p.id))}
+                  onClick={() => removeProject(p.id)}
                   className="rounded-full p-2 text-[#4b5270] bg-white hover:bg-[#ffe4e6] hover:text-[#e11d48]"
                   aria-label={`Remove ${p.title}`}
                 >

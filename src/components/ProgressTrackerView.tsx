@@ -59,7 +59,7 @@ export function ProgressTrackerView({
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [reassessing, setReassessing] = useState(false);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const [notes, setNotes] = useState<Record<string, string>>(() => {
     const m: Record<string, string> = {};
@@ -133,15 +133,18 @@ export function ProgressTrackerView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setMessage(data.error || "Could not update progress.");
+        setMessage({ ok: false, text: data.error || "Could not update progress." });
         return;
       }
-      setMessage(
-        data.evidence
+      setMessage({
+        ok: true,
+        text: data.evidence
           ? `Completed "${item.title}" and added demonstrated evidence.`
-          : `Updated "${item.title}" to ${status.replace("_", " ")}.`
-      );
+          : `Updated "${item.title}" to ${status.replace("_", " ")}.`,
+      });
       router.refresh();
+    } catch {
+      setMessage({ ok: false, text: "Network error. Could not update progress." });
     } finally {
       setBusyId(null);
     }
@@ -162,13 +165,16 @@ export function ProgressTrackerView({
       });
       const data = await res.json();
       if (!res.ok) {
-        setMessage(data.error || "Could not save reassessment.");
+        setMessage({ ok: false, text: data.error || "Could not save reassessment." });
         return;
       }
-      setMessage(
-        `Saved reassessment snapshot (${data.report.totalGapScore.toFixed(1)}).`
-      );
+      setMessage({
+        ok: true,
+        text: `Saved reassessment snapshot (${data.report.totalGapScore.toFixed(1)}).`,
+      });
       router.refresh();
+    } catch {
+      setMessage({ ok: false, text: "Network error. Could not save reassessment." });
     } finally {
       setReassessing(false);
     }
@@ -177,10 +183,10 @@ export function ProgressTrackerView({
   const chronological = [...reports].reverse();
   const chartData = chronological.map((r, idx) => ({
     label: `#${idx + 1}`,
-    date: new Date(r.createdAt).toLocaleDateString("en-IN", {
+    date: `#${idx + 1} · ${new Date(r.createdAt).toLocaleDateString("en-IN", {
       day: "2-digit",
       month: "short",
-    }),
+    })}`,
     gapTotal: r.totalGapScore,
   }));
 
@@ -214,10 +220,14 @@ export function ProgressTrackerView({
 
       {message && (
         <div
-          role="status"
-          className="rounded-2xl bg-[#dcfce7] px-5 py-3.5 text-[15px] font-semibold text-[#065f46]"
+          role={message.ok ? "status" : "alert"}
+          className={`rounded-2xl px-5 py-3.5 text-[15px] font-semibold ${
+            message.ok
+              ? "bg-[#dcfce7] text-[#065f46]"
+              : "bg-[#ffe4e6] text-[#9f1239]"
+          }`}
         >
-          {message}
+          {message.text}
         </div>
       )}
 
@@ -286,6 +296,11 @@ export function ProgressTrackerView({
           Learning resources
         </h2>
         <ul className="space-y-4">
+          {mergedItems.length === 0 && (
+            <li className="rounded-2xl bg-[#f7f5fe] p-8 text-center text-base font-medium text-[#4b5270]">
+              No active learning items yet. Choose a target role or add skill gaps to populate your tracker.
+            </li>
+          )}
           {mergedItems.map((item) => (
             <li
               key={`${item.resourceId}-${item.skillId}`}

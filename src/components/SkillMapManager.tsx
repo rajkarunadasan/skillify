@@ -40,6 +40,7 @@ export function SkillMapManager({
   const [editStatus, setEditStatus] = useState<"demonstrated" | "self_reported">("demonstrated");
   const [editTitle, setEditTitle] = useState("");
   const [editDetail, setEditDetail] = useState("");
+  const [editUrl, setEditUrl] = useState("");
 
   const skillMap = new Map(skills.map((s) => [s.id, s]));
   const roleSet = new Set(targetRoleSkillIds);
@@ -93,6 +94,7 @@ export function SkillMapManager({
     setEditStatus(ev.status);
     setEditTitle(ev.evidenceTitle);
     setEditDetail(ev.evidenceDetail);
+    setEditUrl(ev.sourceUrl ?? "");
   }
 
   async function saveEdit(id: string) {
@@ -107,6 +109,7 @@ export function SkillMapManager({
           status: editStatus,
           evidenceTitle: editTitle,
           evidenceDetail: editDetail,
+          sourceUrl: editUrl.trim(),
           correctionNote: "Corrected from student skill map",
         }),
       });
@@ -171,6 +174,7 @@ export function SkillMapManager({
       )}
 
       <form
+        id="add-evidence-form"
         onSubmit={handleAdd}
         className="bento-card p-7 sm:p-8 space-y-5"
       >
@@ -203,9 +207,13 @@ export function SkillMapManager({
             <select
               id="ev-status"
               value={status}
-              onChange={(e) =>
-                setStatus(e.target.value as "demonstrated" | "self_reported")
-              }
+              onChange={(e) => {
+                const next = e.target.value as "demonstrated" | "self_reported";
+                setStatus(next);
+                if (next === "demonstrated" && evidenceType === "manual") {
+                  setEvidenceType("project");
+                }
+              }}
               className="w-full rounded-xl border border-[#cfc8ee] bg-[#faf9ff] px-3 py-2.5 text-base"
             >
               <option value="demonstrated">Demonstrated</option>
@@ -241,7 +249,9 @@ export function SkillMapManager({
               <option value="project">Project</option>
               <option value="course">Course</option>
               <option value="progress">Completed resource</option>
-              <option value="manual">Manual entry</option>
+              {status === "self_reported" && (
+                <option value="manual">Manual entry</option>
+              )}
             </select>
           </div>
         </div>
@@ -314,6 +324,9 @@ export function SkillMapManager({
                   setEvidenceTitle(`Started learning ${s.name}`);
                   setStatus("self_reported");
                   setLevel("beginner");
+                  document
+                    .getElementById("add-evidence-form")
+                    ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
                 className="rounded-full bg-white px-4 py-1.5 text-[15px] font-bold text-[#9f1239] hover:bg-[#fff1f2] shadow-sm transition-colors duration-150"
               >
@@ -400,12 +413,23 @@ export function SkillMapManager({
                         className="rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
                       />
                     </div>
-                    <input
-                      aria-label="Evidence description"
-                      value={editDetail}
-                      onChange={(e) => setEditDetail(e.target.value)}
-                      className="w-full rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
-                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <input
+                        aria-label="Evidence description"
+                        placeholder="Evidence description"
+                        value={editDetail}
+                        onChange={(e) => setEditDetail(e.target.value)}
+                        className="w-full rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
+                      />
+                      <input
+                        aria-label="Evidence link"
+                        type="url"
+                        placeholder="https://github.com/..."
+                        value={editUrl}
+                        onChange={(e) => setEditUrl(e.target.value)}
+                        className="w-full rounded-xl border border-[#cfc8ee] bg-white px-3 py-2 text-base"
+                      />
+                    </div>
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
