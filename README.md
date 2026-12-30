@@ -2,6 +2,7 @@
 
 **Live Demo:** https://skillify-ebon.vercel.app/  
 **GitHub Repository:** https://github.com/rajkarunadasan/skillify  
+**Team:** Raj Karunadasan, Sivasakthi Balan, Yadhu  
 **Winter School Project 19** (`AI-Assisted Software Development — Zero to Prototype`)  
 Owner: Placement / Training Cell · Users: Students, Placement Trainers, Faculty Mentors  
 **Synthetic data only.** Does **not** compute an automated employability score or hiring decision.

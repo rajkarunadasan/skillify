@@ -105,6 +105,10 @@ async function main() {
       forceMode: forceBaseline ? "baseline" : "gemini",
     });
 
+    if (res.mode === "unavailable" && res.notice) {
+      console.error(`  [ERROR] ${sample.id}: ${res.notice}`);
+    }
+
     const predicted = new Set(
       res.candidates
         .map((c) => (c.skillId ? skillIdToSlug.get(c.skillId) : null))

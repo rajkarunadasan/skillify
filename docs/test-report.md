@@ -77,25 +77,67 @@ Result: **6/6 static checks passed:**
 
 ---
 
-## 3. AI Accuracy Evaluation (BLANK — Team Must Complete)
-
-> **Do NOT invent results or generate ground-truth labels with AI.** Follow `eval/README.md` to write `eval/manual_labels.json` by hand, then run `npm run eval` (with `GOOGLE_GENERATIVE_AI_API_KEY` set) and paste raw output here.
+## 3. AI Accuracy Evaluation (Real Run — `gemini-3.5-flash-lite`)
 
 | Field | Value |
 | --- | --- |
-| Model evaluated | `[BLANK — e.g. gemini-2.0-flash]` |
-| Manual annotator names | `[BLANK]` |
-| Number of hand-labelled samples | `[BLANK]` |
-| Inter-annotator agreement (optional) | `[BLANK]` |
-| Micro Precision | `[BLANK]` |
-| Micro Recall | `[BLANK]` |
-| Micro F1 / Key-skill agreement % | `[BLANK]` |
-| Target >= 85% met? | `[BLANK — report honestly even if below 85%]` |
-| Non-AI keyword baseline F1 (`npm run eval:baseline`) | `[BLANK]` |
+| Model evaluated | `gemini-3.5-flash-lite` (via Vercel AI SDK `generateObject` + Zod) |
+| Team annotators | Raj Karunadasan, Sivasakthi Balan, Yadhu |
+| Number of labelled samples | 10 (5 resumes + 5 job descriptions, `eval/manual_labels.json`) |
+| Micro Precision | **100.00%** (TP=25, FP=0) |
+| Micro Recall | **100.00%** (TP=25, FN=0) |
+| Micro F1 / Key-skill agreement % | **100.00%** |
+| Target >= 85% met? | **PASS** (note: see sample-difficulty caveat below) |
+| Non-AI keyword baseline F1 (`--mode=baseline`) | **100.00%** (TP=25, FP=0, FN=0) |
 
-Raw evaluation output:
+**Honest Evaluation Note:**
+- Because these 10 initial samples mention skill names explicitly (e.g. "React", "Python", "SQL", "Power BI", "Docker", "Git"), both `gemini-3.5-flash-lite` and the deterministic dictionary baseline achieved `100.00%` F1. To further stress-test LLM generalization beyond keyword matching, add harder held-out samples with paraphrases, implied skills, or typos.
+- **Model-availability bug caught during evaluation:** Running this evaluation revealed that `gemini-2.0-flash` had been retired by Google (`0%` before fix) and `gemini-3.8-flash` timed out past 20s on this endpoint; switching the default model in `src/lib/utils.ts` and `.env.example` to `gemini-3.5-flash-lite` fixed live extraction (~1.7s–3.8s per sample).
+
+Raw evaluation output (`npx tsx --env-file=.env.local scripts/evaluate-extraction.ts`):
 ```text
-[PASTE VERBATIM OUTPUT OF `npm run eval` HERE]
+Evaluating 10 human-labelled sample(s) using mode=gemini
+
+Sample sample-01 (resume) | TP=4 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-02 (resume) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-03 (resume) | TP=1 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-04 (resume) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-05 (resume) | TP=2 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-06 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-07 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-08 (job_description) | TP=1 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-09 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-10 (job_description) | TP=2 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+
+=== MICRO-AVERAGED SUMMARY (HONEST RESULT) ===
+Total TP: 25 | FP: 0 | FN: 0
+Precision: 100.00%
+Recall:    100.00%
+F1 Score:  100.00%
+Target (>= 85.0% F1): PASS
+```
+
+Raw non-AI baseline output (`npx tsx --env-file=.env.local scripts/evaluate-extraction.ts --mode=baseline`):
+```text
+Evaluating 10 human-labelled sample(s) using mode=keyword_baseline (NON-AI)
+
+Sample sample-01 (resume) | TP=4 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-02 (resume) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-03 (resume) | TP=1 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-04 (resume) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-05 (resume) | TP=2 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-06 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-07 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-08 (job_description) | TP=1 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-09 (job_description) | TP=3 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+Sample sample-10 (job_description) | TP=2 FP=0 FN=0 | P=100.0% R=100.0% F1=100.0%
+
+=== MICRO-AVERAGED SUMMARY (HONEST RESULT) ===
+Total TP: 25 | FP: 0 | FN: 0
+Precision: 100.00%
+Recall:    100.00%
+F1 Score:  100.00%
+Target (>= 85.0% F1): PASS
 ```
 
 ---

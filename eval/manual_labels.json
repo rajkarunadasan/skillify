@@ -1,0 +1,89 @@
+{
+  "annotators": [
+    "Raj Karunadasan",
+    "Sivasakthi Balan",
+    "Yadhu"
+  ],
+  "samples": [
+    {
+      "id": "sample-01",
+      "ownerType": "resume",
+      "text": "Made a simple portfolio website for my college project. Used HTML, CSS and JavaScript for the frontend. Also tried React to make some parts of the page reusable. Uploaded the project to GitHub.",
+      "expectedSkillSlugs": ["html-css", "javascript", "react", "git"],
+      "verifiedByHuman": true,
+      "notes": "Student portfolio project"
+    },
+    {
+      "id": "sample-02",
+      "ownerType": "resume",
+      "text": "Worked on a mini project for managing student details. Developed the application using Python and stored the records in a SQL database. Used pandas to clean and organise the collected data.",
+      "expectedSkillSlugs": ["python", "sql", "pandas"],
+      "verifiedByHuman": true,
+      "notes": "College mini project"
+    },
+    {
+      "id": "sample-03",
+      "ownerType": "resume",
+      "text": "Completed a short internship where I helped prepare sales reports. Created charts and interactive dashboards in Power BI to make the monthly results easier to understand.",
+      "expectedSkillSlugs": ["power-bi"],
+      "verifiedByHuman": true,
+      "notes": "Internship experience"
+    },
+    {
+      "id": "sample-04",
+      "ownerType": "resume",
+      "text": "Developed a small food ordering website as part of a team. I mainly worked on the frontend pages and used React along with HTML, CSS and JavaScript to build the interface.",
+      "expectedSkillSlugs": ["react", "html-css", "javascript"],
+      "verifiedByHuman": true,
+      "notes": "Team project"
+    },
+    {
+      "id": "sample-05",
+      "ownerType": "resume",
+      "text": "Familiar with Docker and Git. Used Docker to run my web application in a container and Git to keep track of changes while working with other team members.",
+      "expectedSkillSlugs": ["docker", "git"],
+      "verifiedByHuman": true,
+      "notes": "Development tools experience"
+    },
+    {
+      "id": "sample-06",
+      "ownerType": "job_description",
+      "text": "We are looking for a junior frontend developer to join our development team. Applicants should have a good understanding of HTML, CSS and JavaScript. Basic experience with React is preferred.",
+      "expectedSkillSlugs": ["html-css", "javascript", "react"],
+      "verifiedByHuman": true,
+      "notes": "Entry-level frontend job"
+    },
+    {
+      "id": "sample-07",
+      "ownerType": "job_description",
+      "text": "Hiring a fresher for our data analytics team. The candidate should be comfortable working with Python and SQL. Knowledge of pandas and handling datasets will be an added advantage.",
+      "expectedSkillSlugs": ["python", "sql", "pandas"],
+      "verifiedByHuman": true,
+      "notes": "Junior data analyst opening"
+    },
+    {
+      "id": "sample-08",
+      "ownerType": "job_description",
+      "text": "We need someone who can prepare monthly business reports and present data in a clear way. Previous experience creating dashboards using Power BI would be useful.",
+      "expectedSkillSlugs": ["power-bi"],
+      "verifiedByHuman": true,
+      "notes": "Business reporting role"
+    },
+    {
+      "id": "sample-09",
+      "ownerType": "job_description",
+      "text": "Our team is looking for a React developer to help improve an existing web application. You should know JavaScript well and be comfortable using Git when working on shared projects.",
+      "expectedSkillSlugs": ["react", "javascript", "git"],
+      "verifiedByHuman": true,
+      "notes": "Frontend developer opening"
+    },
+    {
+      "id": "sample-10",
+      "ownerType": "job_description",
+      "text": "Looking for a software developer who has worked with Docker and understands container-based application deployment. Experience using Git for managing project code is also required.",
+      "expectedSkillSlugs": ["docker", "git"],
+      "verifiedByHuman": true,
+      "notes": "Junior software developer opening"
+    }
+  ]
+}
