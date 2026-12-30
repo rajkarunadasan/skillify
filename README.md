@@ -1,5 +1,7 @@
 # Skillify — Student Skill Gap Analyser & Learning Path Recommender
 
+**Live Demo:** https://skillify-ebon.vercel.app/  
+**GitHub Repository:** https://github.com/rajkarunadasan/skillify  
 **Winter School Project 19** (`AI-Assisted Software Development — Zero to Prototype`)  
 Owner: Placement / Training Cell · Users: Students, Placement Trainers, Faculty Mentors  
 **Synthetic data only.** Does **not** compute an automated employability score or hiring decision.
