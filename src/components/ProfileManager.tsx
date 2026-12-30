@@ -221,7 +221,7 @@ export function ProfileManager({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Profile & Resume Upload
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -233,7 +233,7 @@ export function ProfileManager({
           type="button"
           onClick={saveProfile}
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] disabled:opacity-60"
         >
           <Save className="h-5 w-5" />
           {saving ? "Saving..." : "Save Profile Changes"}
@@ -255,7 +255,7 @@ export function ProfileManager({
 
       {/* Basic Profile */}
       <section className="card p-6 space-y-4">
-        <h2 className="text-xl font-bold text-[#132a25]">Academic Summary</h2>
+        <h2 className="text-xl font-bold text-[#0f1333]">Academic Summary</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2">
             <label htmlFor="prof-headline" className="block text-xs font-medium text-slate-600 mb-1">
@@ -406,7 +406,7 @@ export function ProfileManager({
                     {p.techStack.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-[#16202a] border border-[#d5cbbc]"
+                        className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-[#16202a] border border-[#c8cee2]"
                       >
                         {t}
                       </span>
@@ -468,7 +468,7 @@ export function ProfileManager({
       <section className="card p-6 space-y-5 border-t-4 border-t-blue-700">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-[#132a25] flex items-center gap-2">
+            <h2 className="text-xl font-bold text-[#0f1333] flex items-center gap-2">
               <Upload className="h-5 w-5 text-blue-700" />
               Resume Upload & Skill Extraction (PII-Redacted)
             </h2>
@@ -517,7 +517,7 @@ export function ProfileManager({
               placeholder="Paste demo resume text here (never include real student personal details)..."
               value={pastedText}
               onChange={(e) => setPastedText(e.target.value)}
-              className="w-full rounded-xl border border-[#cfc4b2] px-3.5 py-2.5 text-[15px]"
+              className="w-full rounded-xl border border-[#c8cee2] px-3.5 py-2.5 text-[15px]"
             />
             </div>
           </div>

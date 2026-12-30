@@ -59,7 +59,7 @@ export function GapAnalysisView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Gap Analysis — {report.roleTitle}
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -71,7 +71,7 @@ export function GapAnalysisView({
             aria-label="Preview against another role"
             value={report.roleId}
             onChange={(e) => router.push(`/gap-analysis?roleId=${e.target.value}`)}
-            className="rounded-xl border border-[#cfc4b2] bg-white px-4 py-2.5 text-[15px] font-medium"
+            className="rounded-xl border border-[#c8cee2] bg-white px-4 py-2.5 text-[15px] font-medium"
           >
             {roles.map((r) => (
               <option key={r.id} value={r.id}>
@@ -83,7 +83,7 @@ export function GapAnalysisView({
             type="button"
             disabled={saving}
             onClick={saveSnapshot}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] disabled:opacity-60"
           >
             <Camera className="h-5 w-5" />
             {saving ? "Saving..." : "Save Snapshot"}
@@ -101,13 +101,13 @@ export function GapAnalysisView({
       )}
 
       {/* Formula banner */}
-      <div className="card p-6 space-y-5 border-t-4 border-t-[#e5a93c]">
+      <div className="card p-6 space-y-5 border-t-4 border-t-[#38bdf8]">
         <div className="flex flex-wrap items-start justify-between gap-5">
           <div className="space-y-2">
-            <div className="text-sm font-extrabold uppercase tracking-wider text-[#14534b]">
+            <div className="text-sm font-extrabold uppercase tracking-wider text-[#4f2cc9]">
               Transparent Scoring Rule
             </div>
-            <div className="inline-block rounded-lg bg-[#132a25] px-4 py-2 font-mono text-base font-bold text-[#f4efe6]">
+            <div className="inline-block rounded-lg bg-[#0f1333] px-4 py-2 font-mono text-base font-bold text-[#f4efe6]">
               gap_score = role_weight × max(0, required_level − effective_credit)
             </div>
             <p className="text-[15px] text-[#3e4c59]">
@@ -121,7 +121,7 @@ export function GapAnalysisView({
             <div className="text-sm font-bold text-[#4b5563]">
               Total Weighted Gap
             </div>
-            <div className="font-mono text-4xl font-extrabold text-[#132a25]">
+            <div className="font-mono text-4xl font-extrabold text-[#0f1333]">
               {report.totalGapScore.toFixed(1)}
               <span className="text-base font-medium text-[#64748b]">
                 {" "}
@@ -173,8 +173,8 @@ export function GapAnalysisView({
           </div>
         </div>
 
-        <p className="text-sm text-[#4b5563] flex items-center gap-2 border-t border-[#e2d9cb] pt-3">
-          <Info className="h-4 w-4 shrink-0 text-[#14534b]" />
+        <p className="text-sm text-[#4b5563] flex items-center gap-2 border-t border-[#dfe3f0] pt-3">
+          <Info className="h-4 w-4 shrink-0 text-[#4f2cc9]" />
           Out of scope: Skillify never computes an employability score, candidate ranking, or hiring recommendation.
         </p>
       </div>
@@ -183,7 +183,7 @@ export function GapAnalysisView({
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-[15px]">
-            <thead className="bg-[#f0ebe2] text-sm text-[#16202a] border-b border-[#e2d9cb]">
+            <thead className="bg-[#eef0fb] text-sm text-[#16202a] border-b border-[#dfe3f0]">
               <tr>
                 <th className="px-5 py-3.5 text-left font-bold">Skill</th>
                 <th className="px-4 py-3.5 text-left font-bold">Required</th>
@@ -192,11 +192,11 @@ export function GapAnalysisView({
                 <th className="px-5 py-3.5 text-right font-bold">Gap Score</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#ece5d8]">
+            <tbody className="divide-y divide-[#e6eaf4]">
               {report.items.map((item) => (
-                <tr key={item.skillId} className="align-top hover:bg-[#faf7f2]">
+                <tr key={item.skillId} className="align-top hover:bg-[#f5f6fb]">
                   <td className="px-5 py-4">
-                    <div className="font-bold text-base text-[#132a25] flex items-center gap-2 flex-wrap">
+                    <div className="font-bold text-base text-[#0f1333] flex items-center gap-2 flex-wrap">
                       {item.skillName}
                       {item.isMandatory && (
                         <span className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-bold uppercase text-rose-900 border border-rose-200">
@@ -214,7 +214,7 @@ export function GapAnalysisView({
                       </div>
                     )}
                     {item.unlocksSkillNames.length > 0 && item.gapScore > 0 && (
-                      <div className="mt-1.5 text-sm font-semibold text-[#14534b]">
+                      <div className="mt-1.5 text-sm font-semibold text-[#4f2cc9]">
                         Prerequisite for: {item.unlocksSkillNames.join(", ")}
                       </div>
                     )}
@@ -236,7 +236,7 @@ export function GapAnalysisView({
                     </div>
                   </td>
                   <td className="px-4 py-4">
-                    <code className="font-mono text-sm text-[#16202a] bg-[#f4efe6] border border-[#e2d9cb] rounded-lg px-3 py-1.5 inline-block">
+                    <code className="font-mono text-sm text-[#16202a] bg-[#f4efe6] border border-[#dfe3f0] rounded-lg px-3 py-1.5 inline-block">
                       {item.formulaExplanation}
                     </code>
                   </td>
@@ -247,7 +247,7 @@ export function GapAnalysisView({
                           ? "text-emerald-800"
                           : item.gapScore >= 8
                             ? "text-rose-800"
-                            : "text-[#132a25]"
+                            : "text-[#0f1333]"
                       }`}
                     >
                       {item.gapScore.toFixed(1)}

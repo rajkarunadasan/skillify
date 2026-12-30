@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -69,20 +70,21 @@ function LoginFormInner() {
   return (
     <div className="min-h-screen paper-canvas flex flex-col justify-center px-5 py-12">
       <div className="max-w-lg w-full mx-auto space-y-6">
-        <div className="text-center space-y-2.5">
-          <Link href="/" className="inline-flex items-center gap-3 font-extrabold text-3xl text-[#132a25]">
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#132a25] text-base font-extrabold text-[#e5a93c] shadow-sm">
-              SF
-            </span>
-            Skillify
+        <div className="flex flex-col items-center space-y-2">
+          <Link href="/" className="inline-flex justify-center">
+            <Image
+              src="/skillify-logo-transparent.png"
+              alt="Skillify — Bridge Your Skills. Build Your Future."
+              width={260}
+              height={168}
+              className="w-[230px] h-auto"
+              priority
+            />
           </Link>
-          <p className="text-base text-[#3e4c59]">
-            Student Skill Gap Analyser & Learning Path Recommender
-          </p>
         </div>
 
-        <div className="card p-7 sm:p-8 space-y-6 border-t-4 border-t-[#132a25]">
-          <div className="grid grid-cols-2 rounded-xl bg-[#f0ebe2] p-1.5 text-[15px] font-bold">
+        <div className="card p-7 sm:p-8 space-y-6 border-t-4 border-t-[#4f2cc9]">
+          <div className="grid grid-cols-2 rounded-xl bg-[#eef0fb] p-1.5 text-[15px] font-bold">
             <button
               type="button"
               onClick={() => {
@@ -91,8 +93,8 @@ function LoginFormInner() {
               }}
               className={`rounded-lg py-2.5 flex items-center justify-center gap-2 transition ${
                 mode === "login"
-                  ? "bg-white text-[#132a25] shadow-sm"
-                  : "text-[#4b5563] hover:text-[#132a25]"
+                  ? "bg-white text-[#0f1333] shadow-sm"
+                  : "text-[#475069] hover:text-[#0f1333]"
               }`}
             >
               <LogIn className="h-4 w-4" /> Sign in
@@ -107,8 +109,8 @@ function LoginFormInner() {
               }}
               className={`rounded-lg py-2.5 flex items-center justify-center gap-2 transition ${
                 mode === "signup"
-                  ? "bg-white text-[#132a25] shadow-sm"
-                  : "text-[#4b5563] hover:text-[#132a25]"
+                  ? "bg-white text-[#0f1333] shadow-sm"
+                  : "text-[#475069] hover:text-[#0f1333]"
               }`}
             >
               <UserPlus className="h-4 w-4" /> Student Signup
@@ -129,7 +131,7 @@ function LoginFormInner() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Alex Demo"
-                    className="w-full rounded-xl border border-[#cfc4b2] bg-white px-4 py-2.5 text-base focus:border-[#14534b] focus:outline-none"
+                    className="w-full rounded-xl border border-[#c8cee2] bg-white px-4 py-2.5 text-base focus:border-[#4f2cc9] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
@@ -141,7 +143,7 @@ function LoginFormInner() {
                       id="branch"
                       value={branch}
                       onChange={(e) => setBranch(e.target.value)}
-                      className="w-full rounded-xl border border-[#cfc4b2] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-xl border border-[#c8cee2] px-3 py-2.5 text-base bg-white"
                     >
                       <option value="IT">IT</option>
                       <option value="CSE">CSE</option>
@@ -158,7 +160,7 @@ function LoginFormInner() {
                       id="year"
                       value={yearOfStudy}
                       onChange={(e) => setYearOfStudy(Number(e.target.value))}
-                      className="w-full rounded-xl border border-[#cfc4b2] px-3 py-2.5 text-base bg-white"
+                      className="w-full rounded-xl border border-[#c8cee2] px-3 py-2.5 text-base bg-white"
                     >
                       <option value={1}>Year 1</option>
                       <option value={2}>Year 2</option>
@@ -177,7 +179,7 @@ function LoginFormInner() {
                     value={registerNo}
                     onChange={(e) => setRegisterNo(e.target.value)}
                     placeholder="e.g. DEMO-2026-099"
-                    className="w-full rounded-xl border border-[#cfc4b2] px-4 py-2.5 text-base"
+                    className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
                   />
                 </div>
               </>
@@ -194,7 +196,7 @@ function LoginFormInner() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.edu"
-                className="w-full rounded-xl border border-[#cfc4b2] px-4 py-2.5 text-base"
+                className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
               />
             </div>
 
@@ -210,7 +212,7 @@ function LoginFormInner() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-[#cfc4b2] px-4 py-2.5 text-base"
+                className="w-full rounded-xl border border-[#c8cee2] px-4 py-2.5 text-base"
               />
             </div>
 
@@ -226,7 +228,7 @@ function LoginFormInner() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#132a25] px-5 py-3 text-base font-bold text-white hover:bg-[#1e4038] disabled:opacity-60 flex items-center justify-center gap-2 transition-colors shadow-sm"
+              className="w-full rounded-xl brand-gradient px-5 py-3 text-base font-bold text-white hover:opacity-95 disabled:opacity-60 flex items-center justify-center gap-2 transition-opacity shadow-sm"
             >
               {loading
                 ? "Please wait..."
@@ -239,24 +241,24 @@ function LoginFormInner() {
 
           {mode === "signup" && (
             <p className="text-sm text-[#4b5563] flex items-start gap-2">
-              <ShieldCheck className="h-5 w-5 text-[#14534b] shrink-0 mt-0.5" />
+              <ShieldCheck className="h-5 w-5 text-[#4f2cc9] shrink-0 mt-0.5" />
               Self-signup always assigns the <strong>student</strong> role. Faculty
               accounts can only be created by the admin on the server.
             </p>
           )}
 
-          <div className="border-t border-[#e2d9cb] pt-5 space-y-3">
+          <div className="border-t border-[#dfe3f0] pt-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold text-[#3e4c59]">
-              <Info className="h-4 w-4 text-[#14534b]" />
+              <Info className="h-4 w-4 text-[#4f2cc9]" />
               Quick Demo Accounts (click to fill)
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => fillDemo("student")}
-                className="rounded-xl border border-[#cfc4b2] bg-[#faf7f2] px-4 py-3 text-left hover:bg-[#e7f1ee] hover:border-[#14534b] transition"
+                className="rounded-xl border border-[#c8cee2] bg-[#f5f6fb] px-4 py-3 text-left hover:bg-[#eef2ff] hover:border-[#4f2cc9] transition"
               >
-                <div className="text-base font-bold text-[#132a25]">
+                <div className="text-base font-bold text-[#0f1333]">
                   Student Demo
                 </div>
                 <div className="text-sm text-[#4b5563] truncate">
@@ -266,9 +268,9 @@ function LoginFormInner() {
               <button
                 type="button"
                 onClick={() => fillDemo("faculty")}
-                className="rounded-xl border border-[#cfc4b2] bg-[#faf7f2] px-4 py-3 text-left hover:bg-blue-50 hover:border-blue-700 transition"
+                className="rounded-xl border border-[#c8cee2] bg-[#f5f6fb] px-4 py-3 text-left hover:bg-blue-50 hover:border-blue-700 transition"
               >
-                <div className="text-base font-bold text-[#132a25]">
+                <div className="text-base font-bold text-[#0f1333]">
                   Faculty Demo
                 </div>
                 <div className="text-sm text-[#4b5563] truncate">

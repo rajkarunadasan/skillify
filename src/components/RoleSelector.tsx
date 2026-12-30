@@ -142,7 +142,7 @@ export function RoleSelector({
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Target Job Roles ({roles.length})
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -153,7 +153,7 @@ export function RoleSelector({
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-4 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-4 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3]"
           >
             <Plus className="h-4 w-4" /> Add Job Description
           </button>
@@ -234,14 +234,14 @@ export function RoleSelector({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search roles or skills (e.g. Next.js, SQL, Docker)..."
-              className="w-full rounded-xl border border-[#cfc4b2] bg-white pl-11 pr-4 py-2.5 text-base"
+              className="w-full rounded-xl border border-[#c8cee2] bg-white pl-11 pr-4 py-2.5 text-base"
             />
           </div>
           <select
             aria-label="Filter by domain"
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
-            className="rounded-xl border border-[#cfc4b2] bg-white px-4 py-2.5 text-base font-medium"
+            className="rounded-xl border border-[#c8cee2] bg-white px-4 py-2.5 text-base font-medium"
           >
           {domains.map((d) => (
             <option key={d} value={d}>
@@ -264,12 +264,12 @@ export function RoleSelector({
                 onClick={() => setSelectedId(role.id)}
                 className={`w-full text-left rounded-xl p-4 border transition ${
                   isSelected
-                    ? "bg-[#e7f1ee] border-[#14534b] border-l-4"
-                    : "bg-white border-[#e2d9cb] hover:bg-[#faf7f2]"
+                    ? "bg-[#eef2ff] border-[#4f2cc9] border-l-4"
+                    : "bg-white border-[#dfe3f0] hover:bg-[#f5f6fb]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-bold text-base text-[#132a25]">
+                  <div className="font-bold text-base text-[#0f1333]">
                     {role.title}
                   </div>
                   {isActive && (
@@ -300,7 +300,7 @@ export function RoleSelector({
                   <div className="text-sm font-semibold text-[#52606d]">
                     {selected.sourceLabel} · {selected.domain}
                   </div>
-                  <h2 className="text-2xl font-extrabold text-[#132a25] mt-1">
+                  <h2 className="text-2xl font-extrabold text-[#0f1333] mt-1">
                     {selected.title}
                   </h2>
                   <p className="text-base text-[#3e4c59] mt-1.5 leading-relaxed">
@@ -312,7 +312,7 @@ export function RoleSelector({
                     type="button"
                     disabled={saving || selected.id === activeRoleId}
                     onClick={() => setTargetRole(selected.id)}
-                    className="rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:bg-emerald-800 disabled:opacity-95"
+                    className="rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] disabled:bg-emerald-800 disabled:opacity-95"
                   >
                     {selected.id === activeRoleId
                       ? "Current Target Role"
@@ -335,12 +335,12 @@ export function RoleSelector({
               </div>
 
               <div>
-                <h3 className="text-base font-bold text-[#132a25] mb-2.5">
+                <h3 className="text-base font-bold text-[#0f1333] mb-2.5">
                   Mapped Skill Requirements ({selected.requirements.length})
                 </h3>
-                <div className="overflow-x-auto rounded-xl border border-[#e2d9cb]">
+                <div className="overflow-x-auto rounded-xl border border-[#dfe3f0]">
                   <table className="w-full text-[15px]">
-                    <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
+                    <thead className="bg-[#eef0fb] text-sm text-[#16202a]">
                       <tr>
                         <th className="px-4 py-3 text-left font-bold">Skill</th>
                         <th className="px-4 py-3 text-left font-bold">Level</th>
@@ -348,11 +348,11 @@ export function RoleSelector({
                         <th className="px-4 py-3 text-left font-bold">Type</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ece5d8]">
+                    <tbody className="divide-y divide-[#e6eaf4]">
                       {selected.requirements.map((req) => (
                         <tr key={req.id}>
                           <td className="px-4 py-3">
-                            <div className="font-bold text-[#132a25]">
+                            <div className="font-bold text-[#0f1333]">
                               {req.skillName}
                             </div>
                             <div className="text-sm text-[#4b5563]">
@@ -362,7 +362,7 @@ export function RoleSelector({
                           <td className="px-4 py-3">
                             <LevelPill level={req.requiredLevel} />
                           </td>
-                          <td className="px-4 py-3 text-center font-mono font-bold text-[#132a25]">
+                          <td className="px-4 py-3 text-center font-mono font-bold text-[#0f1333]">
                             {req.weight}/5
                           </td>
                           <td className="px-4 py-3 text-sm">
@@ -384,10 +384,10 @@ export function RoleSelector({
               </div>
 
               <div>
-                <h3 className="text-base font-bold text-[#132a25] mb-2">
+                <h3 className="text-base font-bold text-[#0f1333] mb-2">
                   Source Job Description Text (Demo)
                 </h3>
-                <pre className="whitespace-pre-wrap rounded-xl bg-[#faf7f2] p-4 text-[15px] text-[#1f2933] border border-[#e2d9cb] font-sans leading-relaxed">
+                <pre className="whitespace-pre-wrap rounded-xl bg-[#f5f6fb] p-4 text-[15px] text-[#1f2933] border border-[#dfe3f0] font-sans leading-relaxed">
                   {selected.rawJdText}
                 </pre>
               </div>

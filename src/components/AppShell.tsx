@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -74,11 +75,16 @@ export function AppShell({
   return (
     <div className="min-h-screen flex flex-col lg:flex-row paper-canvas">
       {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#132a25] text-[#f7f3ec] px-4 py-3.5 shadow-md no-print">
-        <Link href="/dashboard" className="text-lg font-bold tracking-tight flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#e5a93c] text-sm font-extrabold text-[#132a25]">
-            SF
-          </span>
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#0f1333] text-white px-4 py-3 shadow-md no-print">
+        <Link href="/dashboard" className="text-xl font-extrabold tracking-tight flex items-center gap-2.5">
+          <Image
+            src="/skillify-mark.png"
+            alt="Skillify logo"
+            width={34}
+            height={34}
+            className="rounded-lg bg-white p-0.5 shadow-xs"
+            priority
+          />
           Skillify
         </Link>
         <button
@@ -91,22 +97,27 @@ export function AppShell({
         </button>
       </header>
 
-      {/* Deep Forest Editorial Sidebar */}
+      {/* Midnight Ink Sidebar matched to Skillify logo */}
       <aside
         className={cn(
-          "lg:sticky lg:top-0 lg:h-screen lg:w-72 shrink-0 flex flex-col bg-[#132a25] text-[#f4efe6] border-r border-[#0d1f1b] no-print z-20",
+          "lg:sticky lg:top-0 lg:h-screen lg:w-72 shrink-0 flex flex-col bg-[#0f1333] text-[#eef0fb] border-r border-[#090c24] no-print z-20",
           mobileOpen ? "fixed inset-0 top-14 flex" : "hidden lg:flex"
         )}
       >
         <div className="hidden lg:flex items-center gap-3 px-6 py-6 border-b border-white/10">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e5a93c] text-base font-extrabold text-[#132a25] shadow-sm">
-            SF
-          </span>
+          <Image
+            src="/skillify-mark.png"
+            alt="Skillify logo"
+            width={44}
+            height={44}
+            className="rounded-xl bg-white p-1 shadow-sm shrink-0"
+            priority
+          />
           <div>
-            <div className="text-xl font-bold leading-tight tracking-tight text-white">
-              Skillify
+            <div className="text-2xl font-extrabold leading-tight tracking-tight text-white">
+              Skill<span className="text-[#38bdf8]">ify</span>
             </div>
-            <div className="text-xs font-medium text-[#b9cec7]">
+            <div className="text-xs font-medium text-[#b7c0e0]">
               Winter School · Project 19
             </div>
           </div>
@@ -126,8 +137,8 @@ export function AppShell({
                 className={cn(
                   "flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold transition-all",
                   active
-                    ? "bg-[#e5a93c] text-[#132a25] shadow-sm"
-                    : "text-[#d9e5e1] hover:bg-white/10 hover:text-white"
+                    ? "brand-gradient text-white shadow-sm"
+                    : "text-[#cfd5ee] hover:bg-white/10 hover:text-white"
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -139,8 +150,8 @@ export function AppShell({
                     className={cn(
                       "rounded-full px-2.5 py-0.5 text-xs font-bold",
                       active
-                        ? "bg-[#132a25] text-[#f7f3ec]"
-                        : "bg-[#e5a93c] text-[#132a25]"
+                        ? "bg-white text-[#4f2cc9]"
+                        : "bg-[#38bdf8] text-[#0f1333]"
                     )}
                   >
                     {pendingCount}
@@ -154,11 +165,11 @@ export function AppShell({
         <div className="border-t border-white/10 p-4 space-y-3">
           <div className="rounded-xl bg-white/8 p-3.5 text-sm space-y-2">
             <div className="flex items-center gap-2 text-white font-semibold">
-              <Database className="h-4 w-4 text-[#e5a93c]" aria-hidden="true" />
+              <Database className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
               {session.mode === "supabase" ? "Supabase Connected" : "Local Demo Mode"}
             </div>
-            <div className="flex items-center gap-2 text-[#cfe0db]">
-              <Sparkles className="h-4 w-4 text-[#8bd6c5]" aria-hidden="true" />
+            <div className="flex items-center gap-2 text-[#cbd3f0]">
+              <Sparkles className="h-4 w-4 text-[#a78bfa]" aria-hidden="true" />
               {session.aiConfigured ? "Gemini API Ready" : "Manual / Keyword Mode"}
             </div>
           </div>
@@ -168,7 +179,7 @@ export function AppShell({
               <div className="truncate text-[15px] font-bold text-white">
                 {session.user.fullName}
               </div>
-              <div className="text-xs uppercase tracking-wider text-[#e5a93c] font-semibold">
+              <div className="text-xs uppercase tracking-wider text-[#38bdf8] font-bold">
                 {session.user.role}
                 {session.user.registerNo ? ` · ${session.user.registerNo}` : ""}
               </div>
@@ -177,7 +188,7 @@ export function AppShell({
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="rounded-lg p-2.5 text-[#d9e5e1] hover:bg-white/10 hover:text-white transition-colors"
+              className="rounded-lg p-2.5 text-[#cfd5ee] hover:bg-white/10 hover:text-white transition-colors"
               title="Sign out"
               aria-label="Sign out"
             >
@@ -189,17 +200,16 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Crisp readable top notice bar */}
-        <div className="border-b border-[#e2d9cb] bg-[#fffdf9] px-5 lg:px-10 py-3 text-sm text-[#334155] flex flex-wrap items-center justify-between gap-3 no-print">
+        <div className="border-b border-[#dfe3f0] bg-white px-5 lg:px-10 py-3 text-sm text-[#3f475f] flex flex-wrap items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-2.5">
-            <Info className="h-4 w-4 text-[#14534b] shrink-0" aria-hidden="true" />
+            <Info className="h-4 w-4 text-[#4f2cc9] shrink-0" aria-hidden="true" />
             <span>
-              <strong className="text-[#16202a]">Transparent guidance only:</strong>{" "}
+              <strong className="text-[#0f1333]">Transparent guidance only:</strong>{" "}
               No automated employability score or hiring decision. Demo data only.
             </span>
           </div>
           {session.mode === "demo" && (
-            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
+            <span className="rounded-full bg-[#eef2ff] px-3 py-1 text-xs font-bold text-[#4f2cc9] border border-[#c7d2fe]">
               Local Demo Store
             </span>
           )}

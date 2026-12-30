@@ -110,7 +110,7 @@ export function ApprovalsQueue({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Extraction Review Queue ({pendingCount} pending)
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -123,8 +123,8 @@ export function ApprovalsQueue({
             onClick={() => setFilter("pending")}
             className={`rounded-full px-4 py-2 font-bold ${
               filter === "pending"
-                ? "bg-[#132a25] text-white"
-                : "bg-white text-[#3e4c59] border border-[#cfc4b2]"
+                ? "bg-[#0f1333] text-white"
+                : "bg-white text-[#3e4c59] border border-[#c8cee2]"
             }`}
           >
             Pending ({pendingCount})
@@ -134,8 +134,8 @@ export function ApprovalsQueue({
             onClick={() => setFilter("all")}
             className={`rounded-full px-4 py-2 font-bold ${
               filter === "all"
-                ? "bg-[#132a25] text-white"
-                : "bg-white text-[#3e4c59] border border-[#cfc4b2]"
+                ? "bg-[#0f1333] text-white"
+                : "bg-white text-[#3e4c59] border border-[#c8cee2]"
             }`}
           >
             All History ({suggestions.length})
@@ -185,14 +185,14 @@ export function ApprovalsQueue({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="text-xl font-extrabold text-[#132a25]">
+                    <span className="text-xl font-extrabold text-[#0f1333]">
                       {sug.suggestedSkillName}
                     </span>
                     <AiOriginBadge
                       isAiGenerated={sug.isAiGenerated}
                       label={sug.aiLabel}
                     />
-                    <span className="rounded-md bg-[#f0ebe2] px-2.5 py-1 text-sm font-semibold text-[#16202a]">
+                    <span className="rounded-md bg-[#eef0fb] px-2.5 py-1 text-sm font-semibold text-[#16202a]">
                       {sug.ownerType === "resume"
                         ? "Resume / Project"
                         : `JD: ${roleMap.get(sug.roleId ?? "")?.title ?? "Job role"}`}
@@ -216,7 +216,7 @@ export function ApprovalsQueue({
                 </div>
 
                 {/* Verbatim snippet + grounding verification */}
-                <div className="rounded-xl bg-[#faf7f2] p-4 border border-[#e2d9cb] space-y-2 text-[15px]">
+                <div className="rounded-xl bg-[#f5f6fb] p-4 border border-[#dfe3f0] space-y-2 text-[15px]">
                   <div className="flex items-start gap-2.5 text-[#1f2933]">
                     <Quote className="h-4 w-4 text-[#52606d] shrink-0 mt-1" />
                     <span>{sug.evidenceSnippet}</span>

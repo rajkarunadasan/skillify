@@ -189,7 +189,7 @@ export function ProgressTrackerView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Progress Tracker & Reassessment History
           </h1>
           <p className="text-base text-[#3e4c59] mt-1 leading-relaxed">
@@ -200,7 +200,7 @@ export function ProgressTrackerView({
           type="button"
           disabled={reassessing || !activeRoleId}
           onClick={triggerReassessment}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] disabled:opacity-60"
         >
           <Camera className="h-5 w-5" />
           {reassessing ? "Reassessing..." : "Reassess Skill Profile"}
@@ -417,7 +417,7 @@ export function ProgressTrackerView({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[15px]">
-              <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
+              <thead className="bg-[#eef0fb] text-sm text-[#16202a]">
                 <tr>
                   <th className="px-4 py-3 text-left font-bold">Date</th>
                   <th className="px-4 py-3 text-left font-bold">Role</th>

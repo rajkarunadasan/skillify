@@ -3,17 +3,18 @@
 @theme inline {
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-ink: #16202a;
-  --color-ink-muted: #4b5563;
+  --color-ink: #0f1333;
+  --color-ink-muted: #475069;
   --color-surface: #ffffff;
-  --color-canvas: #f7f3ec;
-  --color-line: #e2d9cb;
-  --color-brand: #14534b;
-  --color-brand-hover: #0e3d37;
+  --color-canvas: #f5f6fb;
+  --color-line: #dfe3f0;
+  --color-brand: #4f2cc9;
+  --color-brand-hover: #3e20a3;
+  --color-cyan-accent: #0ea5e9;
   --color-demo: #0f766e;
   --color-self: #b45309;
   --color-miss: #b42336;
-  --color-ai: #2a4b9b;
+  --color-ai: #4f2cc9;
 }
 
 :root {
@@ -22,37 +23,42 @@
 
 html {
   font-size: 16px;
-  background-color: #f7f3ec;
-  color: #16202a;
+  background-color: #f5f6fb;
+  color: #0f1333;
 }
 
 body {
-  background-color: #f7f3ec;
-  color: #16202a;
+  background-color: #f5f6fb;
+  color: #0f1333;
   min-height: 100%;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Warm subtle grid texture for editorial depth on canvas */
+/* Crisp subtle dot backdrop matching Skillify midnight/violet palette */
 .paper-canvas {
-  background-color: #f7f3ec;
-  background-image: radial-gradient(#d8cebe 0.65px, transparent 0.65px);
+  background-color: #f5f6fb;
+  background-image: radial-gradient(#d5dbee 0.7px, transparent 0.7px);
   background-size: 22px 22px;
 }
 
-/* Crisp elevated card styling */
+/* Clean elevated card styling */
 .card {
   background-color: #ffffff;
-  border: 1px solid #e2d9cb;
-  border-radius: 0.9rem;
-  box-shadow: 0 1px 2px rgba(22, 32, 42, 0.04), 0 4px 12px rgba(22, 32, 42, 0.03);
+  border: 1px solid #dfe3f0;
+  border-radius: 0.95rem;
+  box-shadow: 0 1px 2px rgba(15, 19, 51, 0.04), 0 6px 18px rgba(79, 44, 201, 0.04);
+}
+
+/* Brand gradient matching the Skillify logo arrow & cap */
+.brand-gradient {
+  background: linear-gradient(120deg, #4f2cc9 0%, #0ea5e9 100%);
 }
 
 /* High-contrast accessible focus outlines */
 :focus-visible {
-  outline: 2.5px solid #0f766e;
+  outline: 2.5px solid #4f2cc9;
   outline-offset: 2px;
 }
 

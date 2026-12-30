@@ -75,7 +75,7 @@ export function LevelPill({ level }: { level: SkillLevel }) {
   const styles: Record<SkillLevel, string> = {
     beginner: "bg-stone-100 text-stone-800 border-stone-300",
     intermediate: "bg-sky-50 text-sky-900 border-sky-300",
-    advanced: "bg-[#e7f1ee] text-[#14534b] border-[#a3cec4]",
+    advanced: "bg-[#eef2ff] text-[#4f2cc9] border-[#c7d2fe]",
   };
   return (
     <span

@@ -161,7 +161,7 @@ export function FacultyDashboardView({
           <p className="text-sm font-bold uppercase tracking-wider text-blue-800">
             Server-Verified Faculty Access
           </p>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Faculty Mentoring Dashboard
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -183,8 +183,8 @@ export function FacultyDashboardView({
               onClick={() => setTab(key)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-bold transition ${
                 tab === key
-                  ? "bg-[#132a25] text-white"
-                  : "bg-white text-[#16202a] border border-[#cfc4b2] hover:bg-[#f0ebe2]"
+                  ? "bg-[#0f1333] text-white"
+                  : "bg-white text-[#16202a] border border-[#c8cee2] hover:bg-[#eef0fb]"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -231,7 +231,7 @@ export function FacultyDashboardView({
                   <Bar
                     dataKey="studentsWithGap"
                     name="Students with gap"
-                    fill="#14534b"
+                    fill="#4f2cc9"
                     radius={[5, 5, 0, 0]}
                   />
                 </BarChart>
@@ -281,7 +281,7 @@ export function FacultyDashboardView({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-base font-bold text-[#132a25]">
+                        <div className="text-base font-bold text-[#0f1333]">
                           {row.student.fullName}
                         </div>
                         <div className="text-sm text-[#4b5563]">
@@ -289,7 +289,7 @@ export function FacultyDashboardView({
                           {row.targetRoleTitle}
                         </div>
                       </div>
-                      <span className="font-mono text-sm font-bold text-[#132a25] shrink-0">
+                      <span className="font-mono text-sm font-bold text-[#0f1333] shrink-0">
                         gap {row.totalGapScore.toFixed(1)}
                       </span>
                     </div>
@@ -396,7 +396,7 @@ export function FacultyDashboardView({
                                   level: e.target.value as SkillLevel,
                                 })
                               }
-                              className="rounded-lg border border-[#cfc4b2] bg-white px-2.5 py-1.5 text-sm font-medium"
+                              className="rounded-lg border border-[#c8cee2] bg-white px-2.5 py-1.5 text-sm font-medium"
                             >
                               <option value="beginner">Beginner</option>
                               <option value="intermediate">Intermediate</option>
@@ -524,7 +524,7 @@ export function FacultyDashboardView({
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-[15px]">
-              <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
+              <thead className="bg-[#eef0fb] text-sm text-[#16202a]">
                 <tr>
                   <th className="px-4 py-3 text-left font-bold">Timestamp</th>
                   <th className="px-4 py-3 text-left font-bold">Actor</th>
@@ -542,7 +542,7 @@ export function FacultyDashboardView({
                       <span className="font-medium text-[#0f2942]">
                         {entry.actorName}
                       </span>{" "}
-                      <span className="rounded bg-[#f0ebe2] px-2 py-0.5 text-xs font-bold uppercase text-[#132a25]">
+                      <span className="rounded bg-[#eef0fb] px-2 py-0.5 text-xs font-bold uppercase text-[#0f1333]">
                         {entry.actorRole}
                       </span>
                     </td>

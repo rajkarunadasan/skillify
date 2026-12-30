@@ -159,7 +159,7 @@ export function SkillMapManager({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
           Skill Map & Evidence
         </h1>
         <p className="text-base text-[#3e4c59] mt-1 leading-relaxed">
@@ -183,10 +183,10 @@ export function SkillMapManager({
       {/* Manual Skill Entry Form */}
       <form
         onSubmit={handleAdd}
-        className="card p-6 space-y-4 border-t-4 border-t-[#14534b]"
+        className="card p-6 space-y-4 border-t-4 border-t-[#4f2cc9]"
       >
-        <div className="flex items-center gap-2 text-lg font-bold text-[#132a25]">
-          <Plus className="h-5 w-5 text-[#14534b]" />
+        <div className="flex items-center gap-2 text-lg font-bold text-[#0f1333]">
+          <Plus className="h-5 w-5 text-[#4f2cc9]" />
           Add Skill or Evidence Manually (No AI Required)
         </div>
 
@@ -361,7 +361,7 @@ export function SkillMapManager({
               >
                 {isEditing ? (
                   <div className="space-y-3">
-                    <div className="font-bold text-base text-[#132a25]">
+                    <div className="font-bold text-base text-[#0f1333]">
                       Correct Evidence: {skill?.name ?? ev.skillId}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -419,7 +419,7 @@ export function SkillMapManager({
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                     <div className="space-y-2 min-w-0">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="font-bold text-lg text-[#132a25]">
+                        <span className="font-bold text-lg text-[#0f1333]">
                           {skill?.name ?? ev.skillId}
                         </span>
                         <SkillStatusBadge
@@ -428,7 +428,7 @@ export function SkillMapManager({
                           verified={ev.verifiedByFaculty}
                         />
                         {roleSet.has(ev.skillId) && (
-                          <span className="rounded-md bg-[#e7f1ee] px-2.5 py-0.5 text-sm font-bold text-[#14534b] border border-[#a3cec4]">
+                          <span className="rounded-md bg-[#eef2ff] px-2.5 py-0.5 text-sm font-bold text-[#4f2cc9] border border-[#c7d2fe]">
                             In target role
                           </span>
                         )}
@@ -458,7 +458,7 @@ export function SkillMapManager({
                             href={safeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[#14534b] font-semibold hover:underline"
+                            className="inline-flex items-center gap-1 text-[#4f2cc9] font-semibold hover:underline"
                           >
                             Evidence link <ExternalLink className="h-4 w-4" />
                           </a>

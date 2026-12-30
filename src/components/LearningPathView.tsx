@@ -68,7 +68,7 @@ export function LearningPathView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#0f1333]">
             Prioritized Learning Path — {roleTitle}
           </h1>
           <p className="text-base text-[#3e4c59] mt-1">
@@ -76,11 +76,11 @@ export function LearningPathView({
           </p>
         </div>
         <div className="card px-5 py-3 text-[15px] text-[#3e4c59] shrink-0">
-          <strong className="font-mono text-lg font-extrabold text-[#132a25]">
+          <strong className="font-mono text-lg font-extrabold text-[#0f1333]">
             {items.length}
           </strong>{" "}
           curated steps ·{" "}
-          <strong className="font-mono text-lg font-extrabold text-[#132a25]">
+          <strong className="font-mono text-lg font-extrabold text-[#0f1333]">
             ~{totalHours}h
           </strong>{" "}
           est.
@@ -108,16 +108,16 @@ export function LearningPathView({
           {items.map((item) => (
             <li
               key={`${item.resource.id}-${item.skillId}`}
-              className="card p-6 space-y-4 border-l-4 border-l-[#14534b]"
+              className="card p-6 space-y-4 border-l-4 border-l-[#4f2cc9]"
             >
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#132a25] font-mono text-base font-extrabold text-[#e5a93c]">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0f1333] font-mono text-base font-extrabold text-[#38bdf8]">
                     {item.order}
                   </span>
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-lg font-extrabold text-[#132a25]">
+                      <span className="text-lg font-extrabold text-[#0f1333]">
                         {item.skillName}
                       </span>
                       <SkillStatusBadge
@@ -132,9 +132,9 @@ export function LearningPathView({
                         </span>
                       )}
                     </div>
-                    <h2 className="text-lg font-bold text-[#132a25] flex items-center gap-2 flex-wrap">
+                    <h2 className="text-lg font-bold text-[#0f1333] flex items-center gap-2 flex-wrap">
                       {item.resource.isProject ? (
-                        <Wrench className="h-5 w-5 text-[#14534b] shrink-0" />
+                        <Wrench className="h-5 w-5 text-[#4f2cc9] shrink-0" />
                       ) : (
                         <BookOpen className="h-5 w-5 text-blue-700 shrink-0" />
                       )}
@@ -156,14 +156,14 @@ export function LearningPathView({
               </div>
 
               {/* Transparent Reason Box */}
-              <div className="rounded-xl bg-[#faf7f2] p-4 border border-[#e2d9cb] space-y-2 text-[15px]">
-                <div className="font-bold text-[#132a25]">
+              <div className="rounded-xl bg-[#f5f6fb] p-4 border border-[#dfe3f0] space-y-2 text-[15px]">
+                <div className="font-bold text-[#0f1333]">
                   Why this step is ranked #{item.order}:
                 </div>
                 <p className="text-[#3e4c59] leading-relaxed">
                   {item.priorityReason}
                 </p>
-                <code className="block font-mono text-sm text-[#132a25] bg-white px-3 py-2 rounded-lg border border-[#e2d9cb]">
+                <code className="block font-mono text-sm text-[#0f1333] bg-white px-3 py-2 rounded-lg border border-[#dfe3f0]">
                   {item.formulaExplanation}
                 </code>
               </div>
@@ -173,7 +173,7 @@ export function LearningPathView({
                   href={item.resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-base font-bold text-[#14534b] hover:underline"
+                  className="inline-flex items-center gap-2 text-base font-bold text-[#4f2cc9] hover:underline"
                 >
                   Open {item.resource.provider} (Curated)
                   <ExternalLink className="h-4 w-4" />
@@ -190,8 +190,8 @@ export function LearningPathView({
                         onClick={() => updateProgress(item, st)}
                         className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
                           item.progressStatus === st
-                            ? "bg-[#132a25] text-white"
-                            : "bg-[#f0ebe2] text-[#16202a] hover:bg-[#e2d9cb]"
+                            ? "bg-[#0f1333] text-white"
+                            : "bg-[#eef0fb] text-[#16202a] hover:bg-[#dfe3f0]"
                         }`}
                       >
                         {st === "not_started"

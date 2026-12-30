@@ -39,17 +39,17 @@ export default async function DashboardPage() {
       <div className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#14534b]">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#4f2cc9]">
               {session.user.role === "faculty" ? "Faculty Workspace" : "Student Workspace"}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#132a25]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0f1333]">
               Welcome, {session.user.fullName.split(" ")[0]}
             </h1>
             <p className="text-base text-[#3e4c59]">
               {activeRole ? (
                 <>
                   Active target role:{" "}
-                  <strong className="text-[#132a25]">{activeRole.title}</strong>{" "}
+                  <strong className="text-[#0f1333]">{activeRole.title}</strong>{" "}
                   ({activeRole.domain})
                 </>
               ) : (
@@ -60,13 +60,13 @@ export default async function DashboardPage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/profile"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[15px] font-bold text-[#132a25] border border-[#cfc4b2] hover:bg-[#f0ebe2]"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[15px] font-bold text-[#0f1333] border border-[#c8cee2] hover:bg-[#eef0fb]"
             >
               <UserCircle2 className="h-5 w-5" /> Edit Profile
             </Link>
             <Link
               href="/learning-path"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] shadow-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0f1333] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#3e20a3] shadow-sm"
             >
               <Route className="h-5 w-5" /> View Learning Path
             </Link>
@@ -98,12 +98,12 @@ export default async function DashboardPage() {
         {/* Metric summary cards */}
         {liveGapReport && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="card p-5 border-t-4 border-t-[#132a25]">
+            <div className="card p-5 border-t-4 border-t-[#0f1333]">
               <div className="flex items-center justify-between text-sm font-bold text-[#3e4c59]">
                 <span>Weighted Gap Total</span>
-                <BarChart3 className="h-5 w-5 text-[#132a25]" />
+                <BarChart3 className="h-5 w-5 text-[#0f1333]" />
               </div>
-              <div className="mt-2 font-mono text-4xl font-extrabold text-[#132a25]">
+              <div className="mt-2 font-mono text-4xl font-extrabold text-[#0f1333]">
                 {liveGapReport.totalGapScore.toFixed(1)}
               </div>
               <div className="text-sm text-[#4b5563] mt-1">
@@ -154,7 +154,7 @@ export default async function DashboardPage() {
 
         {/* Workflow stepper */}
         <div className="card p-6 space-y-4">
-          <h2 className="text-lg font-bold text-[#132a25]">Guided Workflow</h2>
+          <h2 className="text-lg font-bold text-[#0f1333]">Guided Workflow</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             {[
               { href: "/profile", num: "1", label: "Profile & Resume", meta: `${profile?.projects.length ?? 0} projects` },
@@ -166,12 +166,12 @@ export default async function DashboardPage() {
               <Link
                 key={step.href}
                 href={step.href}
-                className="rounded-xl border border-[#e2d9cb] bg-[#faf7f2] p-4 hover:border-[#14534b] hover:bg-[#edf5f3] transition-all"
+                className="rounded-xl border border-[#dfe3f0] bg-[#f5f6fb] p-4 hover:border-[#4f2cc9] hover:bg-[#eef2ff] transition-all"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#132a25] text-xs font-bold text-[#e5a93c] mb-2">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#0f1333] text-xs font-bold text-[#38bdf8] mb-2">
                   {step.num}
                 </span>
-                <div className="text-[15px] font-bold text-[#132a25]">
+                <div className="text-[15px] font-bold text-[#0f1333]">
                   {step.label}
                 </div>
                 <div className="text-sm text-[#4b5563] mt-0.5 truncate">
@@ -186,12 +186,12 @@ export default async function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <section className="card p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-bold text-[#132a25]">
+              <h2 className="text-xl font-bold text-[#0f1333]">
                 Next Priority Learning Steps
               </h2>
               <Link
                 href="/learning-path"
-                className="text-sm font-bold text-[#14534b] hover:underline inline-flex items-center gap-1 shrink-0"
+                className="text-sm font-bold text-[#4f2cc9] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 Full path <ArrowRight className="h-4 w-4" />
               </Link>
@@ -205,13 +205,13 @@ export default async function DashboardPage() {
                 {topSteps.map((item) => (
                   <li
                     key={`${item.resource.id}-${item.skillId}`}
-                    className="rounded-xl border border-[#e2d9cb] border-l-4 border-l-[#14534b] bg-[#fffdf9] p-4 space-y-2"
+                    className="rounded-xl border border-[#dfe3f0] border-l-4 border-l-[#4f2cc9] bg-[#ffffff] p-4 space-y-2"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="text-base font-bold text-[#132a25]">
+                      <div className="text-base font-bold text-[#0f1333]">
                         #{item.order} · {item.skillName}
                       </div>
-                      <span className="font-mono text-sm font-bold rounded-md bg-[#f0ebe2] px-2.5 py-0.5 text-[#132a25] shrink-0">
+                      <span className="font-mono text-sm font-bold rounded-md bg-[#eef0fb] px-2.5 py-0.5 text-[#0f1333] shrink-0">
                         {item.resource.estimatedHours}h
                       </span>
                     </div>
@@ -219,7 +219,7 @@ export default async function DashboardPage() {
                       href={item.resource.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[15px] font-semibold text-[#14534b] hover:underline inline-flex items-center gap-1.5"
+                      className="text-[15px] font-semibold text-[#4f2cc9] hover:underline inline-flex items-center gap-1.5"
                     >
                       {item.resource.title} ({item.resource.provider})
                       <ExternalLink className="h-4 w-4 shrink-0" />
@@ -235,12 +235,12 @@ export default async function DashboardPage() {
 
           <section className="card p-6 space-y-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xl font-bold text-[#132a25]">
+              <h2 className="text-xl font-bold text-[#0f1333]">
                 Largest Current Skill Gaps
               </h2>
               <Link
                 href="/gap-analysis"
-                className="text-sm font-bold text-[#14534b] hover:underline inline-flex items-center gap-1 shrink-0"
+                className="text-sm font-bold text-[#4f2cc9] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 Explain math <ArrowRight className="h-4 w-4" />
               </Link>
@@ -250,10 +250,10 @@ export default async function DashboardPage() {
                 {liveGapReport.items.slice(0, 5).map((item) => (
                   <li
                     key={item.skillId}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e2d9cb] bg-[#faf7f2] px-4 py-3.5"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dfe3f0] bg-[#f5f6fb] px-4 py-3.5"
                   >
                     <div className="min-w-0 space-y-1.5">
-                      <div className="text-base font-bold text-[#132a25]">
+                      <div className="text-base font-bold text-[#0f1333]">
                         {item.skillName}
                       </div>
                       <SkillStatusBadge
@@ -262,7 +262,7 @@ export default async function DashboardPage() {
                       />
                     </div>
                     <div className="text-right">
-                      <div className="font-mono text-lg font-extrabold text-[#132a25]">
+                      <div className="font-mono text-lg font-extrabold text-[#0f1333]">
                         gap {item.gapScore.toFixed(1)}
                       </div>
                       <div className="text-sm text-[#4b5563]">
@@ -275,15 +275,15 @@ export default async function DashboardPage() {
             ) : (
               <Link
                 href="/roles"
-                className="inline-flex items-center gap-2 text-base text-[#14534b] font-bold"
+                className="inline-flex items-center gap-2 text-base text-[#4f2cc9] font-bold"
               >
                 <Briefcase className="h-5 w-5" /> Choose a target role to start
               </Link>
             )}
             {reports[0] && (
-              <div className="pt-3 border-t border-[#e2d9cb] text-sm text-[#4b5563]">
+              <div className="pt-3 border-t border-[#dfe3f0] text-sm text-[#4b5563]">
                 Latest saved snapshot: {formatDate(reports[0].createdAt)} (gap total{" "}
-                <span className="font-mono font-bold text-[#132a25]">
+                <span className="font-mono font-bold text-[#0f1333]">
                   {reports[0].totalGapScore.toFixed(1)}
                 </span>
                 )
