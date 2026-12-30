@@ -140,7 +140,7 @@ export function RoleSelector({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Target job roles ({roles.length})
           </h1>
           <p className="text-lg text-[#475069]">
@@ -277,8 +277,8 @@ export function RoleSelector({
         </select>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4 divide-y divide-[#e4e6ed] border-t border-[#e4e6ed] max-h-[680px] overflow-y-auto">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-4 rounded-2xl bg-white border border-[#e4e6ee] divide-y divide-[#e4e6ee] max-h-[680px] overflow-y-auto quiet-scroll">
           {filtered.map((role) => {
             const isActive = role.id === activeRoleId;
             const isSelected = selected?.id === role.id;
@@ -316,10 +316,10 @@ export function RoleSelector({
 
         <div className="lg:col-span-8">
           {selected && (
-            <div className="space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#e4e6ed] pb-6">
+            <div className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-8 space-y-8">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-[#e4e6ee] pb-6">
                 <div className="space-y-1.5">
-                  <h2 className="text-3xl font-semibold tracking-tight text-[#0f1333]">
+                  <h2 className="font-display text-3xl font-normal tracking-tight text-[#0f1333]">
                     {selected.title}
                   </h2>
                   <p className="text-base text-[#475069]">

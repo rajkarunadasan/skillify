@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { GapReport, RoleProfile } from "@/lib/types";
-import { SkillStatusBadge, LevelPill } from "@/components/Badges";
+import { SkillStatusBadge } from "@/components/Badges";
+import { LevelGapMeter, SkillCoverageStrip } from "@/components/SkillStrip";
 
 export function GapAnalysisView({
   report,
@@ -47,10 +48,10 @@ export function GapAnalysisView({
     <div className="space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
         <div className="space-y-2">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Gap analysis
           </h1>
-          <p className="text-lg text-[#475069]">{report.roleTitle}</p>
+          <p className="text-lg text-[#525b6e]">{report.roleTitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <select
@@ -88,42 +89,45 @@ export function GapAnalysisView({
         </div>
       )}
 
-      <section className="border-y border-[#e4e6ed] py-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="space-y-3">
-          <code className="inline-block rounded-lg bg-[#f6f6f9] px-4 py-2 font-mono text-base text-[#0f1333]">
-            gap_score = role_weight × max(0, required_level − effective_credit)
-          </code>
-          <p className="text-[15px] text-[#475069]">
-            Beginner equals 1, intermediate equals 2, advanced equals 3. Demonstrated counts full, self-reported counts half, missing counts 0. Skillify never computes an employability score.
-          </p>
-        </div>
-        <div className="shrink-0 lg:text-right">
-          <div className="text-[15px] text-[#555e70]">Total weighted gap</div>
-          <div className="text-5xl font-semibold tabular-nums text-[#0f1333]">
-            {report.totalGapScore.toFixed(1)}
-            <span className="text-lg font-normal text-[#555e70]">
-              {" "}
-              / {report.maxPossibleGapScore.toFixed(1)}
-            </span>
+      <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-9 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <code className="inline-block rounded-lg bg-[#f3f4f7] px-4 py-2 font-mono text-base text-[#0f1333]">
+              gap_score = role_weight × max(0, required_level − effective_credit)
+            </code>
+            <p className="text-[15px] text-[#525b6e] max-w-2xl">
+              Beginner equals 1, intermediate equals 2, advanced equals 3. Demonstrated counts full, self-reported counts half, missing counts 0. Skillify never computes an employability score.
+            </p>
+          </div>
+          <div className="shrink-0 lg:text-right">
+            <div className="text-[15px] text-[#525b6e]">Total weighted gap</div>
+            <div className="font-display text-5xl font-normal tabular-nums text-[#0f1333]">
+              {report.totalGapScore.toFixed(1)}
+              <span className="font-sans text-lg font-normal text-[#525b6e]">
+                {" "}
+                / {report.maxPossibleGapScore.toFixed(1)}
+              </span>
+            </div>
           </div>
         </div>
+        <SkillCoverageStrip items={report.items} />
       </section>
 
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-2xl bg-white border border-[#e4e6ee]">
         <table className="w-full text-left border-collapse">
-          <thead className="border-b border-[#e4e6ed] text-sm font-medium text-[#555e70]">
+          <thead className="border-b border-[#e4e6ee] bg-[#fbfbfc] text-sm font-medium text-[#525b6e]">
             <tr>
-              <th className="py-3 pr-6">Skill</th>
-              <th className="py-3 px-4">Required</th>
-              <th className="py-3 px-4">Current status</th>
-              <th className="py-3 px-4">Formula</th>
-              <th className="py-3 pl-4 text-right">Gap</th>
+              <th className="py-3.5 pl-6 pr-6">Skill</th>
+              <th className="py-3.5 px-4">Credit vs target</th>
+              <th className="py-3.5 px-4">Status</th>
+              <th className="py-3.5 px-4">Formula</th>
+              <th className="py-3.5 pl-4 pr-6 text-right">Gap</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e4e6ed] text-base">
+          <tbody className="divide-y divide-[#e4e6ee] text-base">
             {report.items.map((item) => (
-              <tr key={item.skillId} className="align-top">
-                <td className="py-5 pr-6 space-y-1">
+              <tr key={item.skillId} className="align-top hover:bg-[#fbfbfc] transition-colors duration-100">
+                <td className="py-5 pl-6 pr-6 space-y-1">
                   <div className="font-semibold text-[#0f1333] flex items-center gap-2 flex-wrap">
                     <span>{item.skillName}</span>
                     {item.isMandatory && (
@@ -132,7 +136,7 @@ export function GapAnalysisView({
                       </span>
                     )}
                   </div>
-                  <div className="text-[15px] text-[#475069]">
+                  <div className="text-[15px] text-[#525b6e]">
                     {item.rationale}
                   </div>
                   {item.unmetPrerequisiteNames.length > 0 && (
@@ -146,9 +150,13 @@ export function GapAnalysisView({
                     </div>
                   )}
                 </td>
-                <td className="py-5 px-4 whitespace-nowrap">
-                  <LevelPill level={item.requiredLevel} />
-                  <div className="text-sm text-[#555e70] tabular-nums mt-0.5">
+                <td className="py-5 px-4">
+                  <LevelGapMeter
+                    effectiveCredit={item.effectiveCredit}
+                    requiredValue={item.requiredValue}
+                    status={item.currentStatus}
+                  />
+                  <div className="text-xs text-[#525b6e] tabular-nums mt-1">
                     Weight {item.weight} of 5
                   </div>
                 </td>
@@ -157,8 +165,8 @@ export function GapAnalysisView({
                     status={item.currentStatus}
                     level={item.currentLevel}
                   />
-                  <div className="text-sm text-[#555e70] tabular-nums mt-1">
-                    {item.evidenceCount} evidence item{item.evidenceCount === 1 ? "" : "s"}
+                  <div className="text-sm text-[#525b6e] tabular-nums mt-1">
+                    {item.evidenceCount} evidence
                   </div>
                 </td>
                 <td className="py-5 px-4">
@@ -166,9 +174,9 @@ export function GapAnalysisView({
                     {item.formulaExplanation}
                   </code>
                 </td>
-                <td className="py-5 pl-4 text-right whitespace-nowrap">
+                <td className="py-5 pl-4 pr-6 text-right whitespace-nowrap">
                   <span
-                    className={`text-xl font-semibold tabular-nums ${
+                    className={`font-display text-2xl tabular-nums ${
                       item.gapScore === 0
                         ? "text-emerald-800"
                         : item.gapScore >= 8
@@ -185,7 +193,7 @@ export function GapAnalysisView({
         </table>
       </div>
 
-      <div className="flex flex-wrap justify-between items-center gap-4 border-t border-[#e4e6ed] pt-6">
+      <div className="flex flex-wrap justify-between items-center gap-4 pt-2">
         <Link
           href="/skills"
           className="text-base font-medium text-[#4f2cc9] hover:underline"

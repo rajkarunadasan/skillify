@@ -149,7 +149,7 @@ export function SkillMapManager({
   return (
     <div className="space-y-12">
       <div className="space-y-2">
-        <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+        <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
           Skills and evidence
         </h1>
         <p className="text-lg text-[#475069]">
@@ -172,9 +172,9 @@ export function SkillMapManager({
 
       <form
         onSubmit={handleAdd}
-        className="border-y border-[#e4e6ed] py-8 space-y-5"
+        className="rounded-2xl bg-white border border-[#e4e6ee] p-7 space-y-5"
       >
-        <h2 className="text-xl font-semibold text-[#0f1333]">
+        <h2 className="font-display text-2xl font-normal text-[#0f1333]">
           Add skill evidence
         </h2>
 

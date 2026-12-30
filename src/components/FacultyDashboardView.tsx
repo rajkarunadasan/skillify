@@ -150,7 +150,7 @@ export function FacultyDashboardView({
     <div className="space-y-10">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-4">
         <div className="space-y-1.5">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Faculty mentoring dashboard
           </h1>
           <p className="text-lg text-[#475069]">
@@ -193,8 +193,8 @@ export function FacultyDashboardView({
 
       {tab === "cohort" && (
         <>
-          <section className="space-y-4">
-            <h2 className="text-2xl font-semibold text-[#0f1333]">
+          <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 space-y-4">
+            <h2 className="font-display text-2xl font-normal text-[#0f1333]">
               Common skill gaps
             </h2>
             <div className="h-64 w-full">
@@ -262,7 +262,7 @@ export function FacultyDashboardView({
                 </select>
               </div>
 
-              <div className="divide-y divide-[#e4e6ed] border-t border-[#e4e6ed] max-h-[560px] overflow-y-auto">
+              <div className="rounded-2xl bg-white border border-[#e4e6ee] divide-y divide-[#e4e6ed] max-h-[560px] overflow-y-auto quiet-scroll">
                 {filteredCohort.map((row) => (
                   <button
                     key={row.student.id}
@@ -292,9 +292,9 @@ export function FacultyDashboardView({
 
             <div className="lg:col-span-7">
               {selected && (
-                <div className="space-y-6">
+                <div className="rounded-2xl bg-white border border-[#e4e6ee] p-7 space-y-6">
                   <div className="border-b border-[#e4e6ed] pb-4 space-y-1">
-                    <h2 className="text-2xl font-semibold text-[#0f1333]">
+                    <h2 className="font-display text-3xl font-normal text-[#0f1333]">
                       {selected.student.fullName}
                     </h2>
                     <p className="text-base text-[#475069]">

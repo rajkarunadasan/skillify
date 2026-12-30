@@ -67,7 +67,7 @@ function LoginFormInner() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f6f9] flex flex-col justify-center px-5 py-12 text-[#0f1333]">
+    <div className="min-h-screen bg-[#fbfbfc] flex flex-col justify-center px-5 py-12 text-[#0f1333]">
       <div className="max-w-md w-full mx-auto space-y-8">
         <div className="flex justify-center">
           <Link href="/" aria-label="Skillify home">

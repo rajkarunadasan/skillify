@@ -103,7 +103,7 @@ export function ApprovalsQueue({
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e4e6ed] pb-4">
         <div className="space-y-1.5">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Extraction review queue
           </h1>
           <p className="text-lg text-[#475069]">

@@ -209,7 +209,7 @@ export function ProfileManager({
     <div className="space-y-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Profile and resume
           </h1>
           <p className="text-lg text-[#475069]">
@@ -241,9 +241,9 @@ export function ProfileManager({
       )}
 
       {/* Resume Upload & Extraction placed prominently */}
-      <section className="border-y border-[#e4e6ed] py-8 space-y-5">
+      <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-2xl font-semibold text-[#0f1333]">
+          <h2 className="font-display text-2xl font-normal text-[#0f1333]">
             Extract skills from resume
           </h2>
           <span className="text-sm text-[#555e70]">

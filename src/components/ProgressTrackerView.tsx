@@ -195,7 +195,7 @@ export function ProgressTrackerView({
     <div className="space-y-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <h1 className="text-4xl font-semibold tracking-[-0.025em] text-[#0f1333]">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#0f1333]">
             Progress and history
           </h1>
           <p className="text-lg text-[#475069]">
@@ -221,10 +221,10 @@ export function ProgressTrackerView({
         </div>
       )}
 
-      <section className="border-y border-[#e4e6ed] py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="rounded-2xl bg-white border border-[#e4e6ee] p-7 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-4 space-y-2">
           <div className="text-[15px] text-[#555e70]">Live weighted gap</div>
-          <div className="text-5xl font-semibold tabular-nums text-[#0f1333]">
+          <div className="font-display text-6xl font-normal tabular-nums text-[#0f1333]">
             {liveGapTotal.toFixed(1)}
           </div>
           {deltaGap !== null && (

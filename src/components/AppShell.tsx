@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { LogOut, Menu, X } from "lucide-react";
+import { CommandPalette } from "@/components/CommandPalette";
 import type { SessionInfo } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/approvals", label: "Review" },
   { href: "/skills", label: "Skills" },
   { href: "/gap-analysis", label: "Gaps" },
-  { href: "/learning-path", label: "Learning path" },
+  { href: "/learning-path", label: "Path" },
   { href: "/progress", label: "Progress" },
   { href: "/faculty", label: "Faculty", facultyOnly: true },
 ];
@@ -56,9 +57,9 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0f1333]">
-      <header className="sticky top-0 z-30 border-b border-[#e4e6ed] bg-white no-print">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+    <div className="min-h-screen flex flex-col bg-[#fbfbfc] text-[#0f1333]">
+      <header className="sticky top-0 z-30 border-b border-[#e4e6ee] bg-white no-print">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-6">
           <div className="flex items-center gap-8 min-w-0">
             <Link
               href="/dashboard"
@@ -67,8 +68,8 @@ export function AppShell({
               <Image
                 src="/skillify-mark.png"
                 alt="Skillify"
-                width={32}
-                height={32}
+                width={30}
+                height={30}
                 className="shrink-0"
                 priority
               />
@@ -92,20 +93,20 @@ export function AppShell({
                       "relative px-3 py-5 text-[15px] font-medium whitespace-nowrap transition-colors duration-150",
                       active
                         ? "text-[#0f1333]"
-                        : "text-[#555e70] hover:text-[#0f1333]"
+                        : "text-[#525b6e] hover:text-[#0f1333]"
                     )}
                   >
                     <span className="inline-flex items-center gap-1.5">
                       {item.label}
                       {item.href === "/approvals" && pendingCount > 0 && (
-                        <span className="rounded-full bg-[#4f2cc9] px-2 py-0.5 text-xs font-medium text-white tabular-nums">
+                        <span className="rounded-full bg-[#4f2cc9] px-1.5 py-0.5 text-xs font-medium leading-none text-white tabular-nums">
                           {pendingCount}
                         </span>
                       )}
                     </span>
                     {active && (
                       <span
-                        className="absolute inset-x-3 bottom-0 h-0.5 bg-[#4f2cc9]"
+                        className="absolute inset-x-3 bottom-0 h-[2px] bg-[#0f1333]"
                         aria-hidden="true"
                       />
                     )}
@@ -115,35 +116,39 @@ export function AppShell({
             </nav>
           </div>
 
-          <div className="hidden lg:flex items-center gap-4 shrink-0">
-            <span className="text-[15px] text-[#555e70] truncate max-w-[180px]">
-              {session.user.fullName}
-            </span>
+          <div className="flex items-center gap-3 shrink-0">
+            <CommandPalette role={session.user.role} />
+
+            <div className="hidden lg:flex items-center gap-3 pl-3 border-l border-[#e4e6ee]">
+              <span className="text-[15px] text-[#525b6e] truncate max-w-[160px]">
+                {session.user.fullName}
+              </span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="rounded-lg p-2 text-[#525b6e] hover:bg-[#f3f4f7] hover:text-[#0f1333] transition-colors duration-150 disabled:opacity-60"
+                title="Sign out"
+                aria-label="Sign out"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={handleLogout}
-              disabled={loggingOut}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#e4e6ed] px-3 py-1.5 text-[15px] font-medium text-[#0f1333] hover:bg-[#f6f6f9] transition-colors duration-150 disabled:opacity-60"
-              aria-label="Sign out"
+              onClick={() => setMobileOpen((v) => !v)}
+              className="lg:hidden rounded-lg p-2 text-[#0f1333] hover:bg-[#f3f4f7]"
+              aria-label="Toggle navigation menu"
             >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-              Sign out
+              {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden rounded-lg p-2 text-[#0f1333] hover:bg-[#f6f6f9]"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
         </div>
 
         {mobileOpen && (
           <nav
-            className="lg:hidden border-t border-[#e4e6ed] bg-white px-5 py-4 space-y-1"
+            className="lg:hidden border-t border-[#e4e6ee] bg-white px-5 py-4 space-y-1"
             aria-label="Mobile navigation"
           >
             {items.map((item) => {
@@ -159,8 +164,8 @@ export function AppShell({
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-2.5 text-base font-medium",
                     active
-                      ? "bg-[#f6f6f9] text-[#0f1333]"
-                      : "text-[#555e70] hover:bg-[#f6f6f9] hover:text-[#0f1333]"
+                      ? "bg-[#f3f4f7] text-[#0f1333]"
+                      : "text-[#525b6e] hover:bg-[#f3f4f7] hover:text-[#0f1333]"
                   )}
                 >
                   <span>{item.label}</span>
@@ -172,8 +177,8 @@ export function AppShell({
                 </Link>
               );
             })}
-            <div className="border-t border-[#e4e6ed] mt-3 pt-3 flex items-center justify-between px-3">
-              <span className="text-[15px] text-[#555e70]">
+            <div className="border-t border-[#e4e6ee] mt-3 pt-3 flex items-center justify-between px-3">
+              <span className="text-[15px] text-[#525b6e]">
                 {session.user.fullName}
               </span>
               <button
@@ -189,12 +194,12 @@ export function AppShell({
         )}
       </header>
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-12">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14">
         {children}
       </main>
 
-      <footer className="border-t border-[#e4e6ed] bg-white no-print">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#555e70]">
+      <footer className="border-t border-[#e4e6ee] bg-white no-print">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-5 flex flex-wrap items-center justify-between gap-3 text-sm text-[#525b6e]">
           <span>
             No employability score or hiring decision is produced. Demo data only.
           </span>
