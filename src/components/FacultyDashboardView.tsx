@@ -158,18 +158,18 @@ export function FacultyDashboardView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-700">
+          <p className="text-sm font-bold uppercase tracking-wider text-blue-800">
             Server-Verified Faculty Access
           </p>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Faculty Mentoring Dashboard
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
-            Cohort skill-gap insights across {cohort.length} synthetic students. Verify or correct evidence for mentoring — no hiring/employability ranking.
+          <p className="text-base text-[#3e4c59] mt-1">
+            Cohort skill-gap insights across {cohort.length} demo students. Verify or correct evidence for mentoring — no employability ranking.
           </p>
         </div>
 
-        <div className="flex gap-1.5 text-xs">
+        <div className="flex flex-wrap gap-2 text-sm">
           {(
             [
               ["cohort", "Cohort & Review", Users],
@@ -181,13 +181,13 @@ export function FacultyDashboardView({
               key={key}
               type="button"
               onClick={() => setTab(key)}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-bold transition ${
                 tab === key
-                  ? "bg-[#0f2942] text-white"
-                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                  ? "bg-[#132a25] text-white"
+                  : "bg-white text-[#16202a] border border-[#cfc4b2] hover:bg-[#f0ebe2]"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
+              <Icon className="h-4 w-4" />
               {label}
             </button>
           ))}
@@ -208,7 +208,7 @@ export function FacultyDashboardView({
               <h2 className="text-sm font-semibold text-[#0f2942]">
                 Most Common Skill Gaps Across Cohort (Students with gap &gt; 0)
               </h2>
-              <span className="text-[11px] text-slate-500">
+              <span className="text-sm text-[#4b5563]">
                 Planning training workshops — not ranking students
               </span>
             </div>
@@ -231,8 +231,8 @@ export function FacultyDashboardView({
                   <Bar
                     dataKey="studentsWithGap"
                     name="Students with gap"
-                    fill="#1e3a5f"
-                    radius={[4, 4, 0, 0]}
+                    fill="#14534b"
+                    radius={[5, 5, 0, 0]}
                   />
                 </BarChart>
               </ResponsiveContainer>
@@ -281,26 +281,26 @@ export function FacultyDashboardView({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-sm font-semibold text-[#0f2942]">
+                        <div className="text-base font-bold text-[#132a25]">
                           {row.student.fullName}
                         </div>
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-sm text-[#4b5563]">
                           {row.student.registerNo} · {row.branch} Y{row.yearOfStudy} ·{" "}
                           {row.targetRoleTitle}
                         </div>
                       </div>
-                      <span className="font-mono text-xs font-semibold text-slate-700 shrink-0">
+                      <span className="font-mono text-sm font-bold text-[#132a25] shrink-0">
                         gap {row.totalGapScore.toFixed(1)}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex gap-3 text-[11px]">
-                      <span className="text-teal-700 font-medium">
+                    <div className="mt-2 flex gap-3.5 text-sm">
+                      <span className="text-emerald-800 font-semibold">
                         {row.demonstratedCount} demo
                       </span>
-                      <span className="text-amber-700 font-medium">
+                      <span className="text-amber-800 font-semibold">
                         {row.selfReportedCount} self
                       </span>
-                      <span className="text-rose-700 font-medium">
+                      <span className="text-rose-800 font-semibold">
                         {row.missingCount} missing
                       </span>
                     </div>
@@ -355,7 +355,7 @@ export function FacultyDashboardView({
                               {ev.evidenceTitle}
                             </div>
                             {ev.evidenceDetail && (
-                              <div className="text-[11px] text-slate-500">
+                              <div className="text-sm text-[#4b5563]">
                                 {ev.evidenceDetail}
                               </div>
                             )}
@@ -396,7 +396,7 @@ export function FacultyDashboardView({
                                   level: e.target.value as SkillLevel,
                                 })
                               }
-                              className="rounded-md border border-slate-300 bg-white px-2 py-1 text-[11px]"
+                              className="rounded-lg border border-[#cfc4b2] bg-white px-2.5 py-1.5 text-sm font-medium"
                             >
                               <option value="beginner">Beginner</option>
                               <option value="intermediate">Intermediate</option>
@@ -523,13 +523,13 @@ export function FacultyDashboardView({
             </h2>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead className="bg-slate-50 text-slate-600">
+            <table className="w-full text-[15px]">
+              <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-semibold">Timestamp</th>
-                  <th className="px-4 py-2.5 text-left font-semibold">Actor</th>
-                  <th className="px-4 py-2.5 text-left font-semibold">Action</th>
-                  <th className="px-4 py-2.5 text-left font-semibold">Summary</th>
+                  <th className="px-4 py-3 text-left font-bold">Timestamp</th>
+                  <th className="px-4 py-3 text-left font-bold">Actor</th>
+                  <th className="px-4 py-3 text-left font-bold">Action</th>
+                  <th className="px-4 py-3 text-left font-bold">Summary</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -542,11 +542,11 @@ export function FacultyDashboardView({
                       <span className="font-medium text-[#0f2942]">
                         {entry.actorName}
                       </span>{" "}
-                      <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] uppercase">
+                      <span className="rounded bg-[#f0ebe2] px-2 py-0.5 text-xs font-bold uppercase text-[#132a25]">
                         {entry.actorRole}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[11px] text-slate-700">
+                    <td className="px-4 py-3 font-mono text-sm text-[#3e4c59]">
                       {entry.action}
                     </td>
                     <td className="px-4 py-2.5 text-slate-700">{entry.summary}</td>

@@ -221,10 +221,10 @@ export function ProfileManager({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Profile & Resume Upload
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-base text-[#3e4c59] mt-1">
             {user.fullName} · {user.department}
             {user.registerNo ? ` · ${user.registerNo}` : ""}
           </p>
@@ -233,9 +233,9 @@ export function ProfileManager({
           type="button"
           onClick={saveProfile}
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:opacity-60"
         >
-          <Save className="h-4 w-4" />
+          <Save className="h-5 w-5" />
           {saving ? "Saving..." : "Save Profile Changes"}
         </button>
       </div>
@@ -243,10 +243,10 @@ export function ProfileManager({
       {notice && (
         <div
           role={notice.ok ? "status" : "alert"}
-          className={`rounded-lg px-4 py-2.5 text-sm ring-1 ${
+          className={`rounded-xl px-4 py-3 text-[15px] font-semibold border ${
             notice.ok
-              ? "bg-teal-50 text-teal-900 ring-teal-200"
-              : "bg-rose-50 text-rose-900 ring-rose-200"
+              ? "bg-emerald-50 text-emerald-950 border-emerald-300"
+              : "bg-rose-50 text-rose-950 border-rose-300"
           }`}
         >
           {notice.text}
@@ -254,8 +254,8 @@ export function ProfileManager({
       )}
 
       {/* Basic Profile */}
-      <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4">
-        <h2 className="text-base font-semibold text-[#0f2942]">Academic Summary</h2>
+      <section className="card p-6 space-y-4">
+        <h2 className="text-xl font-bold text-[#132a25]">Academic Summary</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2">
             <label htmlFor="prof-headline" className="block text-xs font-medium text-slate-600 mb-1">
@@ -406,7 +406,7 @@ export function ProfileManager({
                     {p.techStack.map((t) => (
                       <span
                         key={t}
-                        className="rounded bg-white px-1.5 py-0.5 text-[10px] font-medium text-slate-700 ring-1 ring-slate-200"
+                        className="rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-[#16202a] border border-[#d5cbbc]"
                       >
                         {t}
                       </span>
@@ -465,27 +465,27 @@ export function ProfileManager({
       </div>
 
       {/* Secure Resume Upload & PII Redaction */}
-      <section className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <section className="card p-6 space-y-5 border-t-4 border-t-blue-700">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold text-[#0f2942] flex items-center gap-2">
-              <Upload className="h-4 w-4 text-indigo-600" />
+            <h2 className="text-xl font-bold text-[#132a25] flex items-center gap-2">
+              <Upload className="h-5 w-5 text-blue-700" />
               Resume Upload & Skill Extraction (PII-Redacted)
             </h2>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Accepts PDF (.pdf) or plain text (.txt, .md), max 5 MB. Names, emails, phones, and register numbers are stripped before extraction.
+            <p className="text-[15px] text-[#3e4c59] mt-1">
+              Accepts PDF (.pdf) or plain text (.txt, .md), max 5 MB. Names, emails, phones, and IDs are stripped before extraction.
             </p>
           </div>
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ${
+            className={`rounded-full px-3 py-1 text-sm font-bold border ${
               aiConfigured
-                ? "bg-indigo-50 text-indigo-800 ring-indigo-200"
-                : "bg-slate-100 text-slate-700 ring-slate-200"
+                ? "bg-blue-50 text-blue-900 border-blue-300"
+                : "bg-stone-100 text-stone-800 border-stone-300"
             }`}
           >
             {aiConfigured
               ? "Gemini API Configured"
-              : "No Gemini Key — Non-AI Keyword Helper + Manual Entry"}
+              : "No Gemini Key — Keyword Helper + Manual"}
           </span>
         </div>
 
@@ -496,7 +496,7 @@ export function ProfileManager({
               <span className="text-xs font-semibold text-[#0f2942]">
                 {selectedFile ? selectedFile.name : "Choose PDF or TXT/MD file"}
               </span>
-              <span className="text-[11px] text-slate-500 mt-0.5">
+              <span className="text-sm text-[#4b5563] mt-1">
                 Max 5 MB · Validated by extension, MIME & magic bytes
               </span>
               <input
@@ -511,19 +511,19 @@ export function ProfileManager({
               <label htmlFor="paste-resume" className="block text-xs font-medium text-slate-600 mb-1">
                 Or paste synthetic resume text directly
               </label>
-              <textarea
-                id="paste-resume"
-                rows={4}
-                placeholder="Paste synthetic resume text here (never include real student PII without approval)..."
-                value={pastedText}
-                onChange={(e) => setPastedText(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs"
-              />
+            <textarea
+              id="paste-resume"
+              rows={5}
+              placeholder="Paste demo resume text here (never include real student personal details)..."
+              value={pastedText}
+              onChange={(e) => setPastedText(e.target.value)}
+              className="w-full rounded-xl border border-[#cfc4b2] px-3.5 py-2.5 text-[15px]"
+            />
             </div>
           </div>
 
           <div className="flex items-center justify-between gap-3 flex-wrap">
-            <span className="text-[11px] text-slate-500">
+            <span className="text-sm text-[#4b5563]">
               All extracted skills enter the Review Queue as pending suggestions — nothing counts until you approve it.
             </span>
             <button

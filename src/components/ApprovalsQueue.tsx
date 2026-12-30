@@ -108,23 +108,23 @@ export function ApprovalsQueue({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Extraction Review Queue ({pendingCount} pending)
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-base text-[#3e4c59] mt-1">
             Every extracted skill is a suggestion only. Approve, edit, or reject each item before it counts in your skill map or role requirements.
           </p>
         </div>
-        <div className="flex gap-1.5 text-xs">
+        <div className="flex gap-2 text-sm">
           <button
             type="button"
             onClick={() => setFilter("pending")}
-            className={`rounded-full px-3 py-1.5 font-medium ${
+            className={`rounded-full px-4 py-2 font-bold ${
               filter === "pending"
-                ? "bg-[#0f2942] text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200"
+                ? "bg-[#132a25] text-white"
+                : "bg-white text-[#3e4c59] border border-[#cfc4b2]"
             }`}
           >
             Pending ({pendingCount})
@@ -132,10 +132,10 @@ export function ApprovalsQueue({
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className={`rounded-full px-3 py-1.5 font-medium ${
+            className={`rounded-full px-4 py-2 font-bold ${
               filter === "all"
-                ? "bg-[#0f2942] text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200"
+                ? "bg-[#132a25] text-white"
+                : "bg-white text-[#3e4c59] border border-[#cfc4b2]"
             }`}
           >
             All History ({suggestions.length})
@@ -181,23 +181,23 @@ export function ApprovalsQueue({
             return (
               <div
                 key={sug.id}
-                className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-3"
+                className="card p-6 space-y-4 border-l-4 border-l-blue-700"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-bold text-[#0f2942]">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span className="text-xl font-extrabold text-[#132a25]">
                       {sug.suggestedSkillName}
                     </span>
                     <AiOriginBadge
                       isAiGenerated={sug.isAiGenerated}
                       label={sug.aiLabel}
                     />
-                    <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+                    <span className="rounded-md bg-[#f0ebe2] px-2.5 py-1 text-sm font-semibold text-[#16202a]">
                       {sug.ownerType === "resume"
                         ? "Resume / Project"
                         : `JD: ${roleMap.get(sug.roleId ?? "")?.title ?? "Job role"}`}
                     </span>
-                    <span className="font-mono text-[11px] text-slate-500">
+                    <span className="font-mono text-sm text-[#4b5563] font-semibold">
                       conf {Math.round(sug.confidence * 100)}%
                     </span>
                   </div>
@@ -216,24 +216,24 @@ export function ApprovalsQueue({
                 </div>
 
                 {/* Verbatim snippet + grounding verification */}
-                <div className="rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200/80 space-y-1.5 text-xs">
-                  <div className="flex items-start gap-2 text-slate-700">
-                    <Quote className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
+                <div className="rounded-xl bg-[#faf7f2] p-4 border border-[#e2d9cb] space-y-2 text-[15px]">
+                  <div className="flex items-start gap-2.5 text-[#1f2933]">
+                    <Quote className="h-4 w-4 text-[#52606d] shrink-0 mt-1" />
                     <span>{sug.evidenceSnippet}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-[11px]">
+                  <div className="flex items-center gap-2 text-sm">
                     {sug.snippetVerified ? (
                       <>
-                        <ShieldCheck className="h-3.5 w-3.5 text-teal-600" />
-                        <span className="text-teal-800 font-medium">
+                        <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                        <span className="text-emerald-900 font-bold">
                           Quote verified in PII-redacted source text
                         </span>
                       </>
                     ) : (
                       <>
-                        <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
-                        <span className="text-amber-800 font-medium">
-                          Quote could not be matched verbatim — inspect manually before approving
+                        <AlertTriangle className="h-4 w-4 text-amber-700" />
+                        <span className="text-amber-900 font-bold">
+                          Quote could not be matched verbatim — inspect manually
                         </span>
                       </>
                     )}
@@ -244,7 +244,7 @@ export function ApprovalsQueue({
                   <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3 pt-1">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                        <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
                           Map to Taxonomy Skill
                         </label>
                         <select
@@ -263,7 +263,7 @@ export function ApprovalsQueue({
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                        <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
                           Level
                         </label>
                         <select
@@ -283,7 +283,7 @@ export function ApprovalsQueue({
 
                       {sug.ownerType === "resume" ? (
                         <div>
-                          <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                          <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
                             Count As
                           </label>
                           <select
@@ -308,7 +308,7 @@ export function ApprovalsQueue({
                       ) : (
                         <div className="flex items-end gap-2">
                           <div className="flex-1">
-                            <label className="block text-[11px] font-medium text-slate-500 mb-1">
+                            <label className="block text-sm font-semibold text-[#3e4c59] mb-1">
                               Weight (1–5)
                             </label>
                             <input

@@ -72,11 +72,11 @@ export function AppShell({
   }
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-[#f6f8fb]">
+    <div className="min-h-screen flex flex-col lg:flex-row paper-canvas">
       {/* Mobile top bar */}
-      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#0f2942] text-white px-4 py-3 shadow-sm no-print">
-        <Link href="/dashboard" className="font-semibold tracking-tight flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-500 text-xs font-bold text-[#0f2942]">
+      <header className="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-[#132a25] text-[#f7f3ec] px-4 py-3.5 shadow-md no-print">
+        <Link href="/dashboard" className="text-lg font-bold tracking-tight flex items-center gap-2.5">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#e5a93c] text-sm font-extrabold text-[#132a25]">
             SP
           </span>
           SkillPath
@@ -84,35 +84,35 @@ export function AppShell({
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="rounded-md p-1.5 hover:bg-white/10"
+          className="rounded-lg p-2 hover:bg-white/10"
           aria-label="Toggle navigation menu"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </header>
 
-      {/* Sidebar */}
+      {/* Deep Forest Editorial Sidebar */}
       <aside
         className={cn(
-          "lg:sticky lg:top-0 lg:h-screen lg:w-64 shrink-0 flex flex-col bg-[#0f2942] text-slate-100 no-print z-20",
-          mobileOpen ? "fixed inset-0 top-12 flex" : "hidden lg:flex"
+          "lg:sticky lg:top-0 lg:h-screen lg:w-72 shrink-0 flex flex-col bg-[#132a25] text-[#f4efe6] border-r border-[#0d1f1b] no-print z-20",
+          mobileOpen ? "fixed inset-0 top-14 flex" : "hidden lg:flex"
         )}
       >
-        <div className="hidden lg:flex items-center gap-2.5 px-5 py-5 border-b border-white/10">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-400 text-sm font-bold text-[#0f2942]">
+        <div className="hidden lg:flex items-center gap-3 px-6 py-6 border-b border-white/10">
+          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e5a93c] text-base font-extrabold text-[#132a25] shadow-sm">
             SP
           </span>
           <div>
-            <div className="text-base font-semibold leading-tight tracking-tight">
+            <div className="text-xl font-bold leading-tight tracking-tight text-white">
               SkillPath
             </div>
-            <div className="text-[11px] text-slate-300">
+            <div className="text-xs font-medium text-[#b9cec7]">
               Winter School · Project 19
             </div>
           </div>
         </div>
 
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1" aria-label="Main navigation">
+        <nav className="flex-1 overflow-y-auto px-3.5 py-5 space-y-1.5" aria-label="Main navigation">
           {items.map((item) => {
             const Icon = item.icon;
             const active =
@@ -124,18 +124,25 @@ export function AppShell({
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold transition-all",
                   active
-                    ? "bg-white/15 text-white shadow-xs"
-                    : "text-slate-300 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#e5a93c] text-[#132a25] shadow-sm"
+                    : "text-[#d9e5e1] hover:bg-white/10 hover:text-white"
                 )}
               >
-                <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="flex items-center gap-3">
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                   {item.label}
                 </span>
                 {item.href === "/approvals" && pendingCount > 0 && (
-                  <span className="rounded-full bg-indigo-400 px-2 py-0.5 text-[11px] font-semibold text-[#0f2942]">
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-0.5 text-xs font-bold",
+                      active
+                        ? "bg-[#132a25] text-[#f7f3ec]"
+                        : "bg-[#e5a93c] text-[#132a25]"
+                    )}
+                  >
                     {pendingCount}
                   </span>
                 )}
@@ -145,23 +152,23 @@ export function AppShell({
         </nav>
 
         <div className="border-t border-white/10 p-4 space-y-3">
-          <div className="rounded-lg bg-white/5 p-3 text-xs space-y-1.5">
-            <div className="flex items-center gap-1.5 text-slate-200 font-medium">
-              <Database className="h-3.5 w-3.5 text-teal-300" aria-hidden="true" />
+          <div className="rounded-xl bg-white/8 p-3.5 text-sm space-y-2">
+            <div className="flex items-center gap-2 text-white font-semibold">
+              <Database className="h-4 w-4 text-[#e5a93c]" aria-hidden="true" />
               {session.mode === "supabase" ? "Supabase Connected" : "Local Demo Mode"}
             </div>
-            <div className="flex items-center gap-1.5 text-slate-300">
-              <Sparkles className="h-3.5 w-3.5 text-indigo-300" aria-hidden="true" />
-              {session.aiConfigured ? "Gemini API Ready" : "Manual / Non-AI Helper"}
+            <div className="flex items-center gap-2 text-[#cfe0db]">
+              <Sparkles className="h-4 w-4 text-[#8bd6c5]" aria-hidden="true" />
+              {session.aiConfigured ? "Gemini API Ready" : "Manual / Keyword Mode"}
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 px-1">
             <div className="min-w-0">
-              <div className="truncate text-sm font-medium text-white">
+              <div className="truncate text-[15px] font-bold text-white">
                 {session.user.fullName}
               </div>
-              <div className="text-[11px] uppercase tracking-wider text-teal-300 font-medium">
+              <div className="text-xs uppercase tracking-wider text-[#e5a93c] font-semibold">
                 {session.user.role}
                 {session.user.registerNo ? ` · ${session.user.registerNo}` : ""}
               </div>
@@ -170,11 +177,11 @@ export function AppShell({
               type="button"
               onClick={handleLogout}
               disabled={loggingOut}
-              className="rounded-lg p-2 text-slate-300 hover:bg-white/10 hover:text-white transition-colors"
+              className="rounded-lg p-2.5 text-[#d9e5e1] hover:bg-white/10 hover:text-white transition-colors"
               title="Sign out"
               aria-label="Sign out"
             >
-              <LogOut className="h-4 w-4" />
+              <LogOut className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -182,22 +189,23 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Transparent mode & scope notice strip */}
-        <div className="border-b border-slate-200 bg-white px-4 lg:px-8 py-2 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2 no-print">
-          <div className="flex items-center gap-2">
-            <Info className="h-3.5 w-3.5 text-[#1e3a5f] shrink-0" aria-hidden="true" />
+        {/* Crisp readable top notice bar */}
+        <div className="border-b border-[#e2d9cb] bg-[#fffdf9] px-5 lg:px-10 py-3 text-sm text-[#334155] flex flex-wrap items-center justify-between gap-3 no-print">
+          <div className="flex items-center gap-2.5">
+            <Info className="h-4 w-4 text-[#14534b] shrink-0" aria-hidden="true" />
             <span>
-              <strong>Transparent guidance only:</strong> No automated employability score or hiring decision is produced. Synthetic data is used for demonstration.
+              <strong className="text-[#16202a]">Transparent guidance only:</strong>{" "}
+              No automated employability score or hiring decision. Demo data only.
             </span>
           </div>
           {session.mode === "demo" && (
-            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-medium text-amber-800 ring-1 ring-amber-200">
-              Local Demo Store (add Supabase keys in .env.local for cloud DB)
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900 border border-amber-300">
+              Local Demo Store
             </span>
           )}
         </div>
 
-        <main className="flex-1 px-4 lg:px-8 py-6 max-w-6xl w-full mx-auto">
+        <main className="flex-1 px-5 lg:px-10 py-8 max-w-6xl w-full mx-auto">
           {children}
         </main>
       </div>

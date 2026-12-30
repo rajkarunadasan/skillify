@@ -159,10 +159,10 @@ export function SkillMapManager({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+        <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
           Skill Map & Evidence
         </h1>
-        <p className="text-sm text-slate-600 mt-0.5">
+        <p className="text-base text-[#3e4c59] mt-1 leading-relaxed">
           Separate <strong>demonstrated</strong> skills (linked project/course evidence, ×1.0) from <strong>self-reported</strong> skills (×0.5). You can add or correct any item manually without AI.
         </p>
       </div>
@@ -170,10 +170,10 @@ export function SkillMapManager({
       {message && (
         <div
           role={message.type === "err" ? "alert" : "status"}
-          className={`rounded-lg px-4 py-2.5 text-sm ring-1 ${
+          className={`rounded-xl px-4 py-3 text-[15px] font-semibold border ${
             message.type === "ok"
-              ? "bg-teal-50 text-teal-900 ring-teal-200"
-              : "bg-rose-50 text-rose-900 ring-rose-200"
+              ? "bg-emerald-50 text-emerald-950 border-emerald-300"
+              : "bg-rose-50 text-rose-950 border-rose-300"
           }`}
         >
           {message.text}
@@ -183,10 +183,10 @@ export function SkillMapManager({
       {/* Manual Skill Entry Form */}
       <form
         onSubmit={handleAdd}
-        className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-4"
+        className="card p-6 space-y-4 border-t-4 border-t-[#14534b]"
       >
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#0f2942]">
-          <Plus className="h-4 w-4 text-teal-600" />
+        <div className="flex items-center gap-2 text-lg font-bold text-[#132a25]">
+          <Plus className="h-5 w-5 text-[#14534b]" />
           Add Skill or Evidence Manually (No AI Required)
         </div>
 
@@ -357,11 +357,11 @@ export function SkillMapManager({
             return (
               <div
                 key={ev.id}
-                className="rounded-xl bg-white p-4 ring-1 ring-slate-200 shadow-xs"
+                className="card p-5"
               >
                 {isEditing ? (
                   <div className="space-y-3">
-                    <div className="font-semibold text-sm text-[#0f2942]">
+                    <div className="font-bold text-base text-[#132a25]">
                       Correct Evidence: {skill?.name ?? ev.skillId}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -417,9 +417,9 @@ export function SkillMapManager({
                   </div>
                 ) : (
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div className="space-y-1.5 min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-sm text-[#0f2942]">
+                    <div className="space-y-2 min-w-0">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-bold text-lg text-[#132a25]">
                           {skill?.name ?? ev.skillId}
                         </span>
                         <SkillStatusBadge
@@ -428,27 +428,29 @@ export function SkillMapManager({
                           verified={ev.verifiedByFaculty}
                         />
                         {roleSet.has(ev.skillId) && (
-                          <span className="rounded bg-[#eef4fa] px-2 py-0.5 text-[11px] font-medium text-[#1e3a5f]">
+                          <span className="rounded-md bg-[#e7f1ee] px-2.5 py-0.5 text-sm font-bold text-[#14534b] border border-[#a3cec4]">
                             In target role
                           </span>
                         )}
                         {ev.origin === "ai_approved" && (
-                          <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-800 ring-1 ring-indigo-200">
+                          <span className="rounded-md bg-blue-50 px-2.5 py-0.5 text-sm font-semibold text-blue-900 border border-blue-300">
                             AI-extracted · Human approved
                           </span>
                         )}
                       </div>
-                      <div className="text-sm text-slate-800 font-medium">
+                      <div className="text-base text-[#16202a] font-semibold">
                         {ev.evidenceTitle}
                       </div>
                       {ev.evidenceDetail && (
-                        <p className="text-xs text-slate-600">{ev.evidenceDetail}</p>
+                        <p className="text-[15px] text-[#3e4c59] leading-relaxed">
+                          {ev.evidenceDetail}
+                        </p>
                       )}
-                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                      <div className="flex flex-wrap items-center gap-4 text-sm text-[#4b5563]">
                         <span>Type: {ev.evidenceType}</span>
                         {ev.verifiedByFaculty && (
-                          <span className="inline-flex items-center gap-1 text-teal-700 font-medium">
-                            <ShieldCheck className="h-3 w-3" /> Verified by faculty
+                          <span className="inline-flex items-center gap-1 text-emerald-800 font-bold">
+                            <ShieldCheck className="h-4 w-4" /> Verified by faculty
                           </span>
                         )}
                         {safeUrl && (
@@ -456,14 +458,14 @@ export function SkillMapManager({
                             href={safeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-teal-700 hover:underline"
+                            className="inline-flex items-center gap-1 text-[#14534b] font-semibold hover:underline"
                           >
-                            Evidence link <ExternalLink className="h-3 w-3" />
+                            Evidence link <ExternalLink className="h-4 w-4" />
                           </a>
                         )}
                       </div>
                       {skill && skill.prerequisiteSkillIds.length > 0 && (
-                        <div className="text-[11px] text-slate-500">
+                        <div className="text-sm text-[#52606d]">
                           Prerequisites:{" "}
                           {skill.prerequisiteSkillIds
                             .map((pid) => skillMap.get(pid)?.name ?? pid)

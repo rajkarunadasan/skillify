@@ -64,5 +64,5 @@ test("main student + faculty end-to-end flow", async ({ page, request }) => {
   await page.getByRole("button", { name: /Sign in/i }).last().click();
   await expect(page).toHaveURL(/\/faculty/);
   await expect(page.getByRole("heading", { name: /Faculty Mentoring Dashboard/i })).toBeVisible();
-  await expect(page.getByText(/30 synthetic students/i)).toBeVisible();
+  await expect(page.getByText(/30 demo students/i)).toBeVisible();
 });

@@ -3,33 +3,56 @@
 @theme inline {
   --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --color-ink: #0f2942;
-  --color-ink-muted: #475569;
+  --color-ink: #16202a;
+  --color-ink-muted: #4b5563;
   --color-surface: #ffffff;
-  --color-canvas: #f6f8fb;
-  --color-line: #e2e8f0;
-  --color-brand: #1e3a5f;
-  --color-brand-hover: #152b47;
-  --color-demo: #0d9488;
-  --color-self: #d97706;
-  --color-miss: #be123c;
-  --color-ai: #4f46e5;
+  --color-canvas: #f7f3ec;
+  --color-line: #e2d9cb;
+  --color-brand: #14534b;
+  --color-brand-hover: #0e3d37;
+  --color-demo: #0f766e;
+  --color-self: #b45309;
+  --color-miss: #b42336;
+  --color-ai: #2a4b9b;
 }
 
 :root {
   color-scheme: light;
 }
 
-html,
-body {
-  background-color: #f6f8fb;
-  color: #0f2942;
-  min-height: 100%;
+html {
+  font-size: 16px;
+  background-color: #f7f3ec;
+  color: #16202a;
 }
 
-/* Smooth focus outlines for keyboard accessibility (WCAG AA) */
+body {
+  background-color: #f7f3ec;
+  color: #16202a;
+  min-height: 100%;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm subtle grid texture for editorial depth on canvas */
+.paper-canvas {
+  background-color: #f7f3ec;
+  background-image: radial-gradient(#d8cebe 0.65px, transparent 0.65px);
+  background-size: 22px 22px;
+}
+
+/* Crisp elevated card styling */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #e2d9cb;
+  border-radius: 0.9rem;
+  box-shadow: 0 1px 2px rgba(22, 32, 42, 0.04), 0 4px 12px rgba(22, 32, 42, 0.03);
+}
+
+/* High-contrast accessible focus outlines */
 :focus-visible {
-  outline: 2px solid #0d9488;
+  outline: 2.5px solid #0f766e;
   outline-offset: 2px;
 }
 
@@ -37,7 +60,9 @@ body {
   .no-print {
     display: none !important;
   }
-  body {
+  body,
+  .paper-canvas {
     background: #ffffff !important;
+    background-image: none !important;
   }
 }

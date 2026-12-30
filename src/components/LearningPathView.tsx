@@ -68,19 +68,19 @@ export function LearningPathView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Prioritized Learning Path — {roleTitle}
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
-            Ordered by plain deterministic code (prerequisites first, then highest gap impact). Every resource comes strictly from the curated catalogue.
+          <p className="text-base text-[#3e4c59] mt-1">
+            Ordered by plain deterministic code (prerequisites first, then highest gap impact). Every link comes strictly from our curated catalogue.
           </p>
         </div>
-        <div className="rounded-lg bg-white px-4 py-2 ring-1 ring-slate-200 text-xs text-slate-600 shrink-0">
-          <strong className="font-mono text-sm text-[#0f2942]">
+        <div className="card px-5 py-3 text-[15px] text-[#3e4c59] shrink-0">
+          <strong className="font-mono text-lg font-extrabold text-[#132a25]">
             {items.length}
           </strong>{" "}
           curated steps ·{" "}
-          <strong className="font-mono text-sm text-[#0f2942]">
+          <strong className="font-mono text-lg font-extrabold text-[#132a25]">
             ~{totalHours}h
           </strong>{" "}
           est.
@@ -88,7 +88,7 @@ export function LearningPathView({
       </div>
 
       {feedback && (
-        <div className="rounded-lg bg-teal-50 px-4 py-2.5 text-sm text-teal-900 ring-1 ring-teal-200">
+        <div className="rounded-xl bg-emerald-50 px-4 py-3 text-[15px] font-semibold text-emerald-950 border border-emerald-300">
           {feedback}
         </div>
       )}
@@ -108,16 +108,16 @@ export function LearningPathView({
           {items.map((item) => (
             <li
               key={`${item.resource.id}-${item.skillId}`}
-              className="rounded-xl bg-white p-5 ring-1 ring-slate-200 shadow-xs space-y-3"
+              className="card p-6 space-y-4 border-l-4 border-l-[#14534b]"
             >
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                <div className="flex items-start gap-3">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0f2942] font-mono text-sm font-bold text-white">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                <div className="flex items-start gap-4">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#132a25] font-mono text-base font-extrabold text-[#e5a93c]">
                     {item.order}
                   </span>
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-sm font-bold text-[#0f2942]">
+                      <span className="text-lg font-extrabold text-[#132a25]">
                         {item.skillName}
                       </span>
                       <SkillStatusBadge
@@ -126,21 +126,21 @@ export function LearningPathView({
                       />
                       <ProgressBadge status={item.progressStatus} />
                       {item.isPrerequisiteFor.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-800 ring-1 ring-indigo-200">
-                          <GitBranch className="h-3 w-3" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-sm font-bold text-blue-900 border border-blue-300">
+                          <GitBranch className="h-4 w-4" />
                           Prerequisite first
                         </span>
                       )}
                     </div>
-                    <h2 className="text-base font-semibold text-[#0f2942] flex items-center gap-1.5 flex-wrap">
+                    <h2 className="text-lg font-bold text-[#132a25] flex items-center gap-2 flex-wrap">
                       {item.resource.isProject ? (
-                        <Wrench className="h-4 w-4 text-teal-600 shrink-0" />
+                        <Wrench className="h-5 w-5 text-[#14534b] shrink-0" />
                       ) : (
-                        <BookOpen className="h-4 w-4 text-sky-600 shrink-0" />
+                        <BookOpen className="h-5 w-5 text-blue-700 shrink-0" />
                       )}
                       {item.resource.title}
                     </h2>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-[15px] text-[#3e4c59] leading-relaxed">
                       {item.resource.description}
                     </p>
                   </div>
@@ -148,22 +148,22 @@ export function LearningPathView({
 
                 <div className="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
                   <LevelPill level={item.resource.difficulty} />
-                  <span className="inline-flex items-center gap-1 text-xs text-slate-500 font-mono">
-                    <Clock className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1.5 text-sm text-[#4b5563] font-mono font-semibold">
+                    <Clock className="h-4 w-4" />
                     {item.resource.estimatedHours}h · {item.resource.resourceType}
                   </span>
                 </div>
               </div>
 
               {/* Transparent Reason Box */}
-              <div className="rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200/80 space-y-1.5 text-xs">
-                <div className="font-semibold text-slate-700">
+              <div className="rounded-xl bg-[#faf7f2] p-4 border border-[#e2d9cb] space-y-2 text-[15px]">
+                <div className="font-bold text-[#132a25]">
                   Why this step is ranked #{item.order}:
                 </div>
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-[#3e4c59] leading-relaxed">
                   {item.priorityReason}
                 </p>
-                <code className="block font-mono text-[11px] text-slate-700 bg-white px-2 py-1 rounded border border-slate-200">
+                <code className="block font-mono text-sm text-[#132a25] bg-white px-3 py-2 rounded-lg border border-[#e2d9cb]">
                   {item.formulaExplanation}
                 </code>
               </div>
@@ -173,14 +173,14 @@ export function LearningPathView({
                   href={item.resource.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:underline"
+                  className="inline-flex items-center gap-2 text-base font-bold text-[#14534b] hover:underline"
                 >
                   Open {item.resource.provider} (Curated)
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-4 w-4" />
                 </a>
 
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-slate-500 mr-1">Track:</span>
+                <div className="flex items-center gap-2 text-sm">
+                  <span className="text-[#4b5563] font-semibold mr-1">Track:</span>
                   {(["not_started", "in_progress", "completed"] as const).map(
                     (st) => (
                       <button
@@ -188,10 +188,10 @@ export function LearningPathView({
                         type="button"
                         disabled={updatingId === item.resource.id}
                         onClick={() => updateProgress(item, st)}
-                        className={`rounded-md px-2.5 py-1 font-medium transition ${
+                        className={`rounded-lg px-3.5 py-1.5 font-bold transition ${
                           item.progressStatus === st
-                            ? "bg-[#0f2942] text-white"
-                            : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                            ? "bg-[#132a25] text-white"
+                            : "bg-[#f0ebe2] text-[#16202a] hover:bg-[#e2d9cb]"
                         }`}
                       >
                         {st === "not_started"

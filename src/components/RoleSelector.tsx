@@ -140,20 +140,20 @@ export function RoleSelector({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Target Job Roles ({roles.length})
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
-            Synthetic placement job descriptions mapped to {skills.length} curated skills with explicit weights (1–5).
+          <p className="text-base text-[#3e4c59] mt-1">
+            Demo job descriptions mapped to {skills.length} curated skills with explicit weights (1–5).
           </p>
         </div>
         {userRole === "faculty" && (
           <button
             type="button"
             onClick={() => setShowCreate((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1e3a5f] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#152b47]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-4 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038]"
           >
             <Plus className="h-4 w-4" /> Add Job Description
           </button>
@@ -161,7 +161,7 @@ export function RoleSelector({
       </div>
 
       {feedback && (
-        <div className="rounded-lg bg-teal-50 px-4 py-2.5 text-sm text-teal-900 ring-1 ring-teal-200">
+        <div className="rounded-xl bg-emerald-50 px-4 py-3 text-[15px] font-semibold text-emerald-950 border border-emerald-300">
           {feedback}
         </div>
       )}
@@ -227,22 +227,22 @@ export function RoleSelector({
 
       {/* Search & Filter */}
       <div className="flex flex-col sm:flex-row gap-3">
-        <div className="relative flex-1">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search roles or skills (e.g. Next.js, SQL, Docker)..."
-            className="w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 py-2 text-sm"
-          />
-        </div>
-        <select
-          aria-label="Filter by domain"
-          value={domain}
-          onChange={(e) => setDomain(e.target.value)}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-        >
+          <div className="relative flex-1">
+            <Search className="h-5 w-5 text-[#52606d] absolute left-3.5 top-3" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search roles or skills (e.g. Next.js, SQL, Docker)..."
+              className="w-full rounded-xl border border-[#cfc4b2] bg-white pl-11 pr-4 py-2.5 text-base"
+            />
+          </div>
+          <select
+            aria-label="Filter by domain"
+            value={domain}
+            onChange={(e) => setDomain(e.target.value)}
+            className="rounded-xl border border-[#cfc4b2] bg-white px-4 py-2.5 text-base font-medium"
+          >
           {domains.map((d) => (
             <option key={d} value={d}>
               {d}
@@ -262,23 +262,23 @@ export function RoleSelector({
                 key={role.id}
                 type="button"
                 onClick={() => setSelectedId(role.id)}
-                className={`w-full text-left rounded-xl p-3.5 ring-1 transition ${
+                className={`w-full text-left rounded-xl p-4 border transition ${
                   isSelected
-                    ? "bg-[#eef4fa] ring-[#1e3a5f]"
-                    : "bg-white ring-slate-200 hover:bg-slate-50"
+                    ? "bg-[#e7f1ee] border-[#14534b] border-l-4"
+                    : "bg-white border-[#e2d9cb] hover:bg-[#faf7f2]"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div className="font-semibold text-sm text-[#0f2942]">
+                  <div className="font-bold text-base text-[#132a25]">
                     {role.title}
                   </div>
                   {isActive && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-semibold text-teal-800 shrink-0">
-                      <Check className="h-3 w-3" /> Active
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-900 border border-emerald-300 shrink-0">
+                      <Check className="h-3.5 w-3.5" /> Active
                     </span>
                   )}
                 </div>
-                <div className="text-xs text-slate-500 mt-0.5">
+                <div className="text-sm text-[#4b5563] mt-1">
                   {role.domain} · {role.experienceLevel} · {role.requirements.length} skills
                 </div>
               </button>
@@ -294,23 +294,25 @@ export function RoleSelector({
         {/* Selected Role detail */}
         <div className="lg:col-span-7">
           {selected && (
-            <div className="rounded-xl bg-white p-6 ring-1 ring-slate-200 shadow-xs space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div className="card p-7 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-medium text-slate-500">
+                  <div className="text-sm font-semibold text-[#52606d]">
                     {selected.sourceLabel} · {selected.domain}
                   </div>
-                  <h2 className="text-xl font-bold text-[#0f2942] mt-0.5">
+                  <h2 className="text-2xl font-extrabold text-[#132a25] mt-1">
                     {selected.title}
                   </h2>
-                  <p className="text-sm text-slate-600 mt-1">{selected.description}</p>
+                  <p className="text-base text-[#3e4c59] mt-1.5 leading-relaxed">
+                    {selected.description}
+                  </p>
                 </div>
                 <div className="flex flex-col gap-2 shrink-0">
                   <button
                     type="button"
                     disabled={saving || selected.id === activeRoleId}
                     onClick={() => setTargetRole(selected.id)}
-                    className="rounded-lg bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f] disabled:bg-teal-700 disabled:opacity-90"
+                    className="rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:bg-emerald-800 disabled:opacity-95"
                   >
                     {selected.id === activeRoleId
                       ? "Current Target Role"
@@ -333,43 +335,43 @@ export function RoleSelector({
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-[#0f2942] mb-2">
+                <h3 className="text-base font-bold text-[#132a25] mb-2.5">
                   Mapped Skill Requirements ({selected.requirements.length})
                 </h3>
-                <div className="overflow-x-auto rounded-lg border border-slate-200">
-                  <table className="w-full text-sm">
-                    <thead className="bg-slate-50 text-xs text-slate-600">
+                <div className="overflow-x-auto rounded-xl border border-[#e2d9cb]">
+                  <table className="w-full text-[15px]">
+                    <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
                       <tr>
-                        <th className="px-3 py-2 text-left font-semibold">Skill</th>
-                        <th className="px-3 py-2 text-left font-semibold">Level</th>
-                        <th className="px-3 py-2 text-center font-semibold">Weight</th>
-                        <th className="px-3 py-2 text-left font-semibold">Type</th>
+                        <th className="px-4 py-3 text-left font-bold">Skill</th>
+                        <th className="px-4 py-3 text-left font-bold">Level</th>
+                        <th className="px-4 py-3 text-center font-bold">Weight</th>
+                        <th className="px-4 py-3 text-left font-bold">Type</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#ece5d8]">
                       {selected.requirements.map((req) => (
                         <tr key={req.id}>
-                          <td className="px-3 py-2">
-                            <div className="font-medium text-[#0f2942]">
+                          <td className="px-4 py-3">
+                            <div className="font-bold text-[#132a25]">
                               {req.skillName}
                             </div>
-                            <div className="text-xs text-slate-500">
+                            <div className="text-sm text-[#4b5563]">
                               {req.rationale}
                             </div>
                           </td>
-                          <td className="px-3 py-2">
+                          <td className="px-4 py-3">
                             <LevelPill level={req.requiredLevel} />
                           </td>
-                          <td className="px-3 py-2 text-center font-mono font-semibold text-slate-700">
+                          <td className="px-4 py-3 text-center font-mono font-bold text-[#132a25]">
                             {req.weight}/5
                           </td>
-                          <td className="px-3 py-2 text-xs">
+                          <td className="px-4 py-3 text-sm">
                             {req.isMandatory ? (
-                              <span className="rounded bg-rose-50 px-1.5 py-0.5 font-medium text-rose-800">
+                              <span className="rounded-md bg-rose-50 px-2 py-0.5 font-bold text-rose-900 border border-rose-200">
                                 Mandatory
                               </span>
                             ) : (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-slate-600">
+                              <span className="rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-700 border border-stone-200">
                                 Good-to-have
                               </span>
                             )}
@@ -382,10 +384,10 @@ export function RoleSelector({
               </div>
 
               <div>
-                <h3 className="text-sm font-semibold text-[#0f2942] mb-1.5">
-                  Source Job Description Text (Synthetic)
+                <h3 className="text-base font-bold text-[#132a25] mb-2">
+                  Source Job Description Text (Demo)
                 </h3>
-                <pre className="whitespace-pre-wrap rounded-lg bg-slate-50 p-3.5 text-xs text-slate-700 ring-1 ring-slate-200 font-sans leading-relaxed">
+                <pre className="whitespace-pre-wrap rounded-xl bg-[#faf7f2] p-4 text-[15px] text-[#1f2933] border border-[#e2d9cb] font-sans leading-relaxed">
                   {selected.rawJdText}
                 </pre>
               </div>

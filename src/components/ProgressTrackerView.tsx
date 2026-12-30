@@ -189,10 +189,10 @@ export function ProgressTrackerView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-[#0f2942]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-[#132a25]">
             Progress Tracker & Reassessment History
           </h1>
-          <p className="text-sm text-slate-600 mt-0.5">
+          <p className="text-base text-[#3e4c59] mt-1 leading-relaxed">
             Attach notes or project links when finishing a resource to upgrade self-reported skills to demonstrated evidence, then save a reassessment snapshot.
           </p>
         </div>
@@ -200,9 +200,9 @@ export function ProgressTrackerView({
           type="button"
           disabled={reassessing || !activeRoleId}
           onClick={triggerReassessment}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f2942] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e3a5f] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#132a25] px-5 py-2.5 text-[15px] font-bold text-white hover:bg-[#1e4038] disabled:opacity-60"
         >
-          <Camera className="h-4 w-4" />
+          <Camera className="h-5 w-5" />
           {reassessing ? "Reassessing..." : "Reassess Skill Profile"}
         </button>
       </div>
@@ -262,7 +262,7 @@ export function ProgressTrackerView({
             <h2 className="text-sm font-semibold text-[#0f2942]">
               Weighted Gap Total Over Time (lower = fewer gaps)
             </h2>
-            <span className="text-[11px] text-slate-500">Not an employability score</span>
+            <span className="text-sm text-[#4b5563]">Not an employability score</span>
           </div>
           {chartData.length < 2 ? (
             <div className="h-44 flex items-center justify-center text-xs text-slate-500 bg-slate-50 rounded-lg border border-dashed border-slate-200">
@@ -326,7 +326,7 @@ export function ProgressTrackerView({
                   </div>
                 </div>
                 {item.updatedAt && (
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-sm text-[#52606d]">
                     Updated {formatDateTime(item.updatedAt)}
                   </span>
                 )}
@@ -416,16 +416,16 @@ export function ProgressTrackerView({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead className="bg-slate-50 text-slate-600">
+            <table className="w-full text-[15px]">
+              <thead className="bg-[#f0ebe2] text-sm text-[#16202a]">
                 <tr>
-                  <th className="px-4 py-2.5 text-left font-semibold">Date</th>
-                  <th className="px-4 py-2.5 text-left font-semibold">Role</th>
-                  <th className="px-4 py-2.5 text-left font-semibold">Reason</th>
-                  <th className="px-4 py-2.5 text-center font-semibold">Demo</th>
-                  <th className="px-4 py-2.5 text-center font-semibold">Self</th>
-                  <th className="px-4 py-2.5 text-center font-semibold">Missing</th>
-                  <th className="px-4 py-2.5 text-right font-semibold">Gap Total</th>
+                  <th className="px-4 py-3 text-left font-bold">Date</th>
+                  <th className="px-4 py-3 text-left font-bold">Role</th>
+                  <th className="px-4 py-3 text-left font-bold">Reason</th>
+                  <th className="px-4 py-3 text-center font-bold">Demo</th>
+                  <th className="px-4 py-3 text-center font-bold">Self</th>
+                  <th className="px-4 py-3 text-center font-bold">Missing</th>
+                  <th className="px-4 py-3 text-right font-bold">Gap Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">

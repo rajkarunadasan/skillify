@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { hashPassword, verifyPassword } from "@/lib/auth";
 import { calculateGapReport } from "@/lib/scoring";
@@ -37,7 +38,13 @@ export const DEMO_STUDENT_PASSWORD = "DemoStudent!2026";
 export const DEMO_FACULTY_EMAIL = "faculty.demo@example.edu";
 export const DEMO_FACULTY_PASSWORD = "DemoFaculty!2026";
 
+const DEMO_SEED_VERSION = 2;
+
 function getDataDir(): string {
+  // Vercel serverless filesystem is read-only outside /tmp.
+  if (process.env.VERCEL === "1" || process.env.VERCEL === "true") {
+    return path.join(os.tmpdir(), "skillpath-demo-data");
+  }
   return path.join(process.cwd(), ".data");
 }
 
@@ -104,7 +111,7 @@ function buildInitialDemoDatabase(): DemoDatabase {
       entityType: "skill_evidence",
       entityId: "ev-1-d-1",
       studentId: "stu-001",
-      summary: "Verified Hostel Notice Hub evidence for HTML & CSS (Intermediate).",
+      summary: "Verified Notice Board Web App evidence for HTML & CSS (Intermediate).",
       beforeState: { verifiedByFaculty: false },
       afterState: { verifiedByFaculty: true },
       createdAt: "2026-12-27T15:00:00.000Z",
@@ -129,10 +136,16 @@ function buildInitialDemoDatabase(): DemoDatabase {
 
 function readDemoDb(): DemoDatabase {
   const storePath = getStorePath();
-  if (!fs.existsSync(storePath)) {
+  const versionPath = path.join(getDataDir(), ".seed-version");
+  const currentVersion = fs.existsSync(versionPath)
+    ? Number(fs.readFileSync(versionPath, "utf8").trim())
+    : 0;
+
+  if (!fs.existsSync(storePath) || currentVersion !== DEMO_SEED_VERSION) {
     fs.mkdirSync(getDataDir(), { recursive: true });
     const initial = buildInitialDemoDatabase();
     fs.writeFileSync(storePath, JSON.stringify(initial, null, 2), "utf8");
+    fs.writeFileSync(versionPath, String(DEMO_SEED_VERSION), "utf8");
     return initial;
   }
   const raw = fs.readFileSync(storePath, "utf8");

@@ -7,15 +7,14 @@ import type {
 } from "@/lib/types";
 
 /**
- * 2 synthetic faculty mentors + 30 synthetic student profiles.
- * All names, emails (@example.edu), and register numbers (SYN-2026-XXX) are
- * strictly invented synthetic data for Winter School development and testing.
+ * 2 generic demo faculty accounts + 30 generic demo student profiles.
+ * Classic programmer placeholder names & @example.edu emails (strictly synthetic).
  */
 export const SEED_FACULTY: AppUser[] = [
   {
     id: "fac-001",
     email: "faculty.demo@example.edu",
-    fullName: "Dr. Ananya Subramanian (Synthetic)",
+    fullName: "Dr. Alice Mercer",
     role: "faculty",
     department: "Placement & Training Cell",
     registerNo: null,
@@ -24,8 +23,8 @@ export const SEED_FACULTY: AppUser[] = [
   },
   {
     id: "fac-002",
-    email: "mentor.it@example.edu",
-    fullName: "Prof. Karthik Ramanathan (Synthetic)",
+    email: "mentor.demo@example.edu",
+    fullName: "Prof. Bob Carter",
     role: "faculty",
     department: "Information Technology",
     registerNo: null,
@@ -52,13 +51,13 @@ interface SyntheticStudentSpec {
 const STUDENT_SPECS: SyntheticStudentSpec[] = [
   {
     idx: 1,
-    name: "Aarav Krishnamurthy",
+    name: "Alex Rivera",
     email: "student.demo@example.edu",
     branch: "IT",
     year: 3,
     targetRoleId: "role-fullstack-next",
     headline: "3rd-year IT student aiming for Full-Stack Web roles",
-    bio: "Built campus notice-board and quiz apps using React and SQL. Seeking clear steps toward TypeScript, Next.js, and Supabase RLS.",
+    bio: "Built campus notice-board and library tracker apps using React and SQL. Looking for a clear step-by-step plan for TypeScript, Next.js, and Supabase RLS.",
     courses: [
       { code: "IT301", title: "Web Technologies", grade: "A", term: "Sem 5" },
       { code: "IT302", title: "Database Management Systems", grade: "A-", term: "Sem 5" },
@@ -66,7 +65,7 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: "Hostel Notice Hub",
+        title: "Notice Board Web App",
         desc: "Responsive web board with search filters built in HTML, CSS, JavaScript, and React.",
         stack: ["HTML", "CSS", "JavaScript", "React"],
       },
@@ -77,8 +76,8 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
       },
     ],
     demonstrated: [
-      ["sk-html-css", "intermediate", "Hostel Notice Hub responsive layout"],
-      ["sk-javascript", "intermediate", "Hostel Notice Hub client state & search"],
+      ["sk-html-css", "intermediate", "Notice Board Web App responsive layout"],
+      ["sk-javascript", "intermediate", "Notice Board client state & search"],
       ["sk-sql", "intermediate", "Library Book Tracker normalized schema"],
       ["sk-git", "intermediate", "Team repository PR workflow"],
     ],
@@ -90,44 +89,44 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 2,
-    name: "Diya Natarajan",
-    email: "syn.student02@example.edu",
+    name: "Sam Chen",
+    email: "sam.chen@example.edu",
     branch: "CSE",
     year: 4,
     targetRoleId: "role-frontend-jr",
     headline: "Final-year CSE student focused on accessible UI",
-    bio: "Enjoys Figma design systems and React component libraries.",
+    bio: "Enjoys Figma design systems and clean React component libraries.",
     courses: [
       { code: "CS401", title: "Human-Computer Interaction", grade: "A+", term: "Sem 7" },
       { code: "CS302", title: "Web Engineering", grade: "A", term: "Sem 6" },
     ],
     projects: [
       {
-        title: "Campus Bus Live Board",
-        desc: "Mobile-first timetable UI built with React, TypeScript, and Tailwind CSS.",
+        title: "Shuttle Timetable UI",
+        desc: "Mobile-first timetable built with React, TypeScript, and Tailwind CSS.",
         stack: ["React", "TypeScript", "Tailwind CSS"],
       },
     ],
     demonstrated: [
-      ["sk-html-css", "advanced", "Campus Bus Live Board responsive CSS"],
-      ["sk-javascript", "intermediate", "Async timetable filtering"],
+      ["sk-html-css", "advanced", "Shuttle Timetable responsive CSS"],
+      ["sk-javascript", "intermediate", "Async schedule filtering"],
       ["sk-react", "intermediate", "Reusable route cards and hooks"],
       ["sk-tailwind", "intermediate", "Design token styling"],
       ["sk-git", "intermediate", "GitHub PR history"],
     ],
     selfReported: [
       ["sk-typescript", "intermediate", "Typed component props"],
-      ["sk-accessibility", "beginner", "Checked contrast manually"],
+      ["sk-accessibility", "beginner", "Checked color contrast manually"],
     ],
   },
   {
     idx: 3,
-    name: "Rohan Venkat",
-    email: "syn.student03@example.edu",
+    name: "Jordan Lee",
+    email: "jordan.lee@example.edu",
     branch: "AIDS",
     year: 3,
     targetRoleId: "role-ml-intern",
-    headline: "AI & Data Science undergraduate exploring ML evaluation",
+    headline: "Data Science undergraduate exploring ML evaluation",
     bio: "Interested in clean baselines, tabular modeling, and reproducible notebooks.",
     courses: [
       { code: "AD301", title: "Probability & Statistics", grade: "A", term: "Sem 4" },
@@ -135,13 +134,13 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: "Mess Waste Baseline Estimator",
-        desc: "Cleaned 8 weeks of synthetic counts in pandas and benchmarked regression baselines.",
+        title: "Demand Baseline Estimator",
+        desc: "Cleaned 8 weeks of sample counts in pandas and benchmarked regression baselines.",
         stack: ["Python", "pandas", "NumPy", "scikit-learn"],
       },
     ],
     demonstrated: [
-      ["sk-python", "intermediate", "Mess Waste Estimator scripts"],
+      ["sk-python", "intermediate", "Demand Baseline scripts"],
       ["sk-numpy", "intermediate", "Vectorized feature arrays"],
       ["sk-pandas", "intermediate", "Data cleaning and grouping"],
       ["sk-git", "beginner", "Notebook version history"],
@@ -154,8 +153,8 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 4,
-    name: "Meera Sundaram",
-    email: "syn.student04@example.edu",
+    name: "Taylor Brooks",
+    email: "taylor.brooks@example.edu",
     branch: "IT",
     year: 4,
     targetRoleId: "role-data-analyst",
@@ -167,7 +166,7 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: "Club Attendance Summary Dashboard",
+        title: "Event Attendance Dashboard",
         desc: "Aggregated synthetic attendance logs with SQL joins and Power BI slicers.",
         stack: ["SQL", "Power BI"],
       },
@@ -184,8 +183,8 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 5,
-    name: "Vikramaditya Rao",
-    email: "syn.student05@example.edu",
+    name: "Casey Morgan",
+    email: "casey.morgan@example.edu",
     branch: "CSE",
     year: 3,
     targetRoleId: "role-backend-node",
@@ -197,14 +196,14 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: "Lab Slot Booking API",
+        title: "Room Booking REST API",
         desc: "Express REST service backed by PostgreSQL preventing double-booked rooms.",
         stack: ["Node.js", "Express.js", "PostgreSQL"],
       },
     ],
     demonstrated: [
       ["sk-javascript", "intermediate", "Async API handlers"],
-      ["sk-nodejs", "intermediate", "Lab Slot Booking runtime"],
+      ["sk-nodejs", "intermediate", "Room Booking runtime"],
       ["sk-express", "intermediate", "Validation and route middleware"],
       ["sk-sql", "intermediate", "Constraint-backed booking tables"],
       ["sk-postgresql", "beginner", "Local schema migrations"],
@@ -217,20 +216,20 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 6,
-    name: "Anitha Baskaran",
-    email: "syn.student06@example.edu",
+    name: "Riley Patel",
+    email: "riley.patel@example.edu",
     branch: "ECE",
     year: 3,
     targetRoleId: "role-embedded-iot",
     headline: "ECE student combining Arduino sensors with C++ firmware",
-    bio: "Passionate about low-power environmental monitors and reliable serial debugging.",
+    bio: "Works on low-power environmental monitors and reliable serial debugging.",
     courses: [
       { code: "EC301", title: "Microcontrollers & Interfacing", grade: "A+", term: "Sem 5" },
       { code: "CS102", title: "C & C++ Programming", grade: "A", term: "Sem 2" },
     ],
     projects: [
       {
-        title: "Classroom Air Quality Node",
+        title: "Air Quality Sensor Node",
         desc: "Read CO2 and temperature over I2C on Arduino and logged readings over serial.",
         stack: ["C++", "Arduino"],
       },
@@ -246,8 +245,8 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 7,
-    name: "Siddharth Menon",
-    email: "syn.student07@example.edu",
+    name: "Jamie Park",
+    email: "jamie.park@example.edu",
     branch: "CSE",
     year: 4,
     targetRoleId: "role-devops-trainee",
@@ -259,7 +258,7 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: "Containerized Lab Portal",
+        title: "Containerized Portal Stack",
         desc: "Docker Compose stack with automated GitHub Actions lint and test workflows.",
         stack: ["Linux", "Docker", "GitHub Actions", "Git"],
       },
@@ -277,18 +276,18 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 8,
-    name: "Kavya Balasubramanian",
-    email: "syn.student08@example.edu",
+    name: "Avery Kim",
+    email: "avery.kim@example.edu",
     branch: "IT",
     year: 2,
     targetRoleId: "role-frontend-jr",
     headline: "2nd-year IT student starting web development",
-    bio: "Just completed HTML/CSS fundamentals and excited to learn JavaScript and React.",
+    bio: "Completed HTML/CSS fundamentals and excited to learn JavaScript and React.",
     courses: [{ code: "IT201", title: "Web Design Basics", grade: "A-", term: "Sem 3" }],
     projects: [
       {
-        title: "Personal Resume Page",
-        desc: "Static semantic HTML/CSS portfolio template with synthetic bio.",
+        title: "Static Portfolio Template",
+        desc: "Responsive semantic HTML/CSS portfolio template with placeholder copy.",
         stack: ["HTML", "CSS"],
       },
     ],
@@ -300,8 +299,8 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 9,
-    name: "Pranav Iyer",
-    email: "syn.student09@example.edu",
+    name: "Quinn Foster",
+    email: "quinn.foster@example.edu",
     branch: "CSE",
     year: 4,
     targetRoleId: "role-cybersec-jr",
@@ -330,13 +329,13 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
   },
   {
     idx: 10,
-    name: "Lakshmi Narayanan",
-    email: "syn.student10@example.edu",
+    name: "Drew Alvarez",
+    email: "drew.alvarez@example.edu",
     branch: "IT",
     year: 3,
     targetRoleId: "role-qa-automation",
     headline: "Detail-oriented IT student interested in QA automation",
-    bio: "Loves breaking edge cases and keeping tests fast and clear.",
+    bio: "Enjoys testing edge cases and keeping suites fast and readable.",
     courses: [{ code: "IT306", title: "Software Testing & Quality", grade: "A", term: "Sem 6" }],
     projects: [
       {
@@ -355,31 +354,31 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
       ["sk-rest-api", "beginner", "Tested payloads manually"],
     ],
   },
-  // 11..30 generated deterministically with varied realistic profiles
   ...([
-    [11, "Harish Rajendran", "CSE", 3, "role-backend-python", "3rd-year CSE student building Python APIs", [["sk-python", "intermediate", "Course automation scripts"], ["sk-sql", "intermediate", "Library DBMS mini-project"]], [["sk-fastapi", "beginner", "Built hello-world endpoint"], ["sk-git", "beginner", "Basic commits"]]],
-    [12, "Nandhini Selvam", "AIDS", 4, "role-ai-app-eng", "Final-year AI student focusing on safe LLM apps", [["sk-python", "intermediate", "Text extraction lab"], ["sk-rest-api", "intermediate", "FastAPI wrapper"], ["sk-llm-apps", "beginner", "Structured JSON prompt prototype"]], [["sk-typescript", "beginner", "Learning types"], ["sk-web-security", "beginner", "Read prompt-injection notes"]]],
-    [13, "Arjun Deshmukh", "IT", 4, "role-data-engineer", "IT senior moving from SQL analytics to ETL pipelines", [["sk-sql", "advanced", "Normalized analytics schema"], ["sk-postgresql", "intermediate", "Indexed batch tables"], ["sk-python", "intermediate", "CSV ETL script"]], [["sk-data-modeling", "beginner", "Studied star schemas"], ["sk-docker", "beginner", "Pulled Postgres image"]]],
-    [14, "Shruti Kulkarni", "IT", 3, "role-ui-ux-eng", "UI-minded student bridging Figma and Tailwind", [["sk-ui-design", "intermediate", "Figma clickable hostel prototype"], ["sk-html-css", "intermediate", "Responsive cards"], ["sk-tailwind", "intermediate", "Campus club website"]], [["sk-accessibility", "beginner", "Reviewed contrast ratios"], ["sk-react", "beginner", "Follow-along tutorial"]]],
-    [15, "Karthikeyan P", "ECE", 4, "role-systems-cpp", "ECE final-year preparing for systems C++ roles", [["sk-cpp", "intermediate", "Data structure implementations"], ["sk-dsa", "intermediate", "Lab problem-set submissions"]], [["sk-linux", "beginner", "Used GCC on Ubuntu"], ["sk-git", "beginner", "Basic repo workflow"]]],
-    [16, "Sneha Joseph", "CSE", 3, "role-mobile-rn", "Building cross-platform student reminder prototypes", [["sk-javascript", "intermediate", "Web todo app"], ["sk-react", "intermediate", "Component state practice"], ["sk-git", "beginner", "Feature branch workflow"]], [["sk-react-native", "beginner", "Expo starter template"], ["sk-typescript", "beginner", "Basic interfaces"]]],
-    [17, "Vigneshwaran M", "IT", 4, "role-bi-dev", "Interested in KPI reporting and warehouse schemas", [["sk-sql", "intermediate", "Coursework joins & views"], ["sk-power-bi", "beginner", "Mini KPI dashboard"]], [["sk-tableau", "beginner", "Imported sample CSV"], ["sk-data-modeling", "beginner", "Read normalization chapter"]]],
-    [18, "Aishwarya Ravi", "AIDS", 3, "role-data-analyst", "Data-driven student exploring visual storytelling", [["sk-python", "intermediate", "Survey cleanup notebook"], ["sk-pandas", "intermediate", "EDA lab project"], ["sk-data-viz", "intermediate", "Matplotlib report charts"]], [["sk-sql", "beginner", "Completed intro queries"], ["sk-statistics", "intermediate", "Semester probability course"]]],
-    [19, "Deepak S", "CSE", 2, "role-product-eng-intern", "2nd-year CSE student exploring full-stack prototyping", [["sk-html-css", "beginner", "Club landing page"], ["sk-dsa", "beginner", "Arrays & linked lists lab"]], [["sk-javascript", "beginner", "DOM exercises"], ["sk-git", "beginner", "GitHub desktop basics"]]],
-    [20, "Pavithra K", "IT", 3, "role-api-integration", "Focused on REST APIs and reliable webhooks", [["sk-networking", "intermediate", "HTTP lab exercises"], ["sk-rest-api", "intermediate", "OpenAPI campus events spec"], ["sk-nodejs", "beginner", "Simple JSON endpoint"]], [["sk-express", "beginner", "Starter router"], ["sk-unit-testing", "beginner", "Tried Vitest examples"]]],
-    [21, "Surya Prakash", "CSE", 4, "role-dba-jr", "Database-focused student practicing PostgreSQL tuning", [["sk-sql", "advanced", "Complex reporting queries"], ["sk-postgresql", "intermediate", "EXPLAIN & indexing lab"], ["sk-linux", "intermediate", "Cron backup script"]], [["sk-data-modeling", "intermediate", "ER modeling project"], ["sk-supabase", "beginner", "Explored RLS docs"]]],
-    [22, "Keerthana G", "ECE", 3, "role-sre-support", "ECE student pivoting toward SRE and observability", [["sk-linux", "intermediate", "Shell automation assignment"], ["sk-networking", "intermediate", "TCP/UDP lab analysis"]], [["sk-docker", "beginner", "Ran sample container"], ["sk-monitoring", "beginner", "Read Prometheus intro"]]],
-    [23, "Manoj Kumar T", "IT", 4, "role-fullstack-next", "IT senior upgrading from React to Next.js App Router", [["sk-html-css", "intermediate", "Event registration UI"], ["sk-javascript", "intermediate", "Client validation"], ["sk-react", "intermediate", "Multi-page SPA"], ["sk-typescript", "beginner", "Strict props in lab"]], [["sk-nextjs", "beginner", "Built starter route"], ["sk-supabase", "beginner", "Created sample table"]]],
-    [24, "Janani S", "AIDS", 4, "role-ml-intern", "Senior AIDS student working on vision & tabular baselines", [["sk-python", "advanced", "Research lab scripts"], ["sk-numpy", "intermediate", "Matrix benchmarks"], ["sk-pandas", "intermediate", "Dataset prep"], ["sk-ml", "intermediate", "Cross-validated classifiers"]], [["sk-deep-learning", "intermediate", "Fine-tuned small PyTorch net"], ["sk-statistics", "intermediate", "Metrics evaluation"]]],
-    [25, "Naveen Babu", "CSE", 3, "role-backend-node", "Building campus REST tools in Node.js", [["sk-javascript", "intermediate", "CLI quiz tool"], ["sk-nodejs", "beginner", "HTTP file server"], ["sk-sql", "beginner", "Basic joins"]], [["sk-express", "beginner", "Middleware practice"], ["sk-postgresql", "beginner", "Local setup"]]],
-    [26, "Swathi R", "IT", 2, "role-ui-ux-eng", "2nd-year student exploring UX accessibility", [["sk-ui-design", "beginner", "Wireframe sketches in Figma"], ["sk-html-css", "beginner", "Responsive flexbox page"]], [["sk-tailwind", "beginner", "Utility class trial"], ["sk-accessibility", "beginner", "Read WCAG intro"]]],
-    [27, "Gautham Nair", "CSE", 4, "role-devops-trainee", "Cloud enthusiast experimenting with Docker & AWS", [["sk-linux", "intermediate", "SSH & permissions lab"], ["sk-docker", "intermediate", "Containerized Python API"], ["sk-git", "intermediate", "PR checks"], ["sk-networking", "intermediate", "Subnetting & DNS"]], [["sk-ci-cd", "beginner", "Basic YAML workflow"], ["sk-cloud-aws", "beginner", "IAM sandbox notes"], ["sk-kubernetes", "beginner", "Mini local cluster"]]],
-    [28, "Revathi D", "AIDS", 3, "role-ai-app-eng", "Exploring RAG citations and schema-checked APIs", [["sk-python", "intermediate", "PDF text extraction script"], ["sk-fastapi", "beginner", "Draft endpoint"], ["sk-sql", "beginner", "Stored document metadata"]], [["sk-llm-apps", "beginner", "Built prompt prototype"], ["sk-rest-api", "beginner", "Read OpenAPI basics"]]],
-    [29, "Ashwin Kumar", "IT", 3, "role-qa-automation", "Interested in test plans and browser automation", [["sk-javascript", "beginner", "DOM manipulation labs"], ["sk-git", "beginner", "Submitted group PRs"]], [["sk-unit-testing", "beginner", "Read Vitest docs"], ["sk-e2e-testing", "beginner", "Explored Playwright trace viewer"]]],
-    [30, "Bhavani M", "CSE", 4, "role-product-eng-intern", "Balanced generalist preparing for placement prototypes", [["sk-dsa", "intermediate", "Algorithm lab record"], ["sk-html-css", "intermediate", "Dept portal layout"], ["sk-javascript", "intermediate", "Form logic"], ["sk-react", "beginner", "Dashboard cards"], ["sk-sql", "intermediate", "Inventory DB schema"], ["sk-git", "intermediate", "Team repo maintainer"]], [["sk-rest-api", "beginner", "Tested fetch calls"], ["sk-ui-design", "beginner", "Basic wireframes"]]],
+    [11, "Maya Lin", "maya.lin@example.edu", "CSE", 3, "role-backend-python", "3rd-year CSE student building Python APIs", [["sk-python", "intermediate", "Course automation scripts"], ["sk-sql", "intermediate", "Library DBMS mini-project"]], [["sk-fastapi", "beginner", "Built hello-world endpoint"], ["sk-git", "beginner", "Basic commits"]]],
+    [12, "Noah Grant", "noah.grant@example.edu", "AIDS", 4, "role-ai-app-eng", "Final-year AI student focusing on safe LLM apps", [["sk-python", "intermediate", "Text extraction lab"], ["sk-rest-api", "intermediate", "FastAPI wrapper"], ["sk-llm-apps", "beginner", "Structured JSON prompt prototype"]], [["sk-typescript", "beginner", "Learning types"], ["sk-web-security", "beginner", "Read prompt-injection notes"]]],
+    [13, "Liam Davis", "liam.davis@example.edu", "IT", 4, "role-data-engineer", "IT senior moving from SQL analytics to ETL pipelines", [["sk-sql", "advanced", "Normalized analytics schema"], ["sk-postgresql", "intermediate", "Indexed batch tables"], ["sk-python", "intermediate", "CSV ETL script"]], [["sk-data-modeling", "beginner", "Studied star schemas"], ["sk-docker", "beginner", "Pulled Postgres image"]]],
+    [14, "Emma Wilson", "emma.wilson@example.edu", "IT", 3, "role-ui-ux-eng", "UI-minded student bridging Figma and Tailwind", [["sk-ui-design", "intermediate", "Figma clickable prototype"], ["sk-html-css", "intermediate", "Responsive cards"], ["sk-tailwind", "intermediate", "Starter club website"]], [["sk-accessibility", "beginner", "Reviewed contrast ratios"], ["sk-react", "beginner", "Follow-along tutorial"]]],
+    [15, "Lucas Meyer", "lucas.meyer@example.edu", "ECE", 4, "role-systems-cpp", "ECE final-year preparing for systems C++ roles", [["sk-cpp", "intermediate", "Data structure implementations"], ["sk-dsa", "intermediate", "Lab problem-set submissions"]], [["sk-linux", "beginner", "Used GCC on Ubuntu"], ["sk-git", "beginner", "Basic repo workflow"]]],
+    [16, "Chloe Bennett", "chloe.bennett@example.edu", "CSE", 3, "role-mobile-rn", "Building cross-platform reminder app prototypes", [["sk-javascript", "intermediate", "Web todo app"], ["sk-react", "intermediate", "Component state practice"], ["sk-git", "beginner", "Feature branch workflow"]], [["sk-react-native", "beginner", "Expo starter template"], ["sk-typescript", "beginner", "Basic interfaces"]]],
+    [17, "Mason Scott", "mason.scott@example.edu", "IT", 4, "role-bi-dev", "Interested in KPI reporting and warehouse schemas", [["sk-sql", "intermediate", "Coursework joins & views"], ["sk-power-bi", "beginner", "Mini KPI dashboard"]], [["sk-tableau", "beginner", "Imported sample CSV"], ["sk-data-modeling", "beginner", "Read normalization chapter"]]],
+    [18, "Zoe Adams", "zoe.adams@example.edu", "AIDS", 3, "role-data-analyst", "Data-driven student exploring visual storytelling", [["sk-python", "intermediate", "Survey cleanup notebook"], ["sk-pandas", "intermediate", "EDA lab project"], ["sk-data-viz", "intermediate", "Matplotlib report charts"]], [["sk-sql", "beginner", "Completed intro queries"], ["sk-statistics", "intermediate", "Semester probability course"]]],
+    [19, "Ethan Clark", "ethan.clark@example.edu", "CSE", 2, "role-product-eng-intern", "2nd-year CSE student exploring full-stack prototyping", [["sk-html-css", "beginner", "Simple landing page"], ["sk-dsa", "beginner", "Arrays & linked lists lab"]], [["sk-javascript", "beginner", "DOM exercises"], ["sk-git", "beginner", "GitHub desktop basics"]]],
+    [20, "Mia Turner", "mia.turner@example.edu", "IT", 3, "role-api-integration", "Focused on REST APIs and reliable webhooks", [["sk-networking", "intermediate", "HTTP lab exercises"], ["sk-rest-api", "intermediate", "OpenAPI events spec"], ["sk-nodejs", "beginner", "Simple JSON endpoint"]], [["sk-express", "beginner", "Starter router"], ["sk-unit-testing", "beginner", "Tried Vitest examples"]]],
+    [21, "Owen Wright", "owen.wright@example.edu", "CSE", 4, "role-dba-jr", "Database-focused student practicing PostgreSQL tuning", [["sk-sql", "advanced", "Complex reporting queries"], ["sk-postgresql", "intermediate", "EXPLAIN & indexing lab"], ["sk-linux", "intermediate", "Cron backup script"]], [["sk-data-modeling", "intermediate", "ER modeling project"], ["sk-supabase", "beginner", "Explored RLS docs"]]],
+    [22, "Lily Hall", "lily.hall@example.edu", "ECE", 3, "role-sre-support", "ECE student pivoting toward SRE and observability", [["sk-linux", "intermediate", "Shell automation assignment"], ["sk-networking", "intermediate", "TCP/UDP lab analysis"]], [["sk-docker", "beginner", "Ran sample container"], ["sk-monitoring", "beginner", "Read Prometheus intro"]]],
+    [23, "Caleb Green", "caleb.green@example.edu", "IT", 4, "role-fullstack-next", "IT senior upgrading from React to Next.js App Router", [["sk-html-css", "intermediate", "Registration form UI"], ["sk-javascript", "intermediate", "Client validation"], ["sk-react", "intermediate", "Multi-page SPA"], ["sk-typescript", "beginner", "Strict props in lab"]], [["sk-nextjs", "beginner", "Built starter route"], ["sk-supabase", "beginner", "Created sample table"]]],
+    [24, "Sofia Perez", "sofia.perez@example.edu", "AIDS", 4, "role-ml-intern", "Senior AIDS student working on vision & tabular baselines", [["sk-python", "advanced", "Research lab scripts"], ["sk-numpy", "intermediate", "Matrix benchmarks"], ["sk-pandas", "intermediate", "Dataset prep"], ["sk-ml", "intermediate", "Cross-validated classifiers"]], [["sk-deep-learning", "intermediate", "Fine-tuned small PyTorch net"], ["sk-statistics", "intermediate", "Metrics evaluation"]]],
+    [25, "Isaac Baker", "isaac.baker@example.edu", "CSE", 3, "role-backend-node", "Building REST API demo tools in Node.js", [["sk-javascript", "intermediate", "CLI quiz tool"], ["sk-nodejs", "beginner", "HTTP file server"], ["sk-sql", "beginner", "Basic joins"]], [["sk-express", "beginner", "Middleware practice"], ["sk-postgresql", "beginner", "Local setup"]]],
+    [26, "Nora Hill", "nora.hill@example.edu", "IT", 2, "role-ui-ux-eng", "2nd-year student exploring UX accessibility", [["sk-ui-design", "beginner", "Wireframe sketches in Figma"], ["sk-html-css", "beginner", "Responsive flexbox page"]], [["sk-tailwind", "beginner", "Utility class trial"], ["sk-accessibility", "beginner", "Read WCAG intro"]]],
+    [27, "Leo Campbell", "leo.campbell@example.edu", "CSE", 4, "role-devops-trainee", "Cloud enthusiast experimenting with Docker & AWS", [["sk-linux", "intermediate", "SSH & permissions lab"], ["sk-docker", "intermediate", "Containerized Python API"], ["sk-git", "intermediate", "PR checks"], ["sk-networking", "intermediate", "Subnetting & DNS"]], [["sk-ci-cd", "beginner", "Basic YAML workflow"], ["sk-cloud-aws", "beginner", "IAM sandbox notes"], ["sk-kubernetes", "beginner", "Mini local cluster"]]],
+    [28, "Ruby Mitchell", "ruby.mitchell@example.edu", "AIDS", 3, "role-ai-app-eng", "Exploring RAG citations and schema-checked APIs", [["sk-python", "intermediate", "PDF text extraction script"], ["sk-fastapi", "beginner", "Draft endpoint"], ["sk-sql", "beginner", "Stored document metadata"]], [["sk-llm-apps", "beginner", "Built prompt prototype"], ["sk-rest-api", "beginner", "Read OpenAPI basics"]]],
+    [29, "Jack Roberts", "jack.roberts@example.edu", "IT", 3, "role-qa-automation", "Interested in test plans and browser automation", [["sk-javascript", "beginner", "DOM manipulation labs"], ["sk-git", "beginner", "Submitted group PRs"]], [["sk-unit-testing", "beginner", "Read Vitest docs"], ["sk-e2e-testing", "beginner", "Explored Playwright trace viewer"]]],
+    [30, "Grace Phillips", "grace.phillips@example.edu", "CSE", 4, "role-product-eng-intern", "Balanced generalist preparing for placement prototypes", [["sk-dsa", "intermediate", "Algorithm lab record"], ["sk-html-css", "intermediate", "Portal layout"], ["sk-javascript", "intermediate", "Form logic"], ["sk-react", "beginner", "Dashboard cards"], ["sk-sql", "intermediate", "Inventory DB schema"], ["sk-git", "intermediate", "Team repo maintainer"]], [["sk-rest-api", "beginner", "Tested fetch calls"], ["sk-ui-design", "beginner", "Basic wireframes"]]],
   ] as Array<
     [
       number,
+      string,
       string,
       string,
       number,
@@ -388,15 +387,15 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
       Array<[string, SkillLevel, string]>,
       Array<[string, SkillLevel, string]>,
     ]
-  >).map(([idx, name, branch, year, targetRoleId, headline, demonstrated, selfReported]) => ({
+  >).map(([idx, name, email, branch, year, targetRoleId, headline, demonstrated, selfReported]) => ({
     idx,
     name,
-    email: `syn.student${String(idx).padStart(2, "0")}@example.edu`,
+    email,
     branch,
     year,
     targetRoleId,
     headline,
-    bio: `Synthetic profile #${idx} created for Winter School Project 19 cohort analysis and testing.`,
+    bio: `Demo profile #${idx} used for cohort gap analysis and testing.`,
     courses: [
       {
         code: `${branch}${year}01`,
@@ -413,7 +412,7 @@ const STUDENT_SPECS: SyntheticStudentSpec[] = [
     ],
     projects: [
       {
-        title: `Synthetic Mini-Project #${idx}`,
+        title: `Demo Mini-Project #${idx}`,
         desc: headline,
         stack: demonstrated.slice(0, 3).map(([sk]) => sk.replace("sk-", "")),
       },
@@ -436,7 +435,7 @@ export const SEED_STUDENTS: AppUser[] = STUDENT_SPECS.map((s) => ({
         : s.branch === "ECE"
           ? "Electronics & Communication"
           : "AI & Data Science",
-  registerNo: `SYN-2026-${String(s.idx).padStart(3, "0")}`,
+  registerNo: `DEMO-2026-${String(s.idx).padStart(3, "0")}`,
   isSynthetic: true,
   createdAt: `2026-12-${String(10 + (s.idx % 18)).padStart(2, "0")}T10:00:00.000Z`,
 }));
@@ -474,7 +473,7 @@ export const SEED_SKILL_EVIDENCE: SkillEvidence[] = STUDENT_SPECS.flatMap((s) =>
     level,
     evidenceType: "project",
     evidenceTitle: detail,
-    evidenceDetail: `Linked project/coursework evidence recorded for synthetic student ${s.name}.`,
+    evidenceDetail: `Linked project/coursework evidence for demo user ${s.name}.`,
     sourceRef: s.projects[0]?.title ?? "Coursework",
     verifiedByFaculty: s.idx <= 4 && i === 0,
     verifiedBy: s.idx <= 4 && i === 0 ? "fac-001" : null,

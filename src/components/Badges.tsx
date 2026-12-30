@@ -20,12 +20,12 @@ export function SkillStatusBadge({
 }) {
   if (status === "demonstrated") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-800 ring-1 ring-teal-200">
-        <CheckCircle2 className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-900 border border-emerald-300">
+        <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0" aria-hidden="true" />
         Demonstrated{level ? ` · ${formatLevel(level)}` : ""}
         {verified && (
           <ShieldCheck
-            className="h-3.5 w-3.5 text-teal-700 ml-0.5"
+            className="h-4 w-4 text-emerald-800 ml-0.5 shrink-0"
             aria-label="Faculty verified"
           />
         )}
@@ -34,15 +34,15 @@ export function SkillStatusBadge({
   }
   if (status === "self_reported") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-amber-200">
-        <CircleDashed className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-900 border border-amber-300">
+        <CircleDashed className="h-4 w-4 text-amber-700 shrink-0" aria-hidden="true" />
         Self-reported{level ? ` · ${formatLevel(level)}` : ""} (×0.5)
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-800 ring-1 ring-rose-200">
-      <CircleSlash className="h-3.5 w-3.5 text-rose-600" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1 text-sm font-semibold text-rose-900 border border-rose-300">
+      <CircleSlash className="h-4 w-4 text-rose-700 shrink-0" aria-hidden="true" />
       Missing
     </span>
   );
@@ -57,15 +57,15 @@ export function AiOriginBadge({
 }) {
   if (isAiGenerated) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-800 ring-1 ring-indigo-200">
-        <Sparkles className="h-3.5 w-3.5 text-indigo-600" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-900 border border-blue-300">
+        <Sparkles className="h-4 w-4 text-blue-700 shrink-0" aria-hidden="true" />
         {label}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 ring-1 ring-slate-200">
-      <BotOff className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-800 border border-stone-300">
+      <BotOff className="h-4 w-4 text-stone-600 shrink-0" aria-hidden="true" />
       {label}
     </span>
   );
@@ -73,14 +73,14 @@ export function AiOriginBadge({
 
 export function LevelPill({ level }: { level: SkillLevel }) {
   const styles: Record<SkillLevel, string> = {
-    beginner: "bg-slate-100 text-slate-700 ring-slate-200",
-    intermediate: "bg-sky-50 text-sky-800 ring-sky-200",
-    advanced: "bg-navy-50 bg-[#eaf1f8] text-[#1e3a5f] ring-[#c4d5e8]",
+    beginner: "bg-stone-100 text-stone-800 border-stone-300",
+    intermediate: "bg-sky-50 text-sky-900 border-sky-300",
+    advanced: "bg-[#e7f1ee] text-[#14534b] border-[#a3cec4]",
   };
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ring-1",
+        "inline-flex items-center rounded-md px-2.5 py-1 text-sm font-semibold border",
         styles[level]
       )}
     >
@@ -89,23 +89,27 @@ export function LevelPill({ level }: { level: SkillLevel }) {
   );
 }
 
-export function ProgressBadge({ status }: { status: "not_started" | "in_progress" | "completed" }) {
+export function ProgressBadge({
+  status,
+}: {
+  status: "not_started" | "in_progress" | "completed";
+}) {
   if (status === "completed") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-sm font-semibold text-emerald-900 border border-emerald-300">
         Completed
       </span>
     );
   }
   if (status === "in_progress") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-sky-800 ring-1 ring-sky-200">
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-100 px-3 py-1 text-sm font-semibold text-sky-900 border border-sky-300">
         In progress
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-100 px-3 py-1 text-sm font-semibold text-stone-700 border border-stone-300">
       Not started
     </span>
   );
