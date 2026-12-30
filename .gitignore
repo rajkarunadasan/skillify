@@ -1,0 +1,27 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+/playwright-report
+/test-results
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+
+# Local demo runtime persistence (never commit uploaded resumes or runtime state)
+/.data/
+
+# Environment variables (keep .env.example committed, never commit .env.local!)
+.env
+.env*.local
+
+# Debug / OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
