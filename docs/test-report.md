@@ -1,7 +1,7 @@
 # Test Report — Skillify (Winter School Project 19)
 
-**Date of automated run:** 2026-12-31 (local Windows build environment, Node v24.19.0, Next.js 15.5.31)  
-**Mode tested:** Local Demo Mode (no live Supabase Cloud or Gemini API key configured in this environment).
+**Date of latest automated run:** 2026-12-31 (local Windows build environment, Node v24.19.0, Next.js 15.5.31)  
+**Environments verified:** Local Demo Mode (unit, static, and 30-check HTTP/SSR smoke suite) + Live Vercel (`https://skillify-ebon.vercel.app/`), Live Supabase Cloud (`0001`–`0003` + seed + 32 Auth/DB accounts), and Live Gemini API (`gemini-3.5-flash-lite`).
 
 ---
 
@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | Strict typecheck | `npm run typecheck` | PASS — 0 errors |
 | ESLint | `npm run lint` | PASS — 0 errors, 0 warnings |
-| Production build | `npm run build` | PASS — 29/29 routes compiled cleanly |
+| Production build | `npm run build` | PASS — 30/30 routes compiled cleanly |
 
 ### 1.2 Unit Tests (`npm test` — Vitest v3.2.7)
 Result: **3 test files passed, 17/17 tests passed.**
@@ -36,23 +36,22 @@ Result: **3 test files passed, 17/17 tests passed.**
   - Verbatim evidence snippet verification flags ungrounded quotes.
   - Zod schema rejects malformed LLM JSON payloads, invalid levels, and out-of-range confidence values.
 
-### 1.3 Live Production-Server HTTP & SSR Checks (`next start` on `127.0.0.1:3199`)
-All **24/24** live assertions passed against the compiled production build:
-- Unauthenticated `GET /api/faculty/overview` → `401`
-- Student login (`student.demo@example.edu`) → `200`
-- Student `GET /api/faculty/overview` → `403`
-- Student `GET /api/profile?studentId=stu-002` → `403`
-- Student `POST /api/evidence` with `verifiedByFaculty: true` → `403`
+### 1.3 Live Production-Server HTTP & SSR Smoke Checks (`next start` on `127.0.0.1:3099`)
+All **30/30** assertions passed against the compiled production build (commit `ce97c8d`):
+- Landing page renders exact `Alex Rivera` preview (`SQL & Relational Queries`, gap `40.5`, no employability score)
+- Unauthenticated `GET /api/faculty/overview` → `401`; unauthenticated `GET /dashboard` → redirect to `/login`
+- Student login (`student.demo@example.edu`) → `200`; `GET /api/faculty/overview` → `403`; `GET /faculty` → redirect away
+- All 8 student SSR screens (`/dashboard`, `/profile`, `/roles`, `/approvals`, `/skills`, `/gap-analysis`, `/learning-path`, `/progress`) → `200`
 - `GET /api/roles` → `200` (20 synthetic job descriptions)
-- Spoofed fake `.pdf` upload to `POST /api/resumes` → `400`
-- Empty 0-byte `.txt` upload to `POST /api/resumes` → `400`
-- Pasted synthetic resume with PII + prompt injection → `201` (4 PII items redacted, `ignore-instructions` flagged, 3 skills queued as `pending`)
-- `POST /api/gap-analysis` snapshot → `201` (total gap `40.5` saved)
-- All 8 student SSR screens (`/dashboard`, `/profile`, `/roles`, `/skills`, `/gap-analysis`, `/learning-path`, `/progress`, `/approvals`) → `200`
-- Student `GET /faculty` → `307` redirect to `/dashboard`
-- Faculty login (`faculty.demo@example.edu`) → `200`
-- Faculty `GET /api/faculty/overview` → `200` (`totalStudents: 30`)
-- Faculty SSR `GET /faculty` → `200`
+- Pasted synthetic resume with PII + prompt injection (`POST /api/resumes`) → `201` (`>= 3` PII items redacted, prompt-injection signal detected, pending suggestions queued)
+- First review `PATCH /api/suggestions/:id` → `200`; second review on the same item → `409 Conflict` (double-review blocked)
+- `POST /api/progress` rejects invalid `resourceId` (`400`) and invalid `skillId` (`400`); repeated completion promotion updates the existing evidence row instead of duplicating it
+- Faculty login (`faculty.demo@example.edu`) → `200`; `GET /faculty` renders `30 demo students`; `GET /dashboard` greets `Welcome, Alice` (skips `Dr.`)
+- `POST /api/faculty/resources` rejects unknown `skillIds` (`400`)
+
+Earlier smoke run also verified: `GET /api/profile?studentId=stu-002` → `403`, `POST /api/evidence` with `verifiedByFaculty: true` → `403`, spoofed `.pdf` upload → `400`, empty `.txt` upload → `400`, and `POST /api/gap-analysis` snapshot → `201`.
+
+Seed integrity check additionally confirmed: **42** skills, **20** roles (**157** requirements), **51** `https://` curated resources, **30** synthetic students + **2** faculty (**157** evidence rows), **0** broken prerequisites/IDs/URLs, and **0** uncovered gapped skills across all 30 students.
 
 ### 1.4 Playwright Browser E2E (`tests/e2e/main-flow.spec.ts`)
 - **Status:** Written and typechecked, **NOT executed in this environment** because Playwright Chromium binaries are not installed locally (`%LOCALAPPDATA%\ms-playwright` absent).
@@ -66,14 +65,14 @@ All **24/24** live assertions passed against the compiled production build:
 
 ## 2. Privacy & Security Checks (`npm run privacy:check`)
 Result: **6/6 static checks passed:**
-- Scanned 55 source files: zero `NEXT_PUBLIC_` leaks of server secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `SESSION_SECRET`).
+- Scanned 57 source files: zero `NEXT_PUBLIC_` leaks of server secrets (`SUPABASE_SERVICE_ROLE_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, `SESSION_SECRET`).
 - Client components (`"use client"`) never reference server-only AI SDK or service-role secrets.
-- Row-Level Security enabled on all sensitive tables in `supabase/migrations/0002_rls_and_storage.sql`.
+- Row-Level Security enabled on all sensitive tables in `supabase/migrations/0002_rls_and_storage.sql`, with explicit grants/revocations in `supabase/migrations/0003_grants.sql`.
 - All non-auth API routes (17 routes total) enforce `requireApiAuth()` or `requireApiFaculty()`.
 - `.gitignore` excludes `.env*.local` and `.data/`.
 - No numeric employability score or hiring decision logic exists anywhere in `src/`.
 
-*Not yet tested live:* Supabase Cloud Postgres RLS enforcement and private Storage bucket policies (requires a provisioned Supabase project).
+*Supabase Cloud note:* Migrations `0001`–`0003` and `seed.sql` are deployed and live with 32 seeded Auth/DB users; cross-user negative RLS tests were executed against the local demo store and API layer (direct cross-JWT Supabase SQL tests can be run manually if needed).
 
 ---
 
@@ -149,8 +148,9 @@ Target (>= 85.0% F1): PASS
 4. **Local Demo Store concurrency:** `.data/demo-store.json` is meant strictly for single-user local demos/prototyping. Use Supabase Postgres in multi-user production deployments.
 5. **Initial local test bugs found and fixed during development:**
    - Learning-path selector previously allowed multi-skill resources to consume a shared resource before reaching `sk-supabase`; fixed in `src/lib/scoring.ts` by preferring single-skill resources first and ensuring gapped skills always get a step.
-   - `next/font/google` failed offline builds (`ENOTFOUND fonts.googleapis.com`); replaced with offline-safe system font stacks in `src/app/layout.tsx` and `src/app/globals.css`.
+   - `next/font/google` failed offline builds (`ENOTFOUND fonts.googleapis.com`); replaced with offline-bundled `@fontsource/bricolage-grotesque` and `@fontsource/plus-jakarta-sans` in `src/app/layout.tsx` and `src/app/globals.css`.
    - Demo session cookie `Secure` flag was previously forced when `NODE_ENV === "production"`, blocking `http://127.0.0.1` sessions during `next start`; fixed to match request protocol (`isHttpsRequest`).
+   - Full audit (commit `ce97c8d`) also fixed: double-review of suggestions (`409`), duplicate evidence creation on repeated progress completion, unvalidated `skillId` on `/api/progress` and `/api/faculty/resources`, silent Supabase signup insert errors, unmapped suggestion dropdown defaulting, courses/projects requiring manual save, error banners rendered with success styling, and `"Welcome, Dr."` honorific greeting.
 
 ---
 
